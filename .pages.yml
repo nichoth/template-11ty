@@ -1,0 +1,53 @@
+media:
+  input: src/assets/images
+  output: /src/assets/images
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    filename: '{fields.slug}.md'
+    path: 'src/content/blog'
+    view:
+      fields: [ title, date, slug, published, picture ]
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: slug
+        label: Slug
+        type: string
+        pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+      - name: published
+        label: Published
+        type: boolean
+        default: true
+      - name: date
+        label: Date
+        type: date
+      - name: body
+        label: Body
+        type: rich-text
+      - name: picture
+        label: Image
+        type: image
+        description: Image to go with the post
+  - name: site
+    label: Site settings
+    path: src/_data/site.json
+    type: file
+    fields:
+      - name: title
+        label: Website title
+        type: string
+      - name: description
+        label: Website description
+        type: string
+        description: Will be used for any page with no description.
+      - name: url
+        label: Website URL
+        type: string
+        pattern: ^(https?:\/\/)?(www\.)?[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(\/[^\s]*)?$
+      - name: cover
+        label: Preview image
+        type: image
+        description: Image used in the social preview on social networks (e.g. Facebook, Twitter...)
