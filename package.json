@@ -7,5 +7,8 @@
     "devDependencies": {
         "@11ty/eleventy": "^3.0.0",
         "@11tyrocks/eleventy-plugin-lightningcss": "^1.4.0"
+    },
+    "dependencies": {
+        "@substrate-system/a11y": "^0.0.9"
     }
 }

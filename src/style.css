@@ -1,3 +1,5 @@
+@import url("../node_modules/@substrate-system/a11y/dist/index.min.css");
+
 body {
     background-color: pink;
 }
