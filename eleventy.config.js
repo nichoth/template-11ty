@@ -1,6 +1,8 @@
-/** @param {import("@11ty/eleventy").UserConfig} eleventyConfig */
+// @ts-check
+/** @param {import("@11ty/eleventy").UserConfig} config */
 export default async function(config) {
-    config.setOutputDirectory('public')
     config.setInputDirectory('src')
+    config.setIncludesDirectory('_includes')
+    config.setOutputDirectory('public')
     config.setTemplateFormats("html,liquid,njk")
 }
