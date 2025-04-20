@@ -46,14 +46,18 @@ function jsCompiler (_content, _path) {
     // if (_path !== './src/scripts/index.js') return
     // const newPath = _path.split('src')
 
+    // put every file in the public path corresponding to the src path
     const pathParts = _path.split('src')
-    pathParts.pop()
+    const tail = pathParts.pop()
+    const pathContainingFile = tail.split('/')
+    pathContainingFile.pop()
 
     return async () => {
         await esbuild.build({
             target: 'es2022',
             entryPoints: [_path],
-            outdir: path.join(__dirname, 'public', ...pathParts.filter(Boolean)),
+            outdir: path.join(__dirname, 'public', ...pathContainingFile),
+            sourcemap: true,
             format: 'esm',
             bundle: true,
             minify: !(process.env.ELEVENTY_ENV === 'development')
