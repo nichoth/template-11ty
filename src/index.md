@@ -1,7 +1,7 @@
 ---
-layout: index.njk
+layout: layout.html
 ---
 
-# heading 1
+# a heading
 
-abc 123
+hello

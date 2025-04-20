@@ -1,10 +1,34 @@
 {
-  "type": "module",
-  "scripts": {
-    "build": "rm -rf ./public/* && npx @11ty/eleventy",
-    "start": "npx @11ty/eleventy --serve"
-  },
-  "devDependencies": {
-    "@11ty/eleventy": "^3.0.0"
-  }
+    "type": "module",
+    "scripts": {
+        "lint": "eslint \"./**/*.{ts,js}\"",
+        "build": "rm -rf ./public/* && npx @11ty/eleventy",
+        "start": "npx @11ty/eleventy --serve",
+        "toc": "markdown-toc --maxdepth 3 -i README.md",
+        "preversion": "npm run lint",
+        "version": "auto-changelog --template keepachangelog --breaking-pattern 'BREAKING CHANGE' && git add CHANGELOG.md",
+        "postversion": "git push --follow-tags"
+    },
+    "devDependencies": {
+        "@11ty/eleventy": "^3.0.0",
+        "@11tyrocks/eleventy-plugin-lightningcss": "^1.4.0",
+        "@netlify/functions": "^3.1.2",
+        "@substrate-system/tapzero": "^0.10.15",
+        "@types/node": "^22.14.1",
+        "@typescript-eslint/eslint-plugin": "^8.30.1",
+        "@typescript-eslint/parser": "^8.30.1",
+        "auto-changelog": "^2.5.0",
+        "esbuild": "^0.25.2",
+        "eslint": "^8.57.1",
+        "eslint-config-standard": "^17.1.0",
+        "markdown-toc": "^1.2.0",
+        "stylelint": "^16.18.0",
+        "stylelint-config-standard": "^38.0.0",
+        "tap-spec": "^5.0.0",
+        "typescript": "^5.8.3"
+    },
+    "dependencies": {
+        "@substrate-system/a11y": "^0.0.9"
+    },
+    "author": "nichoth <nichoth@nichoth.com> (https://nichoth.com)"
 }
