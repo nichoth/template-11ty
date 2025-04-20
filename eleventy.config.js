@@ -7,7 +7,17 @@ import { fileURLToPath } from 'node:url'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-// @ts-check
+/**
+ * __lightningCSS__
+ * See {@link https://github.com/5t3ph/eleventy-plugin-lightningcss | Lightning CSS docs}
+ *
+ * enables the following LightningCSS flags by default:
+ *   - bundling - enables including other files via the `@import` syntax
+ *   - nesting
+ *   - minify
+ *   - custom media queries
+*/
+
 /** @param {import("@11ty/eleventy").UserConfig} config */
 export default async function (config) {
     config.addTemplateFormats(['ts', 'md', 'html'])
