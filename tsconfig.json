@@ -4,7 +4,7 @@
     "module": "ES2022",
     "target": "ES2022",
     "types": [
-      "@types/node"
+      "@types/node",
     ],
     "typeRoots": ["./node_modules"],
     "moduleResolution": "Bundler",

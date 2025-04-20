@@ -28,7 +28,8 @@
         "typescript": "^5.8.3"
     },
     "dependencies": {
-        "@substrate-system/a11y": "^0.0.9"
+        "@substrate-system/a11y": "^0.0.9",
+        "@substrate-system/debug": "^0.7.22"
     },
     "author": "nichoth <nichoth@nichoth.com> (https://nichoth.com)"
 }
