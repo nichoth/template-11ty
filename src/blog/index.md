@@ -2,7 +2,6 @@
 
 <ul>
     {% for post in collections.blog %}
-    {{ console.log( "Cabin" ) }}
     <li>
         {{ post.data.title }}
     </li>

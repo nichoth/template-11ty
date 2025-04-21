@@ -26,7 +26,7 @@ console.log('** process env **', process.env.ELEVENTY_ENV)
 
 /** @param {import("@11ty/eleventy").UserConfig} config */
 export default async function (config) {
-    config.addTemplateFormats(['njk', 'html'])
+    config.addTemplateFormats(['ts', 'md', 'njk', 'html'])
 
     config.addFilter('postDate', (dateObj) => {
         return DateTime.fromJSDate(dateObj).toLocaleString(DateTime.DATE_MED)
