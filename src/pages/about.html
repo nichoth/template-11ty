@@ -1,0 +1,63 @@
+---
+title: "About the website"
+description: "Meta description for the page"
+preloadImg: "/assets/images/cinnamon-roll.jpg"
+layout: layout.njk
+permalink: "about/"
+---
+
+{% block head %}
+    <link rel="stylesheet" href="/assets/css/about.css" />
+{% endblock %}
+
+{% block body %}
+    <h1 id="home-h">About Us</h1>
+    <img src="/cinnamon-roll.jpg" alt="Cinnamon cat">
+
+    <!-- ============================================ -->
+    <!--                 Side By Side                 -->
+    <!-- ============================================ -->
+
+    <section>
+        <div>
+            <!-- Right Content Section-->
+            <div>
+                <span>About Us</span>
+                <h2>About Company Title</h2>
+                <p>
+                    In consequat tincidunt turpis sit amet imperdiet. Praesent
+                    Class officelan nonatoureanor mauris laoreet, iaculis libero
+                    quis. Curabitur et tempus eri consequat tincidunt turpis sit
+                    amet imperdiet. Praesent nonatourean olei aptent taciti
+                    sociosqu ad litora torquent per.
+                </p>
+                <p>
+                    In consequat tincidunt turpis sit amet imperdiet. Praesent
+                    Class officelan nonatoureanor mauris laoreet, iaculis libero
+                    quis. Curabitur et tempus eri consequat tincidunt turpis sit
+                    amet imperdiet. Praesent nonatourean olei aptent taciti
+                    sociosqu ad litora torquent per.
+                </p>
+                <div>
+                    <p>
+                        In consequat tincidunt turpis sit amet imperdiet.
+                        Praesent Classei consequat tincidunt turpis sit amet
+                        imperdiet for mind.
+                    </p>
+                    <span>Justin Time</span>
+                    <span>CEO-Founder</span>
+                    <img
+                        loading="lazy"
+                        decoding="async"
+                        src="https://csimg.nyc3.digitaloceanspaces.com/SideBySide/quote-white.svg"
+                        alt="gavel"
+                        width="136"
+                        height="77"
+                    />
+                </div>
+                <a href="/projects">Our Projects</a>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}

@@ -13,9 +13,40 @@ A template for traditional websites, with multiple pages.
   images
 
 
+<details><summary><h2>Contents</h2></summary>
+
+<!-- toc -->
+
+- [Use](#use)
+- [Some Notes](#some-notes)
+  * [CSS imports](#css-imports)
+
+<!-- tocstop -->
+
+</details>
+
 ## Use
 
 1. Use the template button in Github
 1. Set environment variables -- `mv .env.example .env`, + edit `.env`
 1. Setup package.json -- `npm init`
 1. Create docs -- `mv README.example.md README.md`
+
+## Some Notes
+
+### CSS imports
+
+Use the `@import` word in CSS. The CSS build process will automatically bundle
+any `@imports` in the stylesheet, because we are using [lightning CSS](https://github.com/5t3ph/eleventy-plugin-lightningcss?tab=readme-ov-file#features).
+
+```css
+/* a11y */
+@import url("../node_modules/@substrate-system/a11y/dist/index.min.css");
+/* normalize */
+@import url("../node_modules/@substrate-system/css-normalize/dist/index.min.css");
+```
+
+### pages
+
+Any pages should go in the `src/pages/` folder. They will be compiled correctly
+to individual pages on the site.
