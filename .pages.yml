@@ -13,10 +13,6 @@ content:
       - name: title
         label: Title
         type: string
-      - name: description
-        label: Description
-        type: text
-        description: A description used in the social preview text
       - name: slug
         label: Slug
         type: string
@@ -31,7 +27,16 @@ content:
         type: date
       - name: body
         label: Body
+        description: The congtent
         type: rich-text
+      - fields:
+        - name: tags
+          label: Tags
+          type: string
+      - name: description
+        label: Description
+        type: text
+        description: A description used in the social preview
       - name: picture
         label: Image
         type: image
