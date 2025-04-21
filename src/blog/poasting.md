@@ -1,6 +1,6 @@
 ---
 title: My Nice Post
-slug: poasting
+slug: poasting-abc
 published: true
 date: 2025-04-21
 tags:
