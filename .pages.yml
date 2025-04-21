@@ -17,6 +17,7 @@ content:
         label: Slug
         type: string
         placeholder: abc-123
+        maxlength: 600  # kind of arbitrary
         pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
         description: The post name, for the URL. Should be all lowercase, no spaces.
       - name: published
