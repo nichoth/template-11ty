@@ -6,5 +6,7 @@ published: true
 tags: ['post']
 date: 2025-04-20
 picture: /src/assets/images/coffee.jpg
+className: ['post']
 ---
+
 Hello world. This was written in the CMS.

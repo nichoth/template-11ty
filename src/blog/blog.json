@@ -1,4 +1,5 @@
 {
     "layout": "layout",
-    "tags": ["blog"]
+    "tags": ["blog"],
+    "className": ["blog"]
 }
