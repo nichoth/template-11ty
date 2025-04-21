@@ -13,10 +13,15 @@ content:
       - name: title
         label: Title
         type: string
+      - name: description
+        label: Description
+        type: text
+        description: A description used in the social preview text
       - name: slug
         label: Slug
         type: string
         pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+        description: The URL for the post
       - name: published
         label: Published
         type: boolean
