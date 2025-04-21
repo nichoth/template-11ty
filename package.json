@@ -7,7 +7,7 @@
         "start": "npx @11ty/eleventy --serve",
         "toc": "markdown-toc --maxdepth 3 -i README.md",
         "test": "npm run build-tests && npm run test-tape-run",
-        "test-tape-run": "cat test/index.html | tape-run --input=html --static=test | tap-spec",
+        "test-tape-run": "cat test/index.html | npx tape-run --input=html --static=test | tap-spec",
         "preversion": "npm run lint",
         "version": "auto-changelog --template keepachangelog --breaking-pattern 'BREAKING CHANGE' && git add CHANGELOG.md",
         "postversion": "git push --follow-tags"
