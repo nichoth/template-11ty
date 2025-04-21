@@ -6,7 +6,7 @@ content:
     label: Posts
     type: collection
     filename: '{fields.slug}.md'
-    path: 'src/content/blog'
+    path: 'src/blog'
     view:
       fields: [ title, date, slug, published, picture ]
     fields:
