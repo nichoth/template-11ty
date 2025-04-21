@@ -1,0 +1,27 @@
+name: Create base64 images
+
+on:
+    push:
+      branches:
+        - 'main'
+      paths:
+        - 'src/blog/*'
+
+jobs:
+  deploy:
+    name: Cloudinary Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    
+    - name: Push to Cloudinary
+      uses: nichoth/cloudinary-upload-action@v3.9
+      with:
+          cloud-name: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          api-key: ${{ secrets.CLOUDINARY_API_KEY }}
+          api-secret: ${{ secrets.CLOUDINARY_API_SECRET }}
+          folder: "client-data"
+          reset: true
+          images: "./src/assets/images/*"

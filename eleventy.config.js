@@ -49,7 +49,7 @@ export default async function (config) {
         /** @type {string} */filePath,
         /** @type {number} */width = 0
     ) => {
-        const id = filePath.split('/').pop()?.split('.')?.[0]
+        const id = filePath.split('/').pop()?.split('.')?.shift()
         console.log('**id**', id)
         const image = cld.image('client-data/' + id)
 
