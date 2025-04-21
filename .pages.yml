@@ -31,7 +31,6 @@ content:
         options:
           creatable: true
           multiple: true
-          values: [ abc ]
       - name: body
         label: Body
         description: The congtent
@@ -40,10 +39,14 @@ content:
         label: Description
         type: text
         description: A description used in the social preview
+      - name: cover
+        label: Preview image
+        type: image
+        description: Image used in the social preview on social networks (e.g. Facebook, Bluesky...)
       - name: picture
         label: Image
         type: image
-        description: Image to go with the post
+        description: An image inside the post
   - name: site
     label: Site settings
     path: src/_data/site.json
