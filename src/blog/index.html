@@ -6,7 +6,7 @@ className: ['index']
 
 <h2>The blog</h2>
 
-{% cloudinary '/src/assets/images/iguana.jpg' %}
+{% cloudinary '/src/assets/images/iguana.jpg' 300 %}
 
 <ul>
     {% for post in collections.blog %}

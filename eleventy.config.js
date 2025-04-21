@@ -8,8 +8,17 @@ import pluginSitemap from '@nichoth/eleventy-plugin-sitemap'
 import { DateTime } from 'luxon'
 import client from './src/_data/client.js'
 import { fileURLToPath } from 'node:url'
+import { Cloudinary } from '@cloudinary/url-gen'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
+
+// Create your instance
+const cld = new Cloudinary({
+    cloud: { cloudName: 'dvbjyg3cm' },
+    url: {
+        secure: true  // force https, set to false to force http
+    }
+})
 
 /**
  * __lightningCSS__
@@ -36,9 +45,15 @@ export default async function (config) {
 
     // in the posts, data.picture is like `/src/assets/images/iguana.jpg`
     // in cloudinary, public ID is `client-data/iguana`
-    config.addShortcode('cloudinary', (/** @type string */filePath) => {
+    config.addShortcode('cloudinary', (
+        /** @type {string} */filePath,
+        /** @type {number} */width = 0
+    ) => {
         const id = filePath.split('/').pop()?.split('.')?.[0]
         console.log('**id**', id)
+        const image = cld.image('client-data/' + id)
+
+        return `<img ${width ? `width=${width}` : ''} src=${image.toURL()} />`
     })
 
     config.addExtension('ts', {
@@ -46,10 +61,10 @@ export default async function (config) {
         compile: jsCompiler
     })
 
-    config.addCollection('myCollectionName', async (collectionsApi) => {
-        // get unsorted items
-        return collectionsApi.getAll()
-    })
+    // config.addCollection('myCollectionName', async (collectionsApi) => {
+    //     // get unsorted items
+    //     return collectionsApi.getAll()
+    // })
 
     // config.addFilter('console', value => {
     //     console.log(JSON.stringify(value, null, 2))

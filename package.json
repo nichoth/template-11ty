@@ -31,6 +31,7 @@
         "typescript": "^5.8.3"
     },
     "dependencies": {
+        "@cloudinary/url-gen": "^1.21.0",
         "@nichoth/eleventy-plugin-sitemap": "^2.2.0",
         "@substrate-system/a11y": "^0.0.9",
         "@substrate-system/css-normalize": "^0.0.8",
