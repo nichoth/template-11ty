@@ -1,9 +1,13 @@
+---
+tags: ['index']
+---
+
 ## the blog
 
 <ul>
-    {% for post in collections.blog %}
-    <li>
-        {{ post.data.title }}
-    </li>
+    {% for post in collections.post %}
+        <li>
+            {{ post.data.title }}
+        </li>
     {% endfor %}
 </ul>
