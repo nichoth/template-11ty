@@ -10,7 +10,9 @@ className: ['index']
     {% for post in collections.blog %}
         {% if post.data.title != 'index' %}
             <li>
-                {{ post.data.title }}
+                <a href="/blog/{{ post.data.slug }}">
+                    {{ post.data.title }}
+                </a>
             </li>
         {% endif %}
     {% endfor %}
