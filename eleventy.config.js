@@ -35,8 +35,10 @@ export default async function (config) {
     config.addShortcode('year', () => `${new Date().getFullYear()}`)
 
     // in the posts, data.picture is like `/src/assets/images/iguana.jpg`
-    config.addShortcode('cloudinary', (filePath) => {
-        const id = ''
+    // in cloudinary, public ID is `client-data/iguana`
+    config.addShortcode('cloudinary', (/** @type string */filePath) => {
+        const id = filePath.split('/').pop()?.split('.')?.[0]
+        console.log('**id**', id)
     })
 
     config.addExtension('ts', {
