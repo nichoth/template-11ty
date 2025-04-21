@@ -31,7 +31,13 @@ export default async function (config) {
     config.addFilter('postDate', (dateObj) => {
         return DateTime.fromJSDate(dateObj).toLocaleString(DateTime.DATE_MED)
     })
+
     config.addShortcode('year', () => `${new Date().getFullYear()}`)
+
+    // in the posts, data.picture is like `/src/assets/images/iguana.jpg`
+    config.addShortcode('cloudinary', (filePath) => {
+        const id = ''
+    })
 
     config.addExtension('ts', {
         outputFileExtension: 'js',
