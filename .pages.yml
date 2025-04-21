@@ -16,8 +16,9 @@ content:
       - name: slug
         label: Slug
         type: string
+        placeholder: abc-123
         pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
-        description: The post name, for the URL
+        description: The post name, for the URL. Should be all lowercase, no spaces.
       - name: published
         label: Published
         type: boolean
