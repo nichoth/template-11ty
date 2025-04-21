@@ -8,17 +8,23 @@ import pluginSitemap from '@nichoth/eleventy-plugin-sitemap'
 import { DateTime } from 'luxon'
 import client from './src/_data/client.js'
 import { fileURLToPath } from 'node:url'
-import { Cloudinary } from '@cloudinary/url-gen'
+import { v2 as cloudinary } from 'cloudinary'
+// import { Cloudinary } from '@cloudinary/url-gen'
+// import { CloudinarySrcset } from '@substrate-system/image/cloudinary/srcset'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-// Create your instance
-const cld = new Cloudinary({
-    cloud: { cloudName: 'dvbjyg3cm' },
-    url: {
-        secure: true  // force https, set to false to force http
-    }
+cloudinary.config({
+    secure: true,
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME
 })
+
+// const cld = new Cloudinary({
+//     cloud: { cloudName: 'dvbjyg3cm' },
+//     url: {
+//         secure: true  // force https, set to false to force http
+//     }
+// })
 
 /**
  * __lightningCSS__
@@ -43,17 +49,64 @@ export default async function (config) {
 
     config.addShortcode('year', () => `${new Date().getFullYear()}`)
 
-    // in the posts, data.picture is like `/src/assets/images/iguana.jpg`
-    // in cloudinary, public ID is `client-data/iguana`
+    /**
+     * Create an `img` tag with good `src` and `srcset` attributes.
+     *
+     * In the posts, data.picture is like `/src/assets/images/iguana.jpg`.
+     * In cloudinary, public ID is `client-data/iguana`
+     */
     config.addShortcode('cloudinary', (
         /** @type {string} */filePath,
-        /** @type {number} */width = 0
+        /** @type {number} */width = 0,
+        /** @type {string} */alt = ''
     ) => {
         const id = filePath.split('/').pop()?.split('.')?.shift()
         console.log('**id**', id)
-        const image = cld.image('client-data/' + id)
+        const image = cloudinary.image('client-data/' + id, {
+            alt,
+            width
+        })
 
-        return `<img ${width ? `width=${width}` : ''} src=${image.toURL()} />`
+        console.log('**the image**', image)
+
+        return image
+
+        // const image = cld.image('client-data/' + id)
+        // const { defaultSrcset } = CloudinarySrcset(cld)
+        // const { Image } = CloudinaryImage('dvbjyg3cm')
+
+        // const srcset = defaultSrcset('client-data/' + id)
+
+        // const html = Image({
+        //     filename: 'client-data/' + id,
+        //     alt
+        // })
+
+        // console.log('**the html**', html)
+
+        // return `<img
+        //     alt="${alt}"
+        //     srcset="${srcset}"
+        //     ${width ? `width=${width}` : ''}
+        //     src=${image.toURL()}
+        // />`
+    })
+
+    config.addShortcode('srcset', (
+        /** @type {string} */ filePath,
+        /** @type {number} */ width = 0,
+        /** @type {string} */ alt = ''
+    ) => {
+        console.log('**filepath**', filePath)
+        const id = filePath.split('/').pop()?.split('.')?.shift()
+        console.log('**id**', id)
+
+        const image = cloudinary.image('client-data/' + id)
+
+        // const image = cld.image('client-data/' + id)
+        // const { defaultSrcset } = CloudinarySrcset(cld)
+        // const srcset = defaultSrcset('client-data/' + id)
+        // return srcset
     })
 
     config.addExtension('ts', {

@@ -34,6 +34,11 @@ A template for traditional websites, with multiple pages.
 
 ## Some Notes
 
+### conventions
+[The github action](./.github/workflows/cloudinary.yml) saves all images with a
+prefix of the repository name, for example `company.image.jpg`. Any non-client
+images should be saved with a prefix of `system`, eg `system.image-name.jpg`.
+
 ### CSS imports
 Use the `@import` word in CSS. The CSS build process will automatically bundle
 any `@imports` in the stylesheet, because we are using [lightning CSS](https://github.com/5t3ph/eleventy-plugin-lightningcss?tab=readme-ov-file#features).
@@ -47,7 +52,7 @@ any `@imports` in the stylesheet, because we are using [lightning CSS](https://g
 @import url("../node_modules/@substrate-system/css-normalize/dist/index.min.css");
 ```
 
-### pages
+### site pages
 
 Any pages should go in the `src/pages/` folder. They will be compiled correctly
 to individual pages on the site.
