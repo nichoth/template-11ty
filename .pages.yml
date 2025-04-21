@@ -17,7 +17,7 @@ content:
         label: Slug
         type: string
         pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
-        description: The URL for the post
+        description: The post name, for the URL
       - name: published
         label: Published
         type: boolean
@@ -25,6 +25,13 @@ content:
       - name: date
         label: Date
         type: date
+      - name: tags
+        label: Tags
+        type: select
+        options:
+          creatable: true
+          multiple: true
+          values: [ abc ]
       - name: body
         label: Body
         description: The congtent
