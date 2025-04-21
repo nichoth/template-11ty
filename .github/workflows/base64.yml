@@ -2,26 +2,34 @@ name: Create base64 images
 
 on:
     push:
-      branches:
-        - 'main'
-      paths:
-        - 'src/blog/*'
+        branches:
+            - 'main'
+        paths:
+            - 'src/blog/*'
 
 jobs:
-  deploy:
-    name: Cloudinary Deploy
-    runs-on: ubuntu-latest
-
-    steps:
-    - name: Checkout
-      uses: actions/checkout@v4
+    build:
+        runs-on: ubuntu-22.04
+        if: contains(github.event.head_commit.message, '(via Pages CMS)')
+        timeout-minutes: 5
     
-    - name: Push to Cloudinary
-      uses: nichoth/cloudinary-upload-action@v3.9
-      with:
-          cloud-name: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
-          api-key: ${{ secrets.CLOUDINARY_API_KEY }}
-          api-secret: ${{ secrets.CLOUDINARY_API_SECRET }}
-          folder: "client-data"
-          reset: true
-          images: "./src/assets/images/*"
+        strategy:
+          matrix:
+            node-version: [20.x]
+    
+        steps:
+        - uses: actions/checkout@v4
+        - name: Use Node.js ${{ matrix.node-version }}
+          uses: actions/setup-node@v4
+          with:
+            node-version: ${{ matrix.node-version }}
+        - name: npm install
+          run: |
+            npm install
+          env:
+            CI: true
+        - name: Build base64 string
+          run: |
+            npx image.stringify ./my-local-file.jpg --size 40
+            xvfb-run --server-args="-screen 0 1920x1080x24" npm run test-tape-run
+    
