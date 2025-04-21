@@ -1,5 +1,6 @@
 ---
 title: My First Post
+slug: first
 tags: ['post']
 ---
 

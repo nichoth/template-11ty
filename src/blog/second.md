@@ -1,5 +1,6 @@
 ---
 title: My Second Post
+slug: second
 tags: ['post']
 ---
 
