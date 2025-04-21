@@ -8,7 +8,7 @@
     <meta name="keywords" content="" />
 
     <!--Social Media-->
-    <meta property="og:title" content="{{ title }}" />
+    <meta property="og:title" content="{{ site.title }}" />
     <meta property="og:description" content="{{ description }}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{{ client.domain }}{{ page.url }}" />
@@ -22,7 +22,7 @@
         Preload an image - tag not rendered if preloadImg is blank to stop
         console errors
     -->
-    {% if preloadImg != '' %}
+    {% if preloadImg %}
         <link rel="preload" as="image" href="{{ preloadImg }}" />
     {% endif %}
 
@@ -31,18 +31,21 @@
     <link rel="stylesheet" href="/style.css">
     {% block head %}{% endblock %}
 
-    <title>{{ title }}</title>
+    <title>{{ site.title }}</title>
 </head>
 
 <body>
     <!--Screen reader skip main nav-->
     <a
-        class="visually-hidden skip"
+        class="visually-hidden"
         aria-label="skip to main content"
         href="#main"
     >Click To Skip To Main Content</a>
 
-    {{ content | safe }}
+    <main id="main">
+        {{ content | safe }}
+    </main>
+
     <script type="module" src="/index.js"></script>
 </body>
 </html>

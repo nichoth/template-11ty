@@ -28,8 +28,6 @@ console.log('** process env **', process.env.ELEVENTY_ENV)
 export default async function (config) {
     config.addTemplateFormats(['ts', 'md', 'njk', 'html'])
 
-    console.log('**config**', JSON.stringify(config.collections, null, 2))
-
     config.addFilter('postDate', (dateObj) => {
         return DateTime.fromJSDate(dateObj).toLocaleString(DateTime.DATE_MED)
     })
@@ -40,13 +38,10 @@ export default async function (config) {
         compile: jsCompiler
     })
 
-    config.addCollection('myCollectionName', async (collectionsApi) => {
-        // get unsorted items
-        console.log('**collections**', collectionsApi.getAll().map(c => {
-            return c.data.tags
-        }))
-        return collectionsApi.getAll()
-    })
+    // config.addCollection('myCollectionName', async (collectionsApi) => {
+    //     // get unsorted items
+    //     return collectionsApi.getAll()
+    // })
 
     // config.addFilter('console', value => {
     //     console.log(JSON.stringify(value, null, 2))

@@ -35,9 +35,10 @@ A template for traditional websites, with multiple pages.
 ## Some Notes
 
 ### CSS imports
-
 Use the `@import` word in CSS. The CSS build process will automatically bundle
 any `@imports` in the stylesheet, because we are using [lightning CSS](https://github.com/5t3ph/eleventy-plugin-lightningcss?tab=readme-ov-file#features).
+
+#### example
 
 ```css
 /* a11y */
@@ -50,3 +51,20 @@ any `@imports` in the stylesheet, because we are using [lightning CSS](https://g
 
 Any pages should go in the `src/pages/` folder. They will be compiled correctly
 to individual pages on the site.
+
+### data
+
+Put arbitrary data in the `src/_data` folder. You can access it in templates
+like this:
+
+```html
+<title>{{ site.title }}</title>
+```
+
+given a `_data` folder like this:
+
+```
+src/_data
+├── client.js
+└── site.json
+```
