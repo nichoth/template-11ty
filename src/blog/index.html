@@ -1,5 +1,5 @@
 ---
-title: index
+title: 'index'
 tags: ['index']
 className: ['index']
 ---
@@ -7,9 +7,11 @@ className: ['index']
 <h2>The blog</h2>
 
 <ul>
-    {% for post in collections.post %}
-        <li>
-            {{ post.data.title }}
-        </li>
+    {% for post in collections.blog %}
+        {% if post.data.title != 'index' %}
+            <li>
+                {{ post.data.title }}
+            </li>
+        {% endif %}
     {% endfor %}
 </ul>

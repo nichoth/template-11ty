@@ -34,7 +34,7 @@
     <title>{{ site.title }}</title>
 </head>
 
-<body class="{{ className.join(' ') }}">
+<body class="{{ className | join(' ')}}">
     <!--Screen reader skip main nav-->
     <a
         class="visually-hidden"

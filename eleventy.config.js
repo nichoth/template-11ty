@@ -38,10 +38,10 @@ export default async function (config) {
         compile: jsCompiler
     })
 
-    // config.addCollection('myCollectionName', async (collectionsApi) => {
-    //     // get unsorted items
-    //     return collectionsApi.getAll()
-    // })
+    config.addCollection('myCollectionName', async (collectionsApi) => {
+        // get unsorted items
+        return collectionsApi.getAll()
+    })
 
     // config.addFilter('console', value => {
     //     console.log(JSON.stringify(value, null, 2))
