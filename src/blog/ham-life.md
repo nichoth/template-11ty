@@ -1,6 +1,6 @@
 ---
 title: Ham Party
-slug: ham-life
+slug: ham-life-123
 published: true
 date: 2025-04-21
 tags:
