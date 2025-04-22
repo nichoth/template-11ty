@@ -85,8 +85,6 @@ export default async function (config) {
         />`
     })
 
-    // sizes="(max-width:600px) 100vw, 50vw"
-
     /**
      * Create the `srcset` attribute.
      * @returns {string} The srcset attribute
