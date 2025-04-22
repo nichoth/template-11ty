@@ -2,6 +2,24 @@ media:
   input: src/assets/images
   output: /src/assets/images
 content:
+  - name: pages
+    type: collection
+    path: 'src/pages'
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: body
+        label: Body
+        type: rich-text
+      - name: description
+        label: Description
+        type: text
+        description: A description used in the social preview
+      - name: cover
+        label: Preview image
+        type: image
+        description: Image used in the preview on social networks (e.g. Facebook, Bluesky...)
   - name: posts
     label: Posts
     type: collection
@@ -39,7 +57,7 @@ content:
           multiple: true
       - name: body
         label: Body
-        description: The congtent
+        description: The content
         type: rich-text
       - name: description
         label: Description

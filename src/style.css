@@ -3,16 +3,25 @@
 /* normalize */
 @import url("../node_modules/@substrate-system/css-normalize/dist/index.min.css");
 
+/*
+    see https://lightningcss.dev/transpilation.html#custom-media-queries
+    This is enabled by default in the plugin
+    https://github.com/5t3ph/eleventy-plugin-lightningcss?tab=readme-ov-file#features
+*/
+@custom-media --small (max-device-width: 600);
+
 body {
     background-color: pink;
     margin: 1rem;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
-h1, h2 {
+h1, h2, p {
     margin-bottom: 1rem;
 }
 
-p {
-    margin-bottom: 1rem;
+@media (--small) {
+    .example {
+        color: green;
+    }
 }

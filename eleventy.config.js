@@ -24,7 +24,7 @@ const cld = new Cloudinary({
 
 /**
  * __lightningCSS__
- * See {@link https://github.com/5t3ph/eleventy-plugin-lightningcss | Lightning CSS docs}
+ * See {@link https://github.com/5t3ph/eleventy-plugin-lightningcss | Lightning CSS plugin docs}
  *
  * enables the following LightningCSS flags by default:
  *   - bundling - enables including other files via the `@import` syntax
@@ -107,15 +107,6 @@ export default async function (config) {
         outputFileExtension: 'js',
         compile: jsCompiler
     })
-
-    // config.addCollection('myCollectionName', async (collectionsApi) => {
-    //     // get unsorted items
-    //     return collectionsApi.getAll()
-    // })
-
-    // config.addFilter('console', value => {
-    //     console.log(JSON.stringify(value, null, 2))
-    // })
 
     config.setInputDirectory('src')
     config.setOutputDirectory('public')
