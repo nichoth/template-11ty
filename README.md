@@ -73,9 +73,19 @@ https://res.cloudinary.com/.../image-name 480w
 Modify the function `.addShortCode('cloudinary` function in [eleventy.config.js](./eleventy.config.js)
 to change this.
 
+### CSS
+
+#### breakpoints
+
+The lightningCSS plugin [includes support for custom media queries](https://github.com/5t3ph/eleventy-plugin-lightningcss?tab=readme-ov-file#features) by default.
+
+Define your breakpoints in [src/style.css](https://github.com/nichoth/template-11ty/blob/main/src/style.css#L11).
+
+See [lightning CSS docs](https://lightningcss.dev/transpilation.html#custom-media-queries).
 
 
 ### CSS imports
+
 Use the `@import` word in CSS. The CSS build process will automatically bundle
 any `@imports` in the stylesheet, because we are using [lightning CSS](https://github.com/5t3ph/eleventy-plugin-lightningcss?tab=readme-ov-file#features).
 
@@ -93,7 +103,9 @@ any `@imports` in the stylesheet, because we are using [lightning CSS](https://g
 ### site pages
 
 Any pages should go in the `src/pages/` folder. They will be compiled correctly
-to individual pages on the site.
+to individual pages on the site, because we are using the `permalink` field
+in each file. This is defined as a [computed field](https://www.11ty.dev/docs/data-computed/)
+in 11ty, in the [src/pages/pages.json file](./src/pages/pages.json).
 
 
 

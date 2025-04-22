@@ -4,6 +4,7 @@ media:
 content:
   - name: pages
     type: collection
+    filename: '{fields.slug}.md'
     path: 'src/pages'
     view:
       fields: [ title, slug, description, cover, body ]
