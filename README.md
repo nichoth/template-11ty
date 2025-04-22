@@ -19,7 +19,13 @@ A template for traditional websites, with multiple pages.
 
 - [Use](#use)
 - [Some Notes](#some-notes)
+  * [conventions](#conventions)
+  * [config](#config)
   * [CSS imports](#css-imports)
+  * [site pages](#site-pages)
+  * [data](#data)
+- [tangential notes](#tangential-notes)
+  * [responsive images](#responsive-images)
 
 <!-- tocstop -->
 
