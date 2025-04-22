@@ -6,7 +6,7 @@ content:
     type: collection
     path: 'src/pages'
     view:
-      fields: [ title, permaLink, description, cover, body ]
+      fields: [ title, slug, description, cover, body ]
     fields:
       - name: title
         label: Title
@@ -18,7 +18,7 @@ content:
         label: Description
         type: text
         description: A description used in the social preview
-      - name: permaLink
+      - name: slug
         label: Slug
         type: string
         description: The page's path in the URL, e.g. `example-path`
