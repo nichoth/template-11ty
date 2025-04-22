@@ -91,9 +91,7 @@ export default async function (config) {
     config.addShortcode('srcset', (
         /** @type {string} */ filePath,
     ) => {
-        console.log('**filepath**', filePath)
         const id = filePath.split('/').pop()?.split('.')?.shift()
-        console.log('**id**', id)
 
         if (!id) throw new Error('Bad filename')
 
