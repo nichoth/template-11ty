@@ -151,7 +151,7 @@ function jsCompiler (_content, _path) {
     // put every file in the public path corresponding to the src path
     const pathParts = _path.split('src')
     const tail = pathParts.pop()
-    const pathContainingFile = tail.split('/')
+    const pathContainingFile = tail.split('/').filter(Boolean)
     pathContainingFile.pop()
 
     return async () => {
