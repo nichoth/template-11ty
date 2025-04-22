@@ -8,23 +8,24 @@ import pluginSitemap from '@nichoth/eleventy-plugin-sitemap'
 import { DateTime } from 'luxon'
 import client from './src/_data/client.js'
 import { fileURLToPath } from 'node:url'
-import { v2 as cloudinary } from 'cloudinary'
-// import { Cloudinary } from '@cloudinary/url-gen'
-// import { CloudinarySrcset } from '@substrate-system/image/cloudinary/srcset'
+// import { v2 as cloudinary } from 'cloudinary'
+import { imageName } from './util.js'
+import { Cloudinary } from '@cloudinary/url-gen'
+import { CloudinarySrcset } from '@substrate-system/image/cloudinary/srcset'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-cloudinary.config({
-    secure: true,
-    cloud_name: process.env.CLOUDINARY_CLOUD_NAME
-})
-
-// const cld = new Cloudinary({
-//     cloud: { cloudName: 'dvbjyg3cm' },
-//     url: {
-//         secure: true  // force https, set to false to force http
-//     }
+// cloudinary.config({
+//     secure: true,
+//     cloud_name: process.env.CLOUDINARY_CLOUD_NAME
 // })
+
+const cld = new Cloudinary({
+    cloud: { cloudName: 'dvbjyg3cm' },
+    url: {
+        secure: true  // force https, set to false to force http
+    }
+})
 
 /**
  * __lightningCSS__
@@ -61,21 +62,22 @@ export default async function (config) {
         /** @type {string} */alt = ''
     ) => {
         const id = filePath.split('/').pop()?.split('.')?.shift()
+        if (!id) throw new Error('Bad filename')
         console.log('**id**', id)
-        const image = cloudinary.image('client-data/' + id, {
-            alt,
-            width
-        })
+        // const image = cloudinary.image('client-data/' + id, {
+        //     alt,
+        //     width
+        // })
 
-        console.log('**the image**', image)
+        // console.log('**the image**', image)
 
-        return image
+        // return image
 
-        // const image = cld.image('client-data/' + id)
-        // const { defaultSrcset } = CloudinarySrcset(cld)
+        const image = cld.image(imageName(id))
+        const { defaultSrcset } = CloudinarySrcset(cld)
         // const { Image } = CloudinaryImage('dvbjyg3cm')
 
-        // const srcset = defaultSrcset('client-data/' + id)
+        const srcset = defaultSrcset(imageName(id))
 
         // const html = Image({
         //     filename: 'client-data/' + id,
@@ -84,12 +86,12 @@ export default async function (config) {
 
         // console.log('**the html**', html)
 
-        // return `<img
-        //     alt="${alt}"
-        //     srcset="${srcset}"
-        //     ${width ? `width=${width}` : ''}
-        //     src=${image.toURL()}
-        // />`
+        return `<img
+            alt="${alt}"
+            srcset="${srcset}"
+            ${width ? `width=${width}` : ''}
+            src=${image.toURL()}
+        />`
     })
 
     config.addShortcode('srcset', (

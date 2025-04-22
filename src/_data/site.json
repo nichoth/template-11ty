@@ -2,5 +2,6 @@
   "title": "Example Website 123",
   "description": "A template for eleventy",
   "url": "https://abc.com",
-  "cover": "/src/assets/images/cinnamon-roll.jpg"
+  "cover": "/src/assets/images/cinnamon-roll.jpg",
+  "repo": "template-11ty"
 }
