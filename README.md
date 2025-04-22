@@ -39,6 +39,36 @@ A template for traditional websites, with multiple pages.
 prefix of the repository name, for example `company.image.jpg`. Any non-client
 images should be saved with a prefix of `system`, eg `system.image-name.jpg`.
 
+### config
+Some config data is in [src/_data/config.js](./src/_data/config.js). 
+
+#### `sizes`
+Use the config file to set the `sizes` media query used in `img` tags.
+By default it is
+
+```
+(max-width:600px) 100vw, 50vw
+```
+
+Which means that if the screen is smaller than 600px, the image will be `100vw`,
+and if the screen is larger than 600px, the image will be `50vw`.
+
+#### `srcset`
+
+By default the `srcset` attribute on images will be like:
+
+```
+https://res.cloudinary.com/.../image-name 1025w,
+https://res.cloudinary.com/.../image-name 1024w,
+https://res.cloudinary.com/.../image-name 768w,
+https://res.cloudinary.com/.../image-name 480w
+```
+
+Modify the function `.addShortCode('cloudinary` function in [eleventy.config.js](./eleventy.config.js)
+to change this.
+
+
+
 ### CSS imports
 Use the `@import` word in CSS. The CSS build process will automatically bundle
 any `@imports` in the stylesheet, because we are using [lightning CSS](https://github.com/5t3ph/eleventy-plugin-lightningcss?tab=readme-ov-file#features).
@@ -52,10 +82,14 @@ any `@imports` in the stylesheet, because we are using [lightning CSS](https://g
 @import url("../node_modules/@substrate-system/css-normalize/dist/index.min.css");
 ```
 
+
+
 ### site pages
 
 Any pages should go in the `src/pages/` folder. They will be compiled correctly
 to individual pages on the site.
+
+
 
 ### data
 
@@ -73,6 +107,8 @@ src/_data
 ├── client.js
 └── site.json
 ```
+
+## tangential notes
 
 ### responsive images
 

@@ -11,13 +11,9 @@ import { fileURLToPath } from 'node:url'
 import { imageName } from './util.js'
 import { Cloudinary } from '@cloudinary/url-gen'
 import { CloudinarySrcset } from '@substrate-system/image/cloudinary/srcset'
+import { config as siteConfig } from './src/_data/config.js'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
-
-// cloudinary.config({
-//     secure: true,
-//     cloud_name: process.env.CLOUDINARY_CLOUD_NAME
-// })
 
 const cld = new Cloudinary({
     cloud: { cloudName: 'dvbjyg3cm' },
@@ -62,18 +58,19 @@ export default async function (config) {
     ) => {
         const id = filePath.split('/').pop()?.split('.')?.shift()
         if (!id) throw new Error('Bad filename')
-        console.log('**id**', id)
 
         const image = cld.image(imageName(id))
         const { defaultSrcset } = CloudinarySrcset(cld)
 
         const srcset = defaultSrcset(imageName(id))
-        console.log('**srcs**', srcset)
 
         // __sizes__
+        // @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#sizes
+        //
         // 1. A media condition -- (max-width:600px)
         // 2. The width of the slot the image will fill when the media condition
-        //    is true (480px)
+        //    is true (100vw)
+        // 3. last is the default size -- 50vw
         //
         // here,
         // if the screen is less than 600px, then the image will be 100vw wide,
@@ -84,10 +81,16 @@ export default async function (config) {
             srcset="${srcset}"
             ${width ? `width=${width}` : ''}
             src=${image.toURL()}
-            sizes="(max-width:600px) 100vw, 50vw"
+            sizes="${siteConfig.image.sizes}"
         />`
     })
 
+    // sizes="(max-width:600px) 100vw, 50vw"
+
+    /**
+     * Create the `srcset` attribute.
+     * @returns {string} The srcset attribute
+     */
     config.addShortcode('srcset', (
         /** @type {string} */ filePath,
     ) => {
@@ -138,14 +141,15 @@ export default async function (config) {
         })
     }
 
-    return config
-    // return {
-    //     dir: {
-    //         input: 'src',
-    //         output: 'public'
-    //     },
-    //     htmlTemplateEngine: 'njk',
-    // }
+    return {
+        dir: {
+            input: 'src',
+            output: 'public',
+            includes: '_includes',
+            data: '_data',
+        },
+        htmlTemplateEngine: 'njk',
+    }
 }
 
 function jsCompiler (_content, _path) {
