@@ -6,7 +6,7 @@ content:
     type: collection
     path: 'src/pages'
     view:
-      fields: [ title, body, description, permaLink, cover ]
+      fields: [ title, permaLink, description, cover, body ]
     fields:
       - name: title
         label: Title
