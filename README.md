@@ -73,3 +73,48 @@ src/_data
 ├── client.js
 └── site.json
 ```
+
+### responsive images
+
+Two things to think about -- `sizes` attribute and `srcset` attribute.
+
+#### [the sizes attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#sizes)
+
+> One or more strings separated by commas, indicating a set of source sizes.
+> Each source size consists of:
+>   1. A media condition. This must be omitted for the last item in the list.
+>   1. A source size value.
+
+
+> Media Conditions describe properties of the viewport, not of the image.
+
+> the source size descriptor is used to specify the width to use for the image
+
+> For example, `(max-height: 500px) 1000px` proposes to use a source of 1000px
+> width, if the viewport is not higher than 500px.
+
+> [!NOTE]  
+> If the srcset attribute is absent, or contains no values with a width
+> descriptor, then the sizes attribute has no effect.
+
+
+#### [the `srcset` attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#srcset)
+
+Indicate the possible image sources.
+
+>
+> One or more strings separated by commas. Each string is composed of:
+>   1. A URL to an image
+>   1. Optional, a whitespace followed by one of: a width descriptor or a pixel
+>      density descriptor.
+>
+
+
+> It is incorrect to mix width descriptors and pixel density descriptors in the
+> same srcset attribute.
+
+> [!NOTE]  
+> If the srcset attribute uses width descriptors, the sizes attribute must also
+> be present, or the srcset itself will be ignored.
+
+

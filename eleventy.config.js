@@ -8,7 +8,6 @@ import pluginSitemap from '@nichoth/eleventy-plugin-sitemap'
 import { DateTime } from 'luxon'
 import client from './src/_data/client.js'
 import { fileURLToPath } from 'node:url'
-// import { v2 as cloudinary } from 'cloudinary'
 import { imageName } from './util.js'
 import { Cloudinary } from '@cloudinary/url-gen'
 import { CloudinarySrcset } from '@substrate-system/image/cloudinary/srcset'
@@ -64,33 +63,28 @@ export default async function (config) {
         const id = filePath.split('/').pop()?.split('.')?.shift()
         if (!id) throw new Error('Bad filename')
         console.log('**id**', id)
-        // const image = cloudinary.image('client-data/' + id, {
-        //     alt,
-        //     width
-        // })
-
-        // console.log('**the image**', image)
-
-        // return image
 
         const image = cld.image(imageName(id))
         const { defaultSrcset } = CloudinarySrcset(cld)
-        // const { Image } = CloudinaryImage('dvbjyg3cm')
 
         const srcset = defaultSrcset(imageName(id))
+        console.log('**srcs**', srcset)
 
-        // const html = Image({
-        //     filename: 'client-data/' + id,
-        //     alt
-        // })
-
-        // console.log('**the html**', html)
+        // __sizes__
+        // 1. A media condition -- (max-width:600px)
+        // 2. The width of the slot the image will fill when the media condition
+        //    is true (480px)
+        //
+        // here,
+        // if the screen is less than 600px, then the image will be 100vw wide,
+        // else 50vw
 
         return `<img
             alt="${alt}"
             srcset="${srcset}"
             ${width ? `width=${width}` : ''}
             src=${image.toURL()}
+            sizes="(max-width:600px) 100vw, 50vw"
         />`
     })
 
@@ -101,11 +95,10 @@ export default async function (config) {
         const id = filePath.split('/').pop()?.split('.')?.shift()
         console.log('**id**', id)
 
-        // const image = cloudinary.image('client-data/' + id)
+        if (!id) throw new Error('Bad filename')
 
-        // const image = cld.image('client-data/' + id)
         const { defaultSrcset } = CloudinarySrcset(cld)
-        const srcset = defaultSrcset('client-data/' + id)
+        const srcset = defaultSrcset(imageName(id))
         return srcset
     })
 
