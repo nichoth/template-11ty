@@ -96,19 +96,17 @@ export default async function (config) {
 
     config.addShortcode('srcset', (
         /** @type {string} */ filePath,
-        /** @type {number} */ width = 0,
-        /** @type {string} */ alt = ''
     ) => {
         console.log('**filepath**', filePath)
         const id = filePath.split('/').pop()?.split('.')?.shift()
         console.log('**id**', id)
 
-        const image = cloudinary.image('client-data/' + id)
+        // const image = cloudinary.image('client-data/' + id)
 
         // const image = cld.image('client-data/' + id)
-        // const { defaultSrcset } = CloudinarySrcset(cld)
-        // const srcset = defaultSrcset('client-data/' + id)
-        // return srcset
+        const { defaultSrcset } = CloudinarySrcset(cld)
+        const srcset = defaultSrcset('client-data/' + id)
+        return srcset
     })
 
     config.addExtension('ts', {
