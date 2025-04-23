@@ -14,6 +14,14 @@ body {
     background-color: pink;
     margin: 1rem;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+    &.blog {
+        & img {
+            /* width: 200px;
+            height: auto; */
+            border: 3px solid cyan;
+        }
+    }
 }
 
 h1, h2, p {

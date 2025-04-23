@@ -87,6 +87,28 @@ export default async function (config) {
     })
 
     /**
+     * Create img tags for system files, not client files.
+     */
+    config.addShortcode('cloudinary.system', (
+        /** @type {string} */filePath,
+        /** @type {number} */width = 0,
+        /** @type {string} */alt = ''
+    ) => {
+        const id = getFileFromPath(filePath)
+        const { defaultSrcset } = CloudinarySrcset(cld)
+        const image = cld.image(imageName.system(id))
+        const srcset = defaultSrcset(imageName.system(id))
+
+        return `<img
+            alt="${alt}"
+            srcset="${srcset}"
+            ${width ? `width=${width}` : ''}
+            src=${image.toURL()}
+            sizes="${siteConfig.image.sizes}"
+        />`
+    })
+
+    /**
      * Return the the URL for the og:image meta tag.
      */
     config.addShortcode('og_image', (
