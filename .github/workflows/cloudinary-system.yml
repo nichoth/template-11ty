@@ -1,0 +1,27 @@
+name: Cloudinary Upload, the `system` files
+
+on:
+    push:
+      branches:
+        - 'main'
+      paths:
+        - 'src/assets/system/*'
+
+jobs:
+  deploy:
+    name: Cloudinary Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    
+    - name: Push to Cloudinary
+      uses: nichoth/cloudinary-upload-action@v3.13
+      with:
+          cloud-name: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          api-key: ${{ secrets.CLOUDINARY_API_KEY }}
+          api-secret: ${{ secrets.CLOUDINARY_API_SECRET }}
+          public_id_prefix: "${{ github.event.repository.name }}.system."
+          reset: true
+          images: "./src/assets/system/*"

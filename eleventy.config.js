@@ -87,7 +87,7 @@ export default async function (config) {
     })
 
     /**
-     * Return the the meta og:image tag.
+     * Return the the URL for the og:image meta tag.
      */
     config.addShortcode('og_image', (
         /** @type {string} */filepath
@@ -100,7 +100,6 @@ export default async function (config) {
                 .gravity(focusOn(FocusOn.faces())))
             .toURL())
 
-        console.log('**url**', url)
         return url
     })
 
