@@ -27,6 +27,10 @@ content:
         label: Preview image
         type: image
         description: Image used in the preview on social networks (e.g. Facebook, Bluesky...)
+      - name: cover-alt
+        label: alt text
+        type: string
+        description: The `alt` text for the social preview image
   - name: posts
     label: Posts
     type: collection
@@ -45,10 +49,6 @@ content:
         maxlength: 600  # kind of arbitrary
         pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
         description: The post name, for the URL. Should be all lowercase, no spaces.
-      - name: alt
-        label: Image alt text
-        type: string
-        description: Text that described the image in the post, if one exists, for visiblity limitations.
       - name: published
         label: Published
         type: boolean
@@ -70,14 +70,22 @@ content:
         label: Description
         type: text
         description: A description used in the social preview
-      - name: cover
-        label: Preview image
-        type: image
-        description: Image used in the social preview on social networks (e.g. Facebook, Bluesky...)
       - name: picture
         label: Image
         type: image
         description: An image inside the post
+      - name: alt
+        label: Image alt text
+        type: string
+        description: Text that described the image in the post, if one exists, for visiblity limitations.
+      - name: cover
+        label: Preview image
+        type: image
+        description: Image used in the social preview on social networks (e.g. Facebook, Bluesky...)
+      - name: cover-alt
+        label: Alt
+        type: string
+        description: The `alt` text for the social preview image
   - name: site
     label: Site settings
     path: src/_data/site.json

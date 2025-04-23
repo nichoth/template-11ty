@@ -128,6 +128,36 @@ src/_data
 
 ## tangential notes
 
+### social preview images
+
+* recommended resolution is `1200 x 630`
+* aspect ratio is `1.91:1`
+
+#### example
+
+>
+> You'll notice that I have merged the OpenGraph tags:
+> `name="twitter:image" property="og:image"`
+>
+
+```html
+<meta
+  name="twitter:image"
+  property="og:image"
+  content="{{ site.cloudinary_url }}w_1200,f_auto/l_juanfernandes-logo,w_100,g_south_east,x_60,y_40/l_text:Georgia_80_bold_center:{{ title }},co_rgb:eee,c_fit,w_600/{{ postImage }}"
+/>
+
+<meta name="twitter:image:alt" property="og:image:alt" content="{{ title }}" />
+```
+
+
+#### See these posts
+
+* [braydoncoyer.dev](https://www.braydoncoyer.dev/blog/how-to-dynamically-create-open-graph-images-with-cloudinary-and-next-js).
+* [juanfernandes.uk/blog/automated-open-graph-images-with-11ty...](https://www.juanfernandes.uk/blog/automated-open-graph-images-with-11ty-and-cloudinary/)
+
+
+
 ### responsive images
 
 Two things to think about -- `sizes` attribute and `srcset` attribute.

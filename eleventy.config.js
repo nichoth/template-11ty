@@ -6,6 +6,9 @@ import htmlmin from 'html-minifier-terser'
 import path from 'node:path'
 import pluginSitemap from '@nichoth/eleventy-plugin-sitemap'
 import { DateTime } from 'luxon'
+import { fill } from '@cloudinary/url-gen/actions/resize'
+import { FocusOn } from '@cloudinary/url-gen/qualifiers/focusOn'
+import { focusOn } from '@cloudinary/url-gen/qualifiers/gravity'
 import client from './src/_data/client.js'
 import { fileURLToPath } from 'node:url'
 import { imageName } from './util.js'
@@ -56,9 +59,7 @@ export default async function (config) {
         /** @type {number} */width = 0,
         /** @type {string} */alt = ''
     ) => {
-        const id = filePath.split('/').pop()?.split('.')?.shift()
-        if (!id) throw new Error('Bad filename')
-
+        const id = getFileFromPath(filePath)
         const image = cld.image(imageName(id))
         const { defaultSrcset } = CloudinarySrcset(cld)
 
@@ -83,6 +84,34 @@ export default async function (config) {
             src=${image.toURL()}
             sizes="${siteConfig.image.sizes}"
         />`
+    })
+
+    /**
+     * Return the the meta og:image tag.
+     */
+    config.addShortcode('og_image', (
+        /** @type {string} */filepath
+    ) => {
+        const id = getFileFromPath(filepath)
+        const url = (cld.image(imageName(id))
+            .resize(fill()
+                .width(1200)
+                .height(630)
+                .gravity(focusOn(FocusOn.faces())))
+            .toURL())
+
+        console.log('**url**', url)
+        return url
+    })
+
+    /**
+     * Get the filename, without extension, given a file path.
+     */
+    config.addShortcode('filename', (
+        /** @type {string} */ filepath,
+    ) => {
+        const name = getFileFromPath(filepath)
+        return name
     })
 
     /**
@@ -163,4 +192,17 @@ function jsCompiler (_content, _path) {
             minify: !(process.env.ELEVENTY_ENV === 'development')
         })
     }
+}
+
+/**
+ * Take a path, return the filename without extension.
+ * This assumes files are named like `name.ext`.
+ *
+ * @param {string} filepath The path to parse
+ * @returns {string} The filename, without preceeding path.
+ */
+function getFileFromPath (filepath) {
+    const id = filepath.split('/').pop()?.split('.')?.shift()
+    if (!id) throw new Error('Invalid filename')
+    return id
 }
