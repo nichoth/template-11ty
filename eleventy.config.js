@@ -52,7 +52,7 @@ export default async function (config) {
      * Create an `img` tag with good `src` and `srcset` attributes.
      *
      * In the posts, data.picture is like `/src/assets/images/iguana.jpg`.
-     * In cloudinary, public ID is `client-data/iguana`
+     * In cloudinary, public ID is like `repo-name.iguana`
      */
     config.addShortcode('cloudinary', (
         /** @type {string} */filePath,
