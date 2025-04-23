@@ -24,4 +24,4 @@ jobs:
           api-secret: ${{ secrets.CLOUDINARY_API_SECRET }}
           public_id_prefix: "${{ github.event.repository.name }}.system."
           reset: true
-          images: "./src/assets/system/*"
+          images: "./src/assets/system/*.{jpg,png,jpeg,webp,avif,gif,svg}"
