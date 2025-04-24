@@ -1,7 +1,7 @@
 {
     "layout": "layout",
     "className": ["page"],
-    "tags": ["page"],
+    "tags": ["page", "sitemap"],
     "eleventyComputed": {
         "permalink": "/{{ slug }}/"
     }

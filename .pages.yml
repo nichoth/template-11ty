@@ -20,8 +20,11 @@ content:
         type: text
         description: A description used in the social preview
       - name: slug
+        pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+        maxlength: 600  # kind of arbitrary
         label: Slug
         type: string
+        placeholder: abc-123
         description: The page's path in the URL, e.g. `example-path`
       - name: cover
         label: Preview image

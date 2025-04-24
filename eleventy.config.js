@@ -152,16 +152,6 @@ export default async function (config) {
     })
 
     /**
-     * Get the filename, without extension, given a file path.
-     */
-    config.addShortcode('filename', (
-        /** @type {string} */ filepath,
-    ) => {
-        const name = getFileFromPath(filepath)
-        return name
-    })
-
-    /**
      * Create the `srcset` attribute.
      * @returns {string} The srcset attribute
      */
