@@ -8,8 +8,8 @@ import pluginSitemap from '@nichoth/eleventy-plugin-sitemap'
 import { readFile } from 'node:fs/promises'
 import { DateTime } from 'luxon'
 import { fill } from '@cloudinary/url-gen/actions/resize'
-import { FocusOn } from '@cloudinary/url-gen/qualifiers/focusOn'
-import { focusOn } from '@cloudinary/url-gen/qualifiers/gravity'
+// import { FocusOn } from '@cloudinary/url-gen/qualifiers/focusOn'
+// import { focusOn } from '@cloudinary/url-gen/qualifiers/gravity'
 import client from './src/_data/client.js'
 import { Cloudinary } from '@cloudinary/url-gen'
 import { CloudinarySrcset } from '@substrate-system/image/cloudinary/srcset'
@@ -70,7 +70,7 @@ export default async function (config) {
         const type = await fileTypeFromBuffer(localFile)
         if (!type) throw new Error('not file type')
         const { mime } = type
-        const buf = await sharp(localFile).resize(8).toBuffer()
+        const buf = await bigImage.resize(8).toBuffer()
         const dataUri = 'data:' + mime + ';base64,' + buf.toString('base64')
 
         return `<div class="image"><img
@@ -163,8 +163,7 @@ export default async function (config) {
         const url = (cld.image(imageName(id))
             .resize(fill()
                 .width(1200)
-                .height(630)
-                .gravity(focusOn(FocusOn.faces())))
+                .height(630))
             .toURL())
 
         return url

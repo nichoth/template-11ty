@@ -19,7 +19,7 @@ img {
 
 @keyframes sharpen {
     from {
-        filter: blur(30px);
+        filter: blur(40px);
     }
 
     to {
