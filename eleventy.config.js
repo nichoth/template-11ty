@@ -55,18 +55,16 @@ export default async function (config) {
         /** @type {string} */filePath,
         /** @type {string} */loading = '',
         /** @type {string} */alt = '',
-        /** @type {string|undefined} */placeholder = undefined
     ) => {
         const id = getFileFromPath(filePath)
         const image = cld.image(imageName(id))
         const { defaultSrcset } = CloudinarySrcset(cld)
         const srcset = defaultSrcset(imageName(id))
-        console.log('**the local path**', filePath)
-        console.log('**place holding**', placeholder)
         const localFile = await readFile(path.join(__dirname, 'src', filePath))
-        console.log('local file...', localFile)
-        const metadata = await sharp(localFile).metadata()
-        console.log('metadata..............', JSON.stringify(metadata, null, 2))
+        const bigImage = sharp(localFile)
+        const metadata = await bigImage.metadata()
+        if (!metadata.width) throw new Error('not width')
+        if (!metadata.height) throw new Error('not height')
 
         // create base64 placeholder image
         const type = await fileTypeFromBuffer(localFile)
@@ -75,23 +73,45 @@ export default async function (config) {
         const buf = await sharp(localFile).resize(8).toBuffer()
         const dataUri = 'data:' + mime + ';base64,' + buf.toString('base64')
 
-        // onload="console.log('loaded'); this.setAttribute('src', '${image.toURL()}');"
-        // class="blurry"
+        // const img = sharp(localFile).resize(8)
+        // const { info } = await img.toBuffer({ resolveWithObject: true })
+        // console.log('**the infooooooooo**', info)
+        // img.toBuffer((err, buf, info) => {
+        //     if (err) throw err
+        //     console.log('**the info**', info)
+        // })
+        // const smallMetadata = await img.metadata()
+        // if (!smallMetadata.width) throw new Error('not width')
+        // if (!smallMetadata.height) throw new Error('not height')
+        // console.log('**small meta**', smallMetadata)
 
-        return `<img
+        // const canvas = createCanvas(metadata.width, metadata.height)
+        // const ctx = canvas.getContext('2d')
+        // const imageData = ctx.createImageData(metadata.width, metadata.height)
+        // imageData.data.set(await bigImage.toBuffer())
+
+        // const blurhash = encode(
+        //     imageData.data,
+        //     imageData.width,
+        //     imageData.height,
+        //     4,
+        //     4
+        // )
+
+        // console.log('**hash ***', blurhash)
+
+        return `<div class="image"><img
             alt="${alt}"
+            style="background-image: url('${dataUri}');"
             class="blurry"
             srcset="${srcset}"
-            style="background-image: url('${dataUri}');"
             width=${metadata.width}
             height=${metadata.height}
             loading="${loading || 'lazy'}"
             src="${image.toURL()}"
             onload="this.className = 'sharp'"
             sizes="${siteConfig.image.sizes}"
-        />`
-
-        // src="${dataUri}"
+        /></div>`
     })
 
     /**

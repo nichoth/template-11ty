@@ -2,6 +2,8 @@
 @import url("../node_modules/@substrate-system/a11y/dist/index.min.css");
 /* normalize */
 @import url("../node_modules/@substrate-system/css-normalize/dist/index.min.css");
+
+/* application code */
 @import url("./images.css");
 
 /*
@@ -19,16 +21,16 @@ body {
     /* all pages add a class to the body */
     &.blog.index {
         & .image {
+            border: 3px solid cyan;
             overflow: hidden;
+            margin-bottom: 1rem;
             width: 400px;
         }
 
         & img {
             width: 100%;
-            border: 3px solid cyan;
             height: auto;
             object-fit: cover;
-            margin-bottom: 1rem;
         }
     }
 }

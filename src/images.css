@@ -1,3 +1,7 @@
+div.image {
+    overflow: hidden;
+}
+
 img {
     background-size: cover;
     background-repeat: no-repeat;
