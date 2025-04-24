@@ -2,6 +2,14 @@
 
 Some notes
 
+## bash
+
+Get the `type` field from package.json:
+
+```sh
+grep '"type":' "package.json" | sed 's/.*: "//' | sed 's/"[ ,}]*//'
+```
+
 The CLI works for generating base64 images
 
 ```sh
