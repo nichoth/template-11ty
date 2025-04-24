@@ -58,34 +58,6 @@ export default async function (config) {
     ) => {
         const img = await createImgTag(filePath, loading || 'lazy', alt)
         return `<div class="image">${img}</div>`
-
-        // const id = getFileFromPath(filePath)
-        // const image = cld.image(imageName.system(id))
-        // const { defaultSrcset } = CloudinarySrcset(cld)
-        // const srcset = defaultSrcset(imageName.system(id))
-        // const localFile = await readFile(path.join(__dirname, 'src', filePath))
-        // const bigImage = sharp(localFile)
-        // const metadata = await bigImage.metadata()
-
-        // // create base64 placeholder image
-        // const type = await fileTypeFromBuffer(localFile)
-        // if (!type) throw new Error('not file type')
-        // const { mime } = type
-        // const buf = await bigImage.resize(8).toBuffer()
-        // const dataUri = 'data:' + mime + ';base64,' + buf.toString('base64')
-
-        // return `<img
-        //     alt="${alt}"
-        //     style="background-image: url('${dataUri}');"
-        //     class="blurry"
-        //     srcset="${srcset}"
-        //     width=${metadata.width}
-        //     height=${metadata.height}
-        //     loading="${loading || 'lazy'}"
-        //     src="${image.toURL()}"
-        //     onload="this.className = 'sharp'"
-        //     sizes="${siteConfig.image.sizes}"
-        // />`
     })
 
     config.addShortcode('cloudinary_blurUp', async (
@@ -95,36 +67,6 @@ export default async function (config) {
     ) => {
         const img = await createImgTag(filePath, loading || 'lazy', alt)
         return `<div class="image">${img}</div>`
-
-        // const id = getFileFromPath(filePath)
-        // const image = cld.image(imageName(id))
-        // const { defaultSrcset } = CloudinarySrcset(cld)
-        // const srcset = defaultSrcset(imageName(id))
-        // const localFile = await readFile(path.join(__dirname, 'src', filePath))
-        // const bigImage = sharp(localFile)
-        // const metadata = await bigImage.metadata()
-        // if (!metadata.width) throw new Error('not width')
-        // if (!metadata.height) throw new Error('not height')
-
-        // // create base64 placeholder image
-        // const type = await fileTypeFromBuffer(localFile)
-        // if (!type) throw new Error('not file type')
-        // const { mime } = type
-        // const buf = await bigImage.resize(8).toBuffer()
-        // const dataUri = 'data:' + mime + ';base64,' + buf.toString('base64')
-
-        // return `<div class="image"><img
-        //     alt="${alt}"
-        //     style="background-image: url('${dataUri}');"
-        //     class="blurry"
-        //     srcset="${srcset}"
-        //     width=${metadata.width}
-        //     height=${metadata.height}
-        //     loading="${loading || 'lazy'}"
-        //     src="${image.toURL()}"
-        //     onload="this.className = 'sharp'"
-        //     sizes="${siteConfig.image.sizes}"
-        // /></div>`
     })
 
     /**
@@ -243,11 +185,6 @@ export default async function (config) {
     config.setInputDirectory('src')
     config.setOutputDirectory('public')
 
-    config.addPreprocessor('images', 'jpg,png,jpeg,gif', (data, content) => {
-        console.log('**pre processing**', data)
-        console.log('**pre processing**', content)
-    })
-
     config.addPlugin(pluginSitemap, {
         sitemap: {
             hostname: client.domain,
@@ -351,7 +288,7 @@ async function createImgTag (
     const filetype = await fileTypeFromBuffer(localFile)
     if (!filetype) throw new Error('not file type')
     const { mime } = filetype
-    const buf = await bigImage.resize(8).toBuffer()
+    const buf = await bigImage.resize(16).toBuffer()
     const dataUri = 'data:' + mime + ';base64,' + buf.toString('base64')
 
     return `<img
@@ -363,7 +300,7 @@ async function createImgTag (
         height=${metadata.height}
         loading="${loading || 'lazy'}"
         src="${image.toURL()}"
-        onload="this.className = 'sharp'"
+        onload="this.className = 'sharp loaded'; setTimeout(() => this.classList.remove('loaded'), 1)"
         sizes="${siteConfig.image.sizes}"
     />`
 }

@@ -5,10 +5,16 @@ div.image {
 img {
     background-size: cover;
     background-repeat: no-repeat;
-    transition: opacity 0.6s;
+    transition: opacity 1s;
 
     &.sharp {
         animation: sharpen 0.6s both;
+        opacity: 1;
+
+        /* this is for a cross-fade with the CSS background image */
+        &.loaded {
+            opacity: 0;
+        }
     }
 
     &.blurry {
