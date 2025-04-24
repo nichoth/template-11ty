@@ -51,40 +51,80 @@ export default async function (config) {
 
     config.addShortcode('year', () => `${new Date().getFullYear()}`)
 
-    config.addShortcode('cloudinary_blurUp', async (
+    config.addShortcode('cloudinary_system_blurUp', async (
         /** @type {string} */filePath,
-        /** @type {string} */loading = '',
+        /** @type {'lazy'|''} */loading = '',
         /** @type {string} */alt = '',
     ) => {
-        const id = getFileFromPath(filePath)
-        const image = cld.image(imageName(id))
-        const { defaultSrcset } = CloudinarySrcset(cld)
-        const srcset = defaultSrcset(imageName(id))
-        const localFile = await readFile(path.join(__dirname, 'src', filePath))
-        const bigImage = sharp(localFile)
-        const metadata = await bigImage.metadata()
-        if (!metadata.width) throw new Error('not width')
-        if (!metadata.height) throw new Error('not height')
+        const img = await createImgTag(filePath, loading || 'lazy', alt)
+        return `<div class="image">${img}</div>`
 
-        // create base64 placeholder image
-        const type = await fileTypeFromBuffer(localFile)
-        if (!type) throw new Error('not file type')
-        const { mime } = type
-        const buf = await bigImage.resize(8).toBuffer()
-        const dataUri = 'data:' + mime + ';base64,' + buf.toString('base64')
+        // const id = getFileFromPath(filePath)
+        // const image = cld.image(imageName.system(id))
+        // const { defaultSrcset } = CloudinarySrcset(cld)
+        // const srcset = defaultSrcset(imageName.system(id))
+        // const localFile = await readFile(path.join(__dirname, 'src', filePath))
+        // const bigImage = sharp(localFile)
+        // const metadata = await bigImage.metadata()
 
-        return `<div class="image"><img
-            alt="${alt}"
-            style="background-image: url('${dataUri}');"
-            class="blurry"
-            srcset="${srcset}"
-            width=${metadata.width}
-            height=${metadata.height}
-            loading="${loading || 'lazy'}"
-            src="${image.toURL()}"
-            onload="this.className = 'sharp'"
-            sizes="${siteConfig.image.sizes}"
-        /></div>`
+        // // create base64 placeholder image
+        // const type = await fileTypeFromBuffer(localFile)
+        // if (!type) throw new Error('not file type')
+        // const { mime } = type
+        // const buf = await bigImage.resize(8).toBuffer()
+        // const dataUri = 'data:' + mime + ';base64,' + buf.toString('base64')
+
+        // return `<img
+        //     alt="${alt}"
+        //     style="background-image: url('${dataUri}');"
+        //     class="blurry"
+        //     srcset="${srcset}"
+        //     width=${metadata.width}
+        //     height=${metadata.height}
+        //     loading="${loading || 'lazy'}"
+        //     src="${image.toURL()}"
+        //     onload="this.className = 'sharp'"
+        //     sizes="${siteConfig.image.sizes}"
+        // />`
+    })
+
+    config.addShortcode('cloudinary_blurUp', async (
+        /** @type {string} */filePath,
+        /** @type {'lazy'|''} */loading = '',
+        /** @type {string} */alt = '',
+    ) => {
+        const img = await createImgTag(filePath, loading || 'lazy', alt)
+        return `<div class="image">${img}</div>`
+
+        // const id = getFileFromPath(filePath)
+        // const image = cld.image(imageName(id))
+        // const { defaultSrcset } = CloudinarySrcset(cld)
+        // const srcset = defaultSrcset(imageName(id))
+        // const localFile = await readFile(path.join(__dirname, 'src', filePath))
+        // const bigImage = sharp(localFile)
+        // const metadata = await bigImage.metadata()
+        // if (!metadata.width) throw new Error('not width')
+        // if (!metadata.height) throw new Error('not height')
+
+        // // create base64 placeholder image
+        // const type = await fileTypeFromBuffer(localFile)
+        // if (!type) throw new Error('not file type')
+        // const { mime } = type
+        // const buf = await bigImage.resize(8).toBuffer()
+        // const dataUri = 'data:' + mime + ';base64,' + buf.toString('base64')
+
+        // return `<div class="image"><img
+        //     alt="${alt}"
+        //     style="background-image: url('${dataUri}');"
+        //     class="blurry"
+        //     srcset="${srcset}"
+        //     width=${metadata.width}
+        //     height=${metadata.height}
+        //     loading="${loading || 'lazy'}"
+        //     src="${image.toURL()}"
+        //     onload="this.className = 'sharp'"
+        //     sizes="${siteConfig.image.sizes}"
+        // /></div>`
     })
 
     /**
@@ -275,4 +315,55 @@ function getFileFromPath (filepath) {
     const id = filepath.split('/').pop()?.split('.')?.shift()
     if (!id) throw new Error('Invalid filename')
     return id
+}
+
+/**
+ * Create an image tag that will do the blur-up thing. Take a param `type` that
+ * can be called with 'system', which means it will use a different cloudinary
+ * URL in the image.
+ *
+ * @param {string} filePath local file path
+ * @param {'lazy'|''} [loading]
+ * @param {string} alt Alt text
+ * @param {'system'|undefined} type Image type -- 'system', or undefined meand
+ * client data.
+ * @returns {Promise<string>} An image tag with the "blur-up" technique.
+ */
+async function createImgTag (
+    filePath,
+    loading = '',
+    alt = '',
+    type = undefined
+) {
+    const id = getFileFromPath(filePath)
+    const image = cld.image(type === 'system' ?
+        imageName.system(id) :
+        imageName(id))
+    const { defaultSrcset } = CloudinarySrcset(cld)
+    const srcset = type === 'system' ?
+        defaultSrcset(imageName.system(id)) :
+        defaultSrcset(imageName(id))
+    const localFile = await readFile(path.join(__dirname, 'src', filePath))
+    const bigImage = sharp(localFile)
+    const metadata = await bigImage.metadata()
+
+    // create base64 placeholder image
+    const filetype = await fileTypeFromBuffer(localFile)
+    if (!filetype) throw new Error('not file type')
+    const { mime } = filetype
+    const buf = await bigImage.resize(8).toBuffer()
+    const dataUri = 'data:' + mime + ';base64,' + buf.toString('base64')
+
+    return `<img
+        alt="${alt}"
+        style="background-image: url('${dataUri}');"
+        class="blurry"
+        srcset="${srcset}"
+        width=${metadata.width}
+        height=${metadata.height}
+        loading="${loading || 'lazy'}"
+        src="${image.toURL()}"
+        onload="this.className = 'sharp'"
+        sizes="${siteConfig.image.sizes}"
+    />`
 }

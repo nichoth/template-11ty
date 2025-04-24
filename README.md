@@ -161,6 +161,8 @@ src/_data
 
 ### responsive images
 
+Learn about responsive images.
+
 Two things to think about -- `sizes` attribute and `srcset` attribute.
 
 #### [the sizes attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#sizes)
@@ -175,8 +177,10 @@ Two things to think about -- `sizes` attribute and `srcset` attribute.
 
 > the source size descriptor is used to specify the width to use for the image
 
-> For example, `(max-height: 500px) 1000px` proposes to use a source of 1000px
-> width, if the viewport is not higher than 500px.
+For example, `(max-width:600px) 100vw, 50vw` uses a source of 100vw
+width if the viewport is not higher than 600px, if the viewport is greater than
+`600px`, then it wants to use a size of 50vw.
+
 
 > [!NOTE]  
 > If the srcset attribute is absent, or contains no values with a width
