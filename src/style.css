@@ -2,6 +2,7 @@
 @import url("../node_modules/@substrate-system/a11y/dist/index.min.css");
 /* normalize */
 @import url("../node_modules/@substrate-system/css-normalize/dist/index.min.css");
+@import url("./images.css");
 
 /*
     see https://lightningcss.dev/transpilation.html#custom-media-queries

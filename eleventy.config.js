@@ -14,6 +14,7 @@ import client from './src/_data/client.js'
 import { Cloudinary } from '@cloudinary/url-gen'
 import { CloudinarySrcset } from '@substrate-system/image/cloudinary/srcset'
 import { fileURLToPath } from 'node:url'
+import { fileTypeFromBuffer } from 'file-type'
 import sharp from 'sharp'
 import { imageName } from './util.js'
 import { config as siteConfig } from './src/_data/config.js'
@@ -67,15 +68,30 @@ export default async function (config) {
         const metadata = await sharp(localFile).metadata()
         console.log('metadata..............', JSON.stringify(metadata, null, 2))
 
+        // create base64 placeholder image
+        const type = await fileTypeFromBuffer(localFile)
+        if (!type) throw new Error('not file type')
+        const { mime } = type
+        const buf = await sharp(localFile).resize(8).toBuffer()
+        const dataUri = 'data:' + mime + ';base64,' + buf.toString('base64')
+
+        // onload="console.log('loaded'); this.setAttribute('src', '${image.toURL()}');"
+        // class="blurry"
+
         return `<img
             alt="${alt}"
+            class="blurry"
             srcset="${srcset}"
+            style="background-image: url('${dataUri}');"
             width=${metadata.width}
             height=${metadata.height}
             loading="${loading || 'lazy'}"
-            src=${image.toURL()}
+            src="${image.toURL()}"
+            onload="this.className = 'sharp'"
             sizes="${siteConfig.image.sizes}"
         />`
+
+        // src="${dataUri}"
     })
 
     /**
@@ -109,13 +125,6 @@ export default async function (config) {
         // if the screen is less than 600px, then the image will be 100vw wide,
         // else 50vw
 
-        /**
-         * How do we know the height?
-         * Need to calculate the correct image height, given a width.
-         */
-
-        // either 100vw or 600px
-
         return `<img
             alt="${alt}"
             srcset="${srcset}"
@@ -130,7 +139,7 @@ export default async function (config) {
     /**
      * Create img tags for system files, not client files.
      */
-    config.addShortcode('cloudinary.system', (
+    config.addShortcode('cloudinary_system', (
         /** @type {string} */filePath,
         /** @type {number} */width = 0,
         /** @type {string} */alt = ''

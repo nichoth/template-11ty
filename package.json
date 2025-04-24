@@ -21,6 +21,7 @@
         "@substrate-system/debug": "^0.7.22",
         "@substrate-system/image": "^0.0.23",
         "cloudinary": "^2.6.0",
+        "file-type": "^20.4.1",
         "html-minifier-terser": "^7.2.0",
         "sharp": "^0.34.1"
     },
