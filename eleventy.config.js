@@ -53,8 +53,10 @@ export default async function (config) {
         /** @type {string} */filePath,
         /** @type {'lazy'|''} */loading = '',
         /** @type {string} */alt = '',
+        /** @type {string} */ sizes = ''
     ) => {
-        const img = await createImgTag(filePath, loading || 'lazy', alt)
+        const img = await createImgTag(filePath, loading || 'lazy', alt, sizes,
+            'system')
         return `<div class="image">${img}</div>`
     })
 
@@ -62,8 +64,9 @@ export default async function (config) {
         /** @type {string} */filePath,
         /** @type {'lazy'|''} */loading = '',
         /** @type {string} */alt = '',
+        /** @type {string} */ sizes = ''
     ) => {
-        const img = await createImgTag(filePath, loading || 'lazy', alt)
+        const img = await createImgTag(filePath, loading || 'lazy', alt, sizes)
         return `<div class="image">${img}</div>`
     })
 
@@ -258,6 +261,7 @@ async function createImgTag (
     filePath,
     loading = '',
     alt = '',
+    sizes = '',
     type = undefined
 ) {
     const id = getFileFromPath(filePath)
@@ -289,6 +293,6 @@ async function createImgTag (
         loading="${loading || 'lazy'}"
         src="${image.toURL()}"
         onload="this.className = 'sharp loaded'; setTimeout(() => this.classList.remove('loaded'), 1)"
-        sizes="${siteConfig.image.sizes}"
+        sizes="${sizes || siteConfig.image.sizes}"
     />`
 }
