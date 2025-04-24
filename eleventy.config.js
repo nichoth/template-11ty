@@ -73,33 +73,6 @@ export default async function (config) {
         const buf = await sharp(localFile).resize(8).toBuffer()
         const dataUri = 'data:' + mime + ';base64,' + buf.toString('base64')
 
-        // const img = sharp(localFile).resize(8)
-        // const { info } = await img.toBuffer({ resolveWithObject: true })
-        // console.log('**the infooooooooo**', info)
-        // img.toBuffer((err, buf, info) => {
-        //     if (err) throw err
-        //     console.log('**the info**', info)
-        // })
-        // const smallMetadata = await img.metadata()
-        // if (!smallMetadata.width) throw new Error('not width')
-        // if (!smallMetadata.height) throw new Error('not height')
-        // console.log('**small meta**', smallMetadata)
-
-        // const canvas = createCanvas(metadata.width, metadata.height)
-        // const ctx = canvas.getContext('2d')
-        // const imageData = ctx.createImageData(metadata.width, metadata.height)
-        // imageData.data.set(await bigImage.toBuffer())
-
-        // const blurhash = encode(
-        //     imageData.data,
-        //     imageData.width,
-        //     imageData.height,
-        //     4,
-        //     4
-        // )
-
-        // console.log('**hash ***', blurhash)
-
         return `<div class="image"><img
             alt="${alt}"
             style="background-image: url('${dataUri}');"
