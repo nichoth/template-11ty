@@ -37,6 +37,7 @@ A template for traditional websites, with multiple pages.
 1. Set environment variables -- `mv .env.example .env`, + edit `.env`
 1. Setup package.json -- `npm init`
 1. Create docs -- `mv README.example.md README.md`
+1. Setup `npm` -- `mv .npmrc.example .npmrc` + add anything to `.npmrc`, if necessary
 
 ## Some Notes
 
