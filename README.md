@@ -21,10 +21,12 @@ A template for traditional websites, with multiple pages.
 - [Some Notes](#some-notes)
   * [conventions](#conventions)
   * [config](#config)
+  * [CSS](#css)
   * [CSS imports](#css-imports)
   * [site pages](#site-pages)
   * [data](#data)
 - [tangential notes](#tangential-notes)
+  * [social preview images](#social-preview-images)
   * [responsive images](#responsive-images)
 
 <!-- tocstop -->
