@@ -5,15 +5,17 @@ import lightningCSS from '@11tyrocks/eleventy-plugin-lightningcss'
 import htmlmin from 'html-minifier-terser'
 import path from 'node:path'
 import pluginSitemap from '@nichoth/eleventy-plugin-sitemap'
+import { readFile } from 'node:fs/promises'
 import { DateTime } from 'luxon'
 import { fill } from '@cloudinary/url-gen/actions/resize'
 import { FocusOn } from '@cloudinary/url-gen/qualifiers/focusOn'
 import { focusOn } from '@cloudinary/url-gen/qualifiers/gravity'
 import client from './src/_data/client.js'
-import { fileURLToPath } from 'node:url'
-import { imageName } from './util.js'
 import { Cloudinary } from '@cloudinary/url-gen'
 import { CloudinarySrcset } from '@substrate-system/image/cloudinary/srcset'
+import { fileURLToPath } from 'node:url'
+import sharp from 'sharp'
+import { imageName } from './util.js'
 import { config as siteConfig } from './src/_data/config.js'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -48,22 +50,51 @@ export default async function (config) {
 
     config.addShortcode('year', () => `${new Date().getFullYear()}`)
 
+    config.addShortcode('cloudinary_blurUp', async (
+        /** @type {string} */filePath,
+        /** @type {string} */loading = '',
+        /** @type {string} */alt = '',
+        /** @type {string|undefined} */placeholder = undefined
+    ) => {
+        const id = getFileFromPath(filePath)
+        const image = cld.image(imageName(id))
+        const { defaultSrcset } = CloudinarySrcset(cld)
+        const srcset = defaultSrcset(imageName(id))
+        console.log('**the local path**', filePath)
+        console.log('**place holding**', placeholder)
+        const localFile = await readFile(path.join(__dirname, 'src', filePath))
+        console.log('local file...', localFile)
+        const metadata = await sharp(localFile).metadata()
+        console.log('metadata..............', JSON.stringify(metadata, null, 2))
+
+        return `<img
+            alt="${alt}"
+            srcset="${srcset}"
+            width=${metadata.width}
+            height=${metadata.height}
+            loading="${loading || 'lazy'}"
+            src=${image.toURL()}
+            sizes="${siteConfig.image.sizes}"
+        />`
+    })
+
     /**
      * Create an `img` tag with good `src` and `srcset` attributes.
      *
      * In the posts, data.picture is like `/src/assets/images/iguana.jpg`.
      * In cloudinary, public ID is like `repo-name.iguana`
      */
-    config.addShortcode('cloudinary', (
+    config.addShortcode('cloudinary', async (
         /** @type {string} */filePath,
-        /** @type {number} */width = 0,
+        /** @type {string} */loading = '',
         /** @type {string} */alt = ''
     ) => {
         const id = getFileFromPath(filePath)
         const image = cld.image(imageName(id))
         const { defaultSrcset } = CloudinarySrcset(cld)
-
         const srcset = defaultSrcset(imageName(id))
+        const localFile = await readFile(path.join(__dirname, 'src', filePath))
+        const metadata = await sharp(localFile).metadata()
 
         // __sizes__
         // @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#sizes
@@ -74,13 +105,23 @@ export default async function (config) {
         // 3. last is the default size -- 50vw
         //
         // here,
+        // `sizes` is -- '(max-width:600px) 100vw, 50vw', which means
         // if the screen is less than 600px, then the image will be 100vw wide,
         // else 50vw
+
+        /**
+         * How do we know the height?
+         * Need to calculate the correct image height, given a width.
+         */
+
+        // either 100vw or 600px
 
         return `<img
             alt="${alt}"
             srcset="${srcset}"
-            ${width ? `width=${width}` : ''}
+            width=${metadata.width}
+            height=${metadata.height}
+            loading="${loading || 'lazy'}"
             src=${image.toURL()}
             sizes="${siteConfig.image.sizes}"
         />`
@@ -158,6 +199,11 @@ export default async function (config) {
 
     config.setInputDirectory('src')
     config.setOutputDirectory('public')
+
+    config.addPreprocessor('images', 'jpg,png,jpeg,gif', (data, content) => {
+        console.log('**pre processing**', data)
+        console.log('**pre processing**', content)
+    })
 
     config.addPlugin(pluginSitemap, {
         sitemap: {

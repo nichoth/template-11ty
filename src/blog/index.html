@@ -8,7 +8,9 @@ className: ['index', 'page']
 <h2>The blog</h2>
 
 <!-- example -->
-{% cloudinary '/src/assets/images/iguana.jpg', 300, 'A cool iguana' %}
+{% cloudinary '/assets/images/iguana.jpg', 400, 300, 'lazy', 'A cool iguana' %}
+
+{% cloudinary_blurUp '/assets/images/iguana.jpg', 400, 300, 'lazy', 'A cool iguana', 'data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAGAAgDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAf/xAAfEAACAgIBBQAAAAAAAAAAAAABAgADBAURBhITMUH/xAAVAQEBAAAAAAAAAAAAAAAAAAADBf/EABkRAQACAwAAAAAAAAAAAAAAAAEAAhETIf/aAAwDAQACEQMRAD8An+160zMXVeC2hEw7KWRlrcu5YjgHuYegTz8iIk6hiHqonSf/2Q==' %}
 
 <ul>
     {% for post in collections.blog %}

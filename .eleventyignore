@@ -1,5 +1,5 @@
 README.md
 LICENSE
 .env
-src/assets/images
-src/assets/system
+src/assets/images/*.md
+src/assets/system/*.md
