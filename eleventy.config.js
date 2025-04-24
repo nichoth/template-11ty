@@ -125,15 +125,17 @@ export default async function (config) {
         // if the screen is less than 600px, then the image will be 100vw wide,
         // else 50vw
 
-        return `<img
-            alt="${alt}"
-            srcset="${srcset}"
-            width=${metadata.width}
-            height=${metadata.height}
-            loading="${loading || 'lazy'}"
-            src=${image.toURL()}
-            sizes="${siteConfig.image.sizes}"
-        />`
+        return `<div class="image">
+            <img
+                alt="${alt}"
+                srcset="${srcset}"
+                width=${metadata.width}
+                height=${metadata.height}
+                loading="${loading || 'lazy'}"
+                src=${image.toURL()}
+                sizes="${siteConfig.image.sizes}"
+            />
+        </div>`
     })
 
     /**

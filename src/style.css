@@ -18,8 +18,13 @@ body {
 
     /* all pages add a class to the body */
     &.blog.index {
-        & img {
+        & .image {
+            overflow: hidden;
             width: 400px;
+        }
+
+        & img {
+            width: 100%;
             border: 3px solid cyan;
             height: auto;
             object-fit: cover;
