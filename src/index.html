@@ -1,15 +1,15 @@
 ---
 layout: layout.njk
 title: index
-className: ['index']
+className: ['page','index']
 cover: /src/assets/images/cinnamon-roll.jpg
 picture: /src/assets/images/cinnamon-roll.jpg
 ---
 
-<h1>a heading</h1>
+<header>
+    {% cloudinary_system_blurUp '/assets/system/bc_logo.png', 'lazy', 'Bicycle Computing logo', '100vw' %}
+</header>
 
-<p>
-    hello
-</p>
-
-{% cloudinary_system_blurUp '/assets/images/iguana.jpg', 'lazy', 'A cool iguana' %}
+<div class="landing">
+    {% cloudinary_system_blurUp '/assets/system/landing.jpg', 'lazy', 'A kitchen', '100vw' %}
+</div>

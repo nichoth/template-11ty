@@ -5,6 +5,7 @@
 
 /* application code */
 @import url("./images.css");
+@import url("./z-index.css");
 
 /*
     see https://lightningcss.dev/transpilation.html#custom-media-queries
@@ -16,8 +17,41 @@
 body {
     /* background-color: #fafafa; */
     background-color: pink;
-    margin: 1rem;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+    & header {
+        height: 5rem;
+        border-bottom: 2px solid;
+    }
+
+    &.page {
+        & .landing {
+            height: 100vh;
+        }
+
+        &.index {
+            & .landing {
+                &::before {
+                    position: absolute;
+                    top: 5rem;
+                    left: 0;
+                    content: "";
+                    opacity: 0.7;
+                    display: block;
+                    background: #000;
+                    height: calc(100% + 5rem);
+                    width: 100%;
+                    pointer-events: none;
+                }
+
+                & .image {
+                    & img {
+                        position: relative;
+                    }
+                }
+            }
+        }
+    }
 
     /* all pages add a class to the body */
     &.blog.index {
@@ -26,12 +60,6 @@ body {
             overflow: hidden;
             margin-bottom: 1rem;
             width: 400px;
-        }
-
-        & img {
-            width: 100%;
-            height: auto;
-            object-fit: cover;
         }
     }
 }

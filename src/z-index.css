@@ -1,0 +1,11 @@
+.page {
+    & .landing {
+        &::before {
+            z-index: 200;
+        }
+
+        & img {
+            z-index: 100;
+        }
+    }
+}
