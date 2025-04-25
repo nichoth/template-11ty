@@ -61,7 +61,7 @@ export default async function (config) {
         /** @type {string} */ srcset = ''  // a string like '123,456,789'
     ) => {
         const id = getFileFromPath(filePath)
-        const filename = imageName(id)
+        const filename = imageName.system(id)
         const srcs = srcset ?
             srcset.split(',').map(s => {
                 const n = parseInt(s)

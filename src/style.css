@@ -7,6 +7,10 @@
 @import url("./images.css");
 @import url("./z-index.css");
 
+:root {
+    --bgc: #fafafa;
+}
+
 /*
     see https://lightningcss.dev/transpilation.html#custom-media-queries
     This is enabled by default in the plugin
@@ -15,7 +19,7 @@
 @custom-media --small (max-device-width: 600);
 
 body {
-    background-color: #fafafa;
+    background-color: var(--bgc);
     /* background-color: pink; */
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 
@@ -25,6 +29,7 @@ body {
         display: flex;
         justify-content: space-between;
         align-items: center;
+        background-color: var(--bgc);;
 
         /* the logo */
         & .image {
@@ -38,24 +43,38 @@ body {
     &.page {
         & .landing {
             height: 100vh;
+            position: absolute;
+            top: 5rem;
         }
 
         &.index {
+            & h1 {
+                margin-top: 20vh;
+                text-align: center;
+                width: 100vw;
+                color: white;
+            }
+
             & .landing {
                 &::before {
                     position: absolute;
-                    top: 5rem;
+                    /* top: 5rem; */
+                    top: 0;
                     left: 0;
                     content: "";
                     opacity: 0.7;
                     display: block;
                     background: #000;
-                    height: calc(100% + 5rem);
-                    width: 100%;
+                    height: calc(100% + 7.25rem);
+                    width: 100vw;
                     pointer-events: none;
                 }
 
                 & .image {
+                    position: absolute;
+                    top: 0;
+                    width: 100vw;
+
                     & img {
                         position: relative;
                     }

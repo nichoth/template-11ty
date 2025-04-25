@@ -1,10 +1,21 @@
+header {
+    z-index: 300;
+}
+
 .page {
+    &.index {
+        & h1 {
+            position: relative;
+            z-index: 400;
+        }
+    }
+
     & .landing {
         &::before {
             z-index: 200;
         }
 
-        & img {
+        & .image {
             z-index: 100;
         }
     }
