@@ -16,7 +16,6 @@ import { fileTypeFromBuffer } from 'file-type'
 import sharp from 'sharp'
 import { imageName } from './util.js'
 import { config as siteConfig } from './src/_data/config.js'
-import { quality } from '@cloudinary/url-gen/actions/delivery'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
@@ -130,6 +129,21 @@ export default async function (config) {
                 sizes="${siteConfig.image.sizes}"
             />
         </div>`
+    })
+
+    config.addShortcode('logo', () => {
+        const url = (cld.image(imageName('logo.png'))
+            .quality('auto')
+            .format('auto')
+            .resize(scale(50))
+            .toURL())
+
+        return `<img
+            alt="${client.name} logo"
+            srcset="${url} 50w"
+            sizes="50px"
+            src=${url}
+        />`
     })
 
     /**
