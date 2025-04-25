@@ -7,7 +7,7 @@ import path from 'node:path'
 import pluginSitemap from '@nichoth/eleventy-plugin-sitemap'
 import { readFile } from 'node:fs/promises'
 import { DateTime } from 'luxon'
-import { fill } from '@cloudinary/url-gen/actions/resize'
+import { fill, scale } from '@cloudinary/url-gen/actions/resize'
 import client from './src/_data/client.js'
 import { Cloudinary } from '@cloudinary/url-gen'
 import { CloudinarySrcset } from '@substrate-system/image/cloudinary/srcset'
@@ -16,6 +16,7 @@ import { fileTypeFromBuffer } from 'file-type'
 import sharp from 'sharp'
 import { imageName } from './util.js'
 import { config as siteConfig } from './src/_data/config.js'
+import { quality } from '@cloudinary/url-gen/actions/delivery'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
@@ -49,14 +50,31 @@ export default async function (config) {
 
     config.addShortcode('year', () => `${new Date().getFullYear()}`)
 
+    /**
+     * @param {string} srcset `srcset` is a string of numbers like 123,456,789
+     */
     config.addShortcode('cloudinary_system_blurUp', async (
         /** @type {string} */filePath,
         /** @type {'lazy'|''} */loading = '',
         /** @type {string} */alt = '',
-        /** @type {string} */ sizes = ''
+        /** @type {string} */ sizes = '',
+        /** @type {string} */ srcset = ''  // a string like '123,456,789'
     ) => {
+        const id = getFileFromPath(filePath)
+        const filename = imageName(id)
+        const srcs = srcset ?
+            srcset.split(',').map(s => {
+                const n = parseInt(s)
+                return cld.image(filename)
+                    .format('auto')
+                    .quality('auto')
+                    .resize(scale(n))
+                    .toURL() + ` ${n}w`
+            }).join(', ') :
+            null
+
         const img = await createImgTag(filePath, loading || 'lazy', alt, sizes,
-            'system')
+            srcs, 'system')
         return `<div class="image">${img}</div>`
     })
 
@@ -120,7 +138,7 @@ export default async function (config) {
     config.addShortcode('cloudinary_system', (
         /** @type {string} */filePath,
         /** @type {number} */width = 0,
-        /** @type {string} */alt = ''
+        /** @type {string} */alt = '',
     ) => {
         const id = getFileFromPath(filePath)
         const { defaultSrcset } = CloudinarySrcset(cld)
@@ -160,7 +178,6 @@ export default async function (config) {
         /** @type {string} */ filePath,
     ) => {
         const id = filePath.split('/').pop()?.split('.')?.shift()
-
         if (!id) throw new Error('Bad filename')
 
         const { defaultSrcset } = CloudinarySrcset(cld)
@@ -253,6 +270,8 @@ function getFileFromPath (filepath) {
  * @param {string} filePath local file path
  * @param {'lazy'|''} [loading]
  * @param {string} alt Alt text
+ * @param {string} sizes The `sizes` attribute
+ * @param {string|null} srcset A `srcst` attribute
  * @param {'system'|undefined} type Image type -- 'system', or undefined meand
  * client data.
  * @returns {Promise<string>} An image tag with the "blur-up" technique.
@@ -262,6 +281,7 @@ async function createImgTag (
     loading = '',
     alt = '',
     sizes = '',
+    srcset = null,
     type = undefined
 ) {
     const id = getFileFromPath(filePath)
@@ -269,9 +289,11 @@ async function createImgTag (
         imageName.system(id) :
         imageName(id))
     const { defaultSrcset } = CloudinarySrcset(cld)
-    const srcset = type === 'system' ?
-        defaultSrcset(imageName.system(id)) :
-        defaultSrcset(imageName(id))
+    if (!srcset) {
+        srcset = type === 'system' ?
+            defaultSrcset(imageName.system(id)) :
+            defaultSrcset(imageName(id))
+    }
     const localFile = await readFile(path.join(__dirname, 'src', filePath))
     const bigImage = sharp(localFile)
     const metadata = await bigImage.metadata()
