@@ -45,10 +45,11 @@ body {
         }
 
         /* the logo */
-        & .image {
-            width: 50px!important;
+        & .image.logo {
+            aspect-ratio: 1 / 1;
+            width: 50px;
             border-radius: 50%;
-            border: 2px solid!important;
+            border: 2px solid;
             margin-left: 0.5rem;
         }
     }

@@ -95,40 +95,18 @@ export default async function (config) {
      */
     config.addShortcode('cloudinary', async (
         /** @type {string} */filePath,
-        /** @type {string} */loading = '',
-        /** @type {string} */alt = ''
+        /** @type {'lazy'|''} */loading = '',
+        /** @type {string} */alt = '',
+        /** @type {string} */ sizes = ''
     ) => {
-        const id = getFileFromPath(filePath)
-        const image = cld.image(imageName(id))
-        const { defaultSrcset } = CloudinarySrcset(cld)
-        const srcset = defaultSrcset(imageName(id))
-        const localFile = await readFile(path.join(__dirname, 'src', filePath))
-        const metadata = await sharp(localFile).metadata()
+        const img = await createImgTag.withoutBlur(
+            filePath,
+            loading || 'lazy',
+            alt,
+            sizes
+        )
 
-        // __sizes__
-        // @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#sizes
-        //
-        // 1. A media condition -- (max-width:600px)
-        // 2. The width of the slot the image will fill when the media condition
-        //    is true (100vw)
-        // 3. last is the default size -- 50vw
-        //
-        // here,
-        // `sizes` is -- '(max-width:600px) 100vw, 50vw', which means
-        // if the screen is less than 600px, then the image will be 100vw wide,
-        // else 50vw
-
-        return `<div class="image">
-            <img
-                alt="${alt}"
-                srcset="${srcset}"
-                width=${metadata.width}
-                height=${metadata.height}
-                loading="${loading || 'lazy'}"
-                src=${image.toURL()}
-                sizes="${siteConfig.image.sizes}"
-            />
-        </div>`
+        return `<div class="image">${img}</div>`
     })
 
     config.addShortcode('logo', () => {
@@ -138,7 +116,7 @@ export default async function (config) {
             .resize(scale(50))
             .toURL())
 
-        return `<div class="image"><img
+        return `<div class="image logo"><img
             alt="${client.name} logo"
             srcset="${url} 50w"
             sizes="50px"
@@ -149,23 +127,22 @@ export default async function (config) {
     /**
      * Create img tags for system files, not client files.
      */
-    config.addShortcode('cloudinary_system', (
+    config.addShortcode('cloudinary_system', async (
         /** @type {string} */filePath,
-        /** @type {number} */width = 0,
+        /** @type {'lazy'|''} */loading = '',
         /** @type {string} */alt = '',
+        /** @type {string} */ sizes = ''
     ) => {
-        const id = getFileFromPath(filePath)
-        const { defaultSrcset } = CloudinarySrcset(cld)
-        const image = cld.image(imageName.system(id))
-        const srcset = defaultSrcset(imageName.system(id))
+        const img = await createImgTag.withoutBlur(
+            filePath,
+            loading || 'lazy',
+            alt,
+            sizes,
+            null,
+            'system'
+        )
 
-        return `<img
-            alt="${alt}"
-            srcset="${srcset}"
-            ${width ? `width=${width}` : ''}
-            src=${image.toURL()}
-            sizes="${siteConfig.image.sizes}"
-        />`
+        return `<div class="image">${img}</div>`
     })
 
     /**
@@ -184,21 +161,6 @@ export default async function (config) {
         return url
     })
 
-    /**
-     * Create the `srcset` attribute.
-     * @returns {string} The srcset attribute
-     */
-    config.addShortcode('srcset', (
-        /** @type {string} */ filePath,
-    ) => {
-        const id = filePath.split('/').pop()?.split('.')?.shift()
-        if (!id) throw new Error('Bad filename')
-
-        const { defaultSrcset } = CloudinarySrcset(cld)
-        const srcset = defaultSrcset(imageName(id))
-        return srcset
-    })
-
     config.addExtension('ts', {
         outputFileExtension: 'js',
         compile: jsCompiler
@@ -215,6 +177,7 @@ export default async function (config) {
     config.addPlugin(lightningCSS)
 
     if (process.env.ELEVENTY_ENV !== 'development') {
+        // minify HTML
         config.addTransform('html-minify', (content, path) => {
             if (!path || !path.endsWith('.html')) return content
 
@@ -298,6 +261,8 @@ async function createImgTag (
     srcset = null,
     type = undefined
 ) {
+    if (!alt) throw new Error('Should use `alt` text')
+
     const id = getFileFromPath(filePath)
     const image = cld.image(type === 'system' ?
         imageName.system(id) :
@@ -329,6 +294,49 @@ async function createImgTag (
         loading="${loading || 'lazy'}"
         src="${image.toURL()}"
         onload="this.className = 'sharp loaded'; setTimeout(() => this.classList.remove('loaded'), 1)"
+        sizes="${sizes || siteConfig.image.sizes}"
+    />`
+}
+
+/**
+ * Create an image tag, no blur-up. Take a param `type` that
+ * can be called with 'system', which means it will use a different cloudinary
+ * URL in the image.
+ *
+ * @param {string} filePath local file path
+ * @param {'lazy'|''} [loading]
+ * @param {string} alt Alt text
+ * @param {string} sizes The `sizes` attribute
+ * @param {string|null} srcset A `srcst` attribute
+ * @param {'system'|undefined} type Image type -- 'system', or undefined meand
+ * client data.
+ * @returns {Promise<string>} An image tag with the "blur-up" technique.
+ */
+createImgTag.withoutBlur = async function (
+    filePath,
+    loading = '',
+    alt = '',
+    sizes = '',
+    srcset = null,
+    type = undefined
+) {
+    if (!alt) throw new Error('Should use `alt` text')
+    const id = getFileFromPath(filePath)
+    const image = cld.image(type === 'system' ?
+        imageName.system(id) :
+        imageName(id))
+
+    const localFile = await readFile(path.join(__dirname, 'src', filePath))
+    const bigImage = sharp(localFile)
+    const metadata = await bigImage.metadata()
+
+    return `<img
+        alt="${alt}"
+        srcset="${srcset}"
+        width=${metadata.width}
+        height=${metadata.height}
+        loading="${loading || 'lazy'}"
+        src="${image.toURL()}"
         sizes="${sizes || siteConfig.image.sizes}"
     />`
 }
