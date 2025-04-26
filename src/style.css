@@ -9,6 +9,7 @@
 
 :root {
     --bgc: #fafafa;
+    --color: black;
 }
 
 /*
@@ -34,6 +35,11 @@ body {
         & nav {
             margin-right: 1rem;
             width: 50%;
+
+            & a {
+                text-decoration: none;
+                color: var(--color);
+            }
         }
 
         & ul {

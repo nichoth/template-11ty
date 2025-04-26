@@ -325,6 +325,13 @@ createImgTag.withoutBlur = async function (
     const image = cld.image(type === 'system' ?
         imageName.system(id) :
         imageName(id))
+    const { defaultSrcset } = CloudinarySrcset(cld)
+
+    if (!srcset) {
+        srcset = type === 'system' ?
+            defaultSrcset(imageName.system(id)) :
+            defaultSrcset(imageName(id))
+    }
 
     const localFile = await readFile(path.join(__dirname, 'src', filePath))
     const bigImage = sharp(localFile)

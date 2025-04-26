@@ -15,6 +15,7 @@ export default {
     socials: {
         facebook: 'https://facebook.com/',
         instagram: 'https://instagram.com/',
+        bluesky: 'https://bsky.app/profile/example.com'
     },
 
     //! Make sure you include the file protocol (e.g. https://) and that
