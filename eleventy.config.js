@@ -47,6 +47,10 @@ export default async function (config) {
         return DateTime.fromJSDate(dateObj).toLocaleString(DateTime.DATE_MED)
     })
 
+    config.addFilter('stringify', (data) => {
+        return JSON.stringify(data, null, 4)
+    })
+
     config.addShortcode('year', () => `${new Date().getFullYear()}`)
 
     /**

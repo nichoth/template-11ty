@@ -1,6 +1,5 @@
 {
     "layout": "layout",
     "tags": ["blog", "sitemap"],
-    "eleventyImport": ["blog"],
     "className": ["blog"]
 }

@@ -2,14 +2,25 @@
     <a href="/">
         {% logo %}
     </a>
-
     <nav>
         <ul>
-            <li><a href="/about">About us</a></li>
-
-            <li><a href="/projects">Projects</a></li>
-
-            <li><a href="/blog">Blog</a></li>
+            <li><a
+                class="{{ 'active' if '/about' in page.url }}"
+                href="/about"
+            >About us</a></li>
+            <li>
+            <a
+                class="{{ 'active' if '/projects' in page.url }}"
+                href="/projects"
+            >Projects</a></li>
+            <li><a
+                class="{{ 'active' if '/blog' in page.url }}"
+                href="/blog"
+            >Blog</a></li>
         </ul>
     </nav>
 </header>
+
+    <pre>
+        {{ page | stringify }}
+    </pre>
