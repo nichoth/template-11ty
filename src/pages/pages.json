@@ -1,5 +1,5 @@
 {
     "layout": "layout",
-    "className": ["page"],
-    "tags": ["page", "sitemap"]
+    "tags": ["page", "sitemap"],
+    "className": ["page"]
 }
