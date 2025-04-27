@@ -7,13 +7,13 @@ import path from 'node:path'
 import pluginSitemap from '@nichoth/eleventy-plugin-sitemap'
 import { readFile } from 'node:fs/promises'
 import { DateTime } from 'luxon'
-import { fill, scale } from '@cloudinary/url-gen/actions/resize'
-import client from './src/_data/client.js'
 import { Cloudinary } from '@cloudinary/url-gen'
+import { scale } from '@cloudinary/url-gen/actions/resize'
 import { CloudinarySrcset } from '@substrate-system/image/cloudinary/srcset'
 import { fileURLToPath } from 'node:url'
 import { fileTypeFromBuffer } from 'file-type'
 import sharp from 'sharp'
+import client from './src/_data/client.js'
 import { imageName } from './util.js'
 import { config as siteConfig } from './src/_data/config.js'
 const __filename = fileURLToPath(import.meta.url)
@@ -157,7 +157,7 @@ export default async function (config) {
     ) => {
         const id = getFileFromPath(filepath)
         const url = (cld.image(imageName(id))
-            .resize(fill()
+            .resize(scale()
                 .width(1200)
                 .height(630))
             .toURL())
