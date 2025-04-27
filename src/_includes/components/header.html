@@ -2,9 +2,6 @@
     <a href="/">
         {% logo %}
     </a>
-    <pre>
-        {{ page.url }}
-    </pre>
     <nav>
         <ul>
             <li><a
@@ -29,11 +26,3 @@
         </ul>
     </nav>
 </header>
-
-    <pre>
-        {{ page | stringify }}
-    </pre>
-
-{{true if '/about' in page.url }}
-
-<!-- class="{% if '/about' in page.url %}active{% endif %}" -->
