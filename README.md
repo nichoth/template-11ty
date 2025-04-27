@@ -131,6 +131,15 @@ src/_data
 
 ## tangential notes
 
+### GSAP
+
+See [the docs](https://gsap.com/resources/get-started/).
+
+> Although GSAP can animate almost every CSS property, we recommend sticking to
+> transforms and opacity when possible. Properties like `filter` and `boxShadow`
+> are CPU-intensive for browsers to render.
+
+
 ### social preview images
 
 * recommended resolution is `1200 x 630`

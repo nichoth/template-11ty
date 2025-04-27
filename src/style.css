@@ -19,6 +19,17 @@
 */
 @custom-media --small (max-device-width: 600);
 
+/*
+    trying gsap
+*/
+.box {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border: 2px solid red;
+    z-index: 200;
+}
+
 body {
     background-color: var(--bgc);
     /* background-color: pink; */
@@ -56,11 +67,17 @@ body {
 
         /* the logo */
         & .image.logo {
+            transition: outline 0.3s;
             aspect-ratio: 1 / 1;
             width: 50px;
             border-radius: 50%;
             border: 2px solid;
             margin-left: 0.5rem;
+            outline: 2px solid transparent;
+
+            &:hover {
+                outline-color: black;
+            }
         }
     }
 
