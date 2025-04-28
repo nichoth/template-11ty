@@ -1,14 +1,26 @@
 /* the logo */
-.image.logo {
-    transition: outline 0.3s;
-    aspect-ratio: 1 / 1;
-    width: 50px;
-    border-radius: 50%;
-    border: 2px solid;
-    margin-left: 0.5rem;
-    outline: 2px solid transparent;
+:root {
+    --logo-size: 50px;
+}
 
-    &:hover {
-        outline-color: black;
+.image.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(var(--logo-size) + 6px);
+    height: calc(var(--logo-size) + 6px);
+    margin-left: 0.5rem;
+
+    & img {
+        transition: outline 0.3s;
+        aspect-ratio: 1 / 1;
+        width: var(--logo-size);
+        border-radius: 50%;
+        border: 2px solid;
+        outline: 2px solid transparent;
+
+        &:hover {
+            outline-color: black;
+        }
     }
 }

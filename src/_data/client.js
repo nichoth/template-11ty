@@ -6,10 +6,10 @@ export default {
     address: {
         lineOne: 'First Address Line',
         lineTwo: 'Second Address Line',
-        city: 'Denver',
-        state: 'CO',
-        zip: '80206',
-        country: 'US',
+        city: 'Olympia',
+        state: 'WA',
+        zip: '98502',
+        country: 'USA',
         mapLink: 'https://goo.gl/maps/UAQn4vuGDiwv7DV39',
     },
     socials: {
