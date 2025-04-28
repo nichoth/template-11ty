@@ -47,6 +47,13 @@ gsap.from(chars, {
     }
 })
 
+// example
+// https://res.cloudinary.com/<your_cloud_name>/image/upload/f_auto,dpr_auto,w_auto/template-11ty.system.landing
+//
+// from my code:
+// https://res.cloudinary.com/dvbjyg3cm/image/upload/template-11ty.system.landing?_a=DATAg1ZUZAA0
+//
+
 // gsap.to('.box', {
 //     duration: 2,
 //     // x: 200,  // default is px

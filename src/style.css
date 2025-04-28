@@ -48,8 +48,14 @@ body {
             width: 50%;
 
             & a {
+                transition: border-color 0.4s;
                 text-decoration: none;
                 color: var(--color);
+                border-bottom: 2px solid transparent;
+
+                &:hover {
+                    border-color: green;
+                }
 
                 &.active {
                     border-bottom: 2px solid green;
@@ -83,6 +89,7 @@ body {
 
     &.page {
         & .landing {
+            background: no-repeat url("https://res.cloudinary.com/dvbjyg3cm/image/upload/f_auto,dpr_auto,w_auto/template-11ty.system.landing");
             height: calc(100vh + 5rem);
             position: absolute;
             top: 5rem;

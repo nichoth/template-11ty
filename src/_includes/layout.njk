@@ -21,6 +21,7 @@
     <link rel="canonical" href="{{ client.domain }}{{ page.url }}" />
     <!-- Sitewide Stylesheets and Scripts -->
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/footer.css">
     {% block head %}{% endblock %}
 
     <title>{{ title or site.title }}</title>
@@ -38,6 +39,7 @@
         {{ content | safe }}
     </main>
 
+    {% include "components/footer.html" %}
     <script type="module" src="/index.js"></script>
 </body>
 </html>

@@ -20,3 +20,8 @@ header {
         }
     }
 }
+
+footer {
+    position: relative;
+    z-index: 500;
+}
