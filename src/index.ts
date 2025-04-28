@@ -41,7 +41,7 @@ const g = gsap.from(chars, {
         trigger: 'h1',
         scrub: true,
         start: 'top 60%',
-        end: 'top 30%',
+        end: 'top 40%',
         markers: true,
         toggleActions: 'play pause pause pause',
         onLeave: () => {
