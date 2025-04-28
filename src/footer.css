@@ -1,5 +1,39 @@
 footer {
+    justify-content: space-between;
+    align-items: center;
     color: white;
     min-height: 30vh;
     background-color: pink;
+    display: flex;
+    flex-direction: column;
+
+    & h2 {
+        font-size: 1rem;
+        border-bottom: 2px solid;
+
+        & a {
+            text-decoration: none;
+            color: white;
+        }
+    }
+
+    & .client-data {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 2rem;
+        margin-top: 1rem;
+        width: 100%;
+    }
+
+    & .contact {
+        margin-right: 1rem;
+    }
+
+    & .credit {
+        margin-bottom: 1rem;
+        margin-right: 1rem;
+        display: flex;
+        gap: 1rem;
+    }
 }

@@ -1,0 +1,14 @@
+/* the logo */
+.image.logo {
+    transition: outline 0.3s;
+    aspect-ratio: 1 / 1;
+    width: 50px;
+    border-radius: 50%;
+    border: 2px solid;
+    margin-left: 0.5rem;
+    outline: 2px solid transparent;
+
+    &:hover {
+        outline-color: black;
+    }
+}

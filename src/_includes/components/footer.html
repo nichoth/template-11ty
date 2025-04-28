@@ -1,9 +1,30 @@
 <footer id="footer">
-    <div class="credit">
-        <span>Designed and built by</span>
-        <a href="/" target="_blank" rel="noopener">
-            Your Company Name
+    <div class="client-data">
+        <a href="/">
+            {% logo %}
         </a>
-        <span class="copyright"> Copyright {% year %} &ndash; Present</span>
+
+        <div class="contact">
+            <h2><a href="/contact">Contact</a></h2>
+            {{ client.address.lineOne }}<br />
+            {{ client.address.lineTwo }}<br />
+            {{ client.address.city }}
+            {{ client.address.state }}
+            {{ client.address.zip }}
+        </div>
     </div>
+
+    <div class="credit">
+        <span>
+            Designed and built by
+            <a
+                href="http://example.com/"
+                target="_blank"
+                rel="noopener"
+            >ABC company</a>.
+        </span>
+
+        <span class="copyright">Copyright {% year %} &ndash; Present</span>
+    </div>
+
 </footer>
