@@ -89,7 +89,7 @@ body {
 
     &.page {
         & .landing {
-            background: no-repeat url("https://res.cloudinary.com/dvbjyg3cm/image/upload/f_auto,dpr_auto,w_auto/template-11ty.system.landing");
+            background: no-repeat url("https://res.cloudinary.com/dvbjyg3cm/image/upload/f_auto,dpr_auto,w_auto/v1745858513/template-11ty.system.landing");
             height: calc(100vh + 5rem);
             position: absolute;
             top: 5rem;
