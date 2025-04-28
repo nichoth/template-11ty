@@ -34,10 +34,13 @@
         href="#main"
     >Click To Skip To Main Content</a>
 
+    {% include "components/header.html" %}
+
     <main id="main">
         {{ content | safe }}
     </main>
 
+    {% include "components/footer.html" %}
     <script type="module" src="/index.js"></script>
 </body>
 </html>
