@@ -139,6 +139,11 @@ See [the docs](https://gsap.com/resources/get-started/).
 > transforms and opacity when possible. Properties like `filter` and `boxShadow`
 > are CPU-intensive for browsers to render.
 
+#### scroll trigger
+
+* [Scrub - ScrollTrigger](https://codepen.io/GreenSock/pen/WNvVOWw)
+* [Animate Based on Scroll Velocity (Skew)](https://codepen.io/GreenSock/pen/eYpGLYL)
+
 
 ### social preview images
 

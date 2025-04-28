@@ -1,9 +1,10 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { SplitText } from 'gsap-trial/SplitText'
 import Debug from '@substrate-system/debug'
 const debug = Debug()
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(SplitText, ScrollTrigger)
 
 debug('hello typescript')
 
@@ -28,21 +29,39 @@ debug('hello typescript')
  *   - https://codepen.io/GreenSock/pen/LYVKWGo
  */
 
-gsap.to('.box', {
-    duration: 2,
-    // x: 200,  // default is px
-    // x: "+=200" // relative values
-    x: '40vw',  // any CSS units
-    scale: 1.4,
-    background: 'blue',
-    rotation: 360,  // degrees
-    // rotation: '1.25rad' // use radians
+const text = new SplitText('h1', { type: 'chars' })
+const chars = text.chars
+
+gsap.from(chars, {
+    yPercent: 130,
+    stagger: 0.05,
+    ease: 'back.out',
+    duration: 1,
     scrollTrigger: {
-        trigger: '.box',
-        start: 'top center',  // *play* when top edge hits center of viewport
+        trigger: 'h1',
         scrub: true,
-        end: 'top 100px',  // *pause* 100px from the top of the viewport
-        // 4 distinct toggle places -- onEnter, onLeave, onEnterBack, onLeaveBack
-        // toggleActions: 'play pause resume pause'
+        start: 'top 60%',
+        end: 'top 30%',
+        markers: true,
+        toggleActions: 'play pause pause pause'
     }
 })
+
+// gsap.to('.box', {
+//     duration: 2,
+//     // x: 200,  // default is px
+//     // x: "+=200" // relative values
+//     x: '40vw',  // any CSS units
+//     scale: 1.4,
+//     background: 'blue',
+//     rotation: 360,  // degrees
+//     // rotation: '1.25rad' // use radians
+//     scrollTrigger: {
+//         trigger: '.box',
+//         start: 'top center',  // *play* when top edge hits center of viewport
+//         scrub: true,
+//         end: 'top 100px',  // *pause* 100px from the top of the viewport
+//         // 4 distinct toggle places -- onEnter, onLeave, onEnterBack, onLeaveBack
+//         // toggleActions: 'play pause resume pause'
+//     }
+// })

@@ -86,19 +86,31 @@ body {
             height: calc(100vh + 5rem);
             position: absolute;
             top: 5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         &.index {
             min-height: 250vh;
 
+            & .container {
+                overflow: hidden;
+                z-index: 500;
+            }
+
             & h1 {
-                margin-top: 20vh;
-                text-align: center;
-                width: 100vw;
+                font-size: 4rem;
+                font-weight: 100;
+                text-transform: uppercase;
+                letter-spacing: 0.4rem;
+                margin: 0 auto;
                 color: white;
             }
 
             & .landing {
+                width: 100%;
+
                 &::before {
                     position: absolute;
                     top: 0;
