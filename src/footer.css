@@ -7,6 +7,13 @@ footer {
     display: flex;
     flex-direction: column;
 
+    & a.logo {
+        display: flex;
+        width: 30%;
+        align-items: center;
+        gap: 1rem;
+    }
+
     & h2 {
         font-size: 1rem;
         border-bottom: 2px solid;
@@ -20,7 +27,7 @@ footer {
     & .client-data {
         display: flex;
         justify-content: space-between;
-        align-items: center;
+        align-items: flex-end;
         padding: 0 2rem;
         margin-top: 1rem;
         width: 100%;
@@ -35,5 +42,9 @@ footer {
         margin-right: 1rem;
         display: flex;
         gap: 1rem;
+
+        & a {
+            color: white
+        }
     }
 }

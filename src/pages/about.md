@@ -6,7 +6,8 @@ slug: "about"
 permalink: "about/"
 cover: /src/assets/images/cinnamon-roll.jpg
 className: ["about"]
+styles: ["/about.css"]
 
 ---
-{% include "components/header.html" %}
+
 About the things

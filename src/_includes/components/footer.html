@@ -1,16 +1,19 @@
 <footer id="footer">
     <div class="client-data">
-        <a href="/">
+        <a class="logo" href="/">
             {% logo %}
+            <span>{{ client.name }}</span>
         </a>
 
         <div class="contact">
             <h2><a href="/contact">Contact</a></h2>
-            {{ client.address.lineOne }}<br />
-            {{ client.address.lineTwo }}<br />
-            {{ client.address.city }}
-            {{ client.address.state }},
-            {{ client.address.zip }}
+            <address>
+                {{ client.address.lineOne }}<br />
+                {{ client.address.lineTwo }}<br />
+                {{ client.address.city }}
+                {{ client.address.state }},
+                {{ client.address.zip }}
+            </address>
         </div>
     </div>
 

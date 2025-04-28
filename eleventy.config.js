@@ -4,6 +4,7 @@ import esbuild from 'esbuild'
 import lightningCSS from '@11tyrocks/eleventy-plugin-lightningcss'
 import htmlmin from 'html-minifier-terser'
 import path from 'node:path'
+import markdownIt from 'markdown-it'
 import pluginSitemap from '@nichoth/eleventy-plugin-sitemap'
 import { readFile } from 'node:fs/promises'
 import { DateTime } from 'luxon'
@@ -39,8 +40,17 @@ const cld = new Cloudinary({
 
 console.log('** process env **', process.env.ELEVENTY_ENV)
 
+const markdownItConfig = {
+    html: true,
+    breaks: true,
+    linkify: true
+}
+
 /** @param {import("@11ty/eleventy").UserConfig} config */
 export default async function (config) {
+    // Configure Eleventy to process Nunjucks first, then Markdown
+    config.setLibrary('md', markdownIt(markdownItConfig))
+
     config.addTemplateFormats(['ts', 'md', 'njk', 'html'])
 
     config.addFilter('postDate', (dateObj) => {

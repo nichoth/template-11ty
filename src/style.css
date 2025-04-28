@@ -82,6 +82,12 @@ body {
             align-items: center;
             justify-content: center;
 
+            & .image {
+                border: none;
+                width: initial;
+                margin-bottom: 0;
+            }
+
             & img {
                 object-fit: cover;
             }
@@ -133,14 +139,7 @@ body {
         }
     }
 
-    /* all pages add a class to the body */
-    &.blog {
-        & header {
-            & .image {
-                margin-bottom: 0;
-            }
-        }
-
+    & main {
         & .image {
             border: 3px solid cyan;
             overflow: hidden;

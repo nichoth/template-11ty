@@ -8,5 +8,5 @@ cover: /src/assets/images/cinnamon-roll.jpg
 className: ["projects"]
 
 ---
-{% include "components/header.html" %}
+
 Projects go here

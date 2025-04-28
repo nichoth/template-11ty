@@ -32,7 +32,7 @@ debug('hello typescript')
 const text = new SplitText('h1', { type: 'chars' })
 const chars = text.chars
 
-gsap.from(chars, {
+const g = gsap.from(chars, {
     yPercent: 130,
     stagger: 0.05,
     ease: 'back.out',
@@ -43,7 +43,10 @@ gsap.from(chars, {
         start: 'top 60%',
         end: 'top 30%',
         markers: true,
-        toggleActions: 'play pause pause pause'
+        toggleActions: 'play pause pause pause',
+        onLeave: () => {
+            g.scrollTrigger?.disable(false)
+        }
     }
 })
 

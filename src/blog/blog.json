@@ -1,5 +1,6 @@
 {
     "layout": "layout",
     "tags": ["blog", "sitemap"],
-    "className": ["blog"]
+    "className": ["blog"],
+    "styles": ["/blog.css"]
 }

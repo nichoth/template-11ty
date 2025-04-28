@@ -12,6 +12,8 @@
     <meta property="og:description" content="{{ description }}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{{ client.domain }}{{ page.url }}" />
+
+    <!-- NOTE both types of meta image tag -- twitter and og:image -->
     <meta
         name="twitter:image"
         property="og:image"
@@ -19,10 +21,13 @@
     />
 
     <link rel="canonical" href="{{ client.domain }}{{ page.url }}" />
-    <!-- Sitewide Stylesheets and Scripts -->
     <link rel="stylesheet" href="/style.css">
-    {% block head %}{% endblock %}
+    <!-- HEAD BLOCK -->
+    {% for style in styles %}
+        <link rel="stylesheet" href="{{style}}">
+    {% endfor %}
 
+    <!-- title -->
     <title>{{ title or site.title }}</title>
 </head>
 
