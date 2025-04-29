@@ -56,9 +56,15 @@ body {
             & a {
                 text-decoration: none;
                 color: var(--color);
+                border-bottom: 2px solid transparent;
+                transition: border-color 0.3s;
 
                 &.active {
                     border-bottom: 2px solid green;
+                }
+
+                &:hover {
+                    border-color: green;
                 }
             }
         }
