@@ -134,7 +134,7 @@ export default async function (config) {
             alt="${client.name} logo"
             srcset="${url} 50w"
             sizes="50px"
-            src=${url}
+            src="${url}"
         /></div>`
     })
 
