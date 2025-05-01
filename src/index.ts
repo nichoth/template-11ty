@@ -1,6 +1,6 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { SplitText } from 'gsap-trial/SplitText'
+import { SplitText } from 'gsap/SplitText'
 import Debug from '@substrate-system/debug'
 const debug = Debug()
 
