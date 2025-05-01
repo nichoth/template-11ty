@@ -9,6 +9,10 @@
       # Cache-Control = "public, immutable, max-age=31536000"  # immutable paths
       # Cache-Control = "public, max-age=0, must-revalidate"
 
+[[plugins]]
+  # Install the Lighthouse Build Plugin for all deploy contexts
+  package = "@netlify/plugin-lighthouse"
+
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/:splat"
@@ -20,6 +24,6 @@
 
 [build]
   command = "npm run build"
-  environment = { NODE_VERSION = '20' }
+  environment = { NODE_VERSION = '22' }
   functions = "netlify/functions"
   publish = "public"
