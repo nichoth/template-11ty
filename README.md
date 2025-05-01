@@ -197,8 +197,10 @@ For example, `(max-width:600px) 100vw, 50vw` uses a source of 100vw
 width if the viewport is not higher than 600px, if the viewport is greater than
 `600px`, then it wants to use a size of 50vw.
 
+> [!NOTE]
+> The media condition must be omitted for the last item in the list.
 
-> [!NOTE]  
+> [!NOTE]
 > If the srcset attribute is absent, or contains no values with a width
 > descriptor, then the sizes attribute has no effect.
 
