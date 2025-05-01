@@ -25,6 +25,7 @@
         "gsap": "^3.13.0",
         "html-minifier-terser": "^7.2.0",
         "json-stringify-safe": "^5.0.1",
+        "lightningcss": "^1.29.3",
         "markdown-it": "^14.1.0",
         "sharp": "^0.34.1"
     },
