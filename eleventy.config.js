@@ -7,6 +7,7 @@ import path from 'node:path'
 import markdownIt from 'markdown-it'
 import pluginSitemap from '@nichoth/eleventy-plugin-sitemap'
 import { readFile } from 'node:fs/promises'
+// import EleventyVitePlugin from '@11ty/eleventy-plugin-vite'
 import { DateTime } from 'luxon'
 import { Cloudinary } from '@cloudinary/url-gen'
 import { scale } from '@cloudinary/url-gen/actions/resize'
@@ -52,6 +53,8 @@ export default async function (config) {
     config.setLibrary('md', markdownIt(markdownItConfig))
 
     config.addTemplateFormats(['ts', 'md', 'njk', 'html'])
+
+    config.addGlobalData('abc', 123)
 
     config.addFilter('postDate', (dateObj) => {
         return DateTime.fromJSDate(dateObj).toLocaleString(DateTime.DATE_MED)
@@ -190,6 +193,8 @@ export default async function (config) {
     })
     config.addPlugin(lightningCSS)
 
+    // config.addPlugin(EleventyVitePlugin)
+
     if (process.env.ELEVENTY_ENV !== 'development') {
         // minify HTML
         config.addTransform('html-minify', (content, path) => {
@@ -212,6 +217,9 @@ export default async function (config) {
             includes: '_includes',
             data: '_data',
         },
+        env: {
+            DEV: process.env.ELEVENTY_ENV === 'development'
+        },
         markdownTemplateEngine: 'njk',
         htmlTemplateEngine: 'njk',
     }
@@ -228,9 +236,16 @@ function jsCompiler (_content, _path) {
     const pathContainingFile = tail.split('/').filter(Boolean)
     pathContainingFile.pop()
 
+    console.log('**env**', process.env.ELEVENTY_ENV)
+
     return async () => {
         await esbuild.build({
             target: 'es2022',
+            define: {
+                DEV: '' + (process.env.ELEVENTY_ENV !== 'production'),
+                MODE: ('"' + process.env.ELEVENTY_ENV + '"'),
+                abc: JSON.stringify({ 123: 456 })
+            },
             entryPoints: [_path],
             outdir: path.join(__dirname, 'public', ...pathContainingFile),
             sourcemap: true,

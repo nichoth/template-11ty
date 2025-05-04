@@ -1,6 +1,7 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
+// import { env } from './_data/config.js'
 import Debug from '@substrate-system/debug'
 const debug = Debug()
 
@@ -42,6 +43,17 @@ document.addEventListener('DOMContentLoaded', () => {
         debug('small screen')
         return
     }
+
+    // debug('aaaaaaaaaa', import.meta)
+    // debug('aaaaaaaaaa', import.meta.env)
+    // debug('bbbbbbbbbbbb', window.DEV)
+    debug('ccccccccccccccc', DEV)
+    if (DEV) {
+        debug('qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq')
+    }
+    // debug('dddddddddddddd', '' + MODE)
+    // debug('aaaaaaaaaa', process.env)
+    // debug('aaaaaaaaaaa', env.DEV)
 
     const text = new SplitText('h1:not(.visually-hidden)', { type: 'chars' })
     const chars = text.chars
