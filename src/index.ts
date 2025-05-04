@@ -29,17 +29,20 @@ debug('hello typescript')
  *   - https://codepen.io/GreenSock/pen/LYVKWGo
  */
 
+/**
+ * Need to look for `prefers-reduced-motion` media query.
+ * If prefers redued motion, then do not animate.
+ */
 document.addEventListener('DOMContentLoaded', () => {
-    const text = new SplitText('h1:not(.visually-hidden)', { type: 'chars' })
-    const chars = text.chars
-
     debug('screen width', screen.width)
 
-    // only on desktop
     if (screen.width < 680) {
         debug('small screen')
         return
     }
+
+    const text = new SplitText('h1:not(.visually-hidden)', { type: 'chars' })
+    const chars = text.chars
 
     const g = gsap.from(chars, {
         yPercent: 130,
