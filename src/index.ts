@@ -32,8 +32,9 @@ debug('hello typescript')
 document.addEventListener('DOMContentLoaded', () => {
     debug('screen width', screen.width)
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)')) {
-        debug('reduced motion')
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (query.matches) {
+        debug('reduced motion', query)
         return
     }
 
