@@ -44,17 +44,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return
     }
 
-    // debug('aaaaaaaaaa', import.meta)
-    // debug('aaaaaaaaaa', import.meta.env)
-    // debug('bbbbbbbbbbbb', window.DEV)
-    debug('ccccccccccccccc', DEV)
-    if (DEV) {
-        debug('qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq')
-    }
-    // debug('dddddddddddddd', '' + MODE)
-    // debug('aaaaaaaaaa', process.env)
-    // debug('aaaaaaaaaaa', env.DEV)
-
     const text = new SplitText('h1:not(.visually-hidden)', { type: 'chars' })
     const chars = text.chars
 
@@ -68,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
             scrub: true,
             start: 'top 60%',
             end: 'top 40%',
-            markers: true,
+            markers: DEV,
             toggleActions: 'play pause pause pause',
             onLeave: () => {
                 g.scrollTrigger?.disable(false)
