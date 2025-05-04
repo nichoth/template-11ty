@@ -25,18 +25,14 @@ debug('hello typescript')
  */
 
 /**
- * __Toggle actions__
+ * Toggle actions
  *   - https://codepen.io/GreenSock/pen/LYVKWGo
  */
 
-/**
- * Need to look for `prefers-reduced-motion` media query.
- * If prefers redued motion, then do not animate.
- */
 document.addEventListener('DOMContentLoaded', () => {
     debug('screen width', screen.width)
 
-    if (matchMedia('prefers-reduced-motion')) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)')) {
         debug('reduced motion')
         return
     }
