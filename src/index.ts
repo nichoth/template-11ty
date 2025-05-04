@@ -36,6 +36,11 @@ debug('hello typescript')
 document.addEventListener('DOMContentLoaded', () => {
     debug('screen width', screen.width)
 
+    if (matchMedia('prefers-reduced-motion')) {
+        debug('reduced motion')
+        return
+    }
+
     if (screen.width < 680) {
         debug('small screen')
         return
