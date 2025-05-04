@@ -19,8 +19,8 @@ jobs:
     - name: Push to Cloudinary
       uses: nichoth/cloudinary-upload-action@v3.13
       with:
-          cloud-name: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
-          api-key: ${{ secrets.CLOUDINARY_API_KEY }}
+          cloud-name: ${{ vars.CLOUDINARY_CLOUD_NAME }}
+          api-key: ${{ vars.CLOUDINARY_API_KEY }}
           api-secret: ${{ secrets.CLOUDINARY_API_SECRET }}
           public_id_prefix: "${{ github.event.repository.name }}."
           reset: true

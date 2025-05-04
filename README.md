@@ -39,7 +39,11 @@ A template for traditional websites, with multiple pages.
 1. Set environment variables -- `mv .env.example .env`, + edit `.env`
 1. Setup package.json -- `npm init`
 1. Create docs -- `mv README.example.md README.md`
-1. Setup `npm` -- `mv .npmrc.example .npmrc` + add anything to `.npmrc`, if necessary
+1. Setup `npm` -- `mv .npmrc.example .npmrc` + add anything to `.npmrc`,
+   if necessary
+1. Set the environment variables in Github -- see the file `.env.example`.
+   Be sure that `CLOUDINARY_CLOUD_NAME` and `CLOUDINARY_API_KEY` are Github
+   "variables", not secrets.
 
 ## Some Notes
 
