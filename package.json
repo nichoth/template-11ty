@@ -1,5 +1,6 @@
 {
     "type": "module",
+    "private": true,
     "scripts": {
         "lint": "eslint \"./**/*.{ts,js}\"",
         "compilepublic": "mustache ./src/_data/site.json ./_public/robots.txt > public/robots.txt",
