@@ -5,7 +5,3 @@ export const config = {
         sizes: '(max-width:600px) 100vw, 50vw',
     },
 }
-
-export const env = {
-    // DEV: process.env.ELEVENTY_ENV === 'development'
-}

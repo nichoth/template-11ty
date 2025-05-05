@@ -38,6 +38,8 @@ main {
 }
 
 body {
+    transition: opacity 0.2s;
+    opacity: 0;  /* set this in JS, to prevent flash of text */
     background-color: var(--bgc);
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 

@@ -33,6 +33,9 @@ debug('hello typescript')
 document.addEventListener('DOMContentLoaded', () => {
     debug('screen width', screen.width)
 
+    // prevent FOUC
+    document.body.style.opacity = '1'
+
     const query = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (query.matches) {
         debug('reduced motion', query)
@@ -57,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
             scrub: true,
             start: 'top 60%',
             end: 'top 40%',
-            markers: DEV,
+            markers: DEV,  // set DEV in esbuild config
             toggleActions: 'play pause pause pause',
             onLeave: () => {
                 g.scrollTrigger?.disable(false)

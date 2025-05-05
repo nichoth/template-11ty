@@ -10,7 +10,7 @@ import { readFile } from 'node:fs/promises'
 // import EleventyVitePlugin from '@11ty/eleventy-plugin-vite'
 import { DateTime } from 'luxon'
 import { Cloudinary } from '@cloudinary/url-gen'
-import { scale } from '@cloudinary/url-gen/actions/resize'
+import { crop, scale } from '@cloudinary/url-gen/actions/resize'
 import { CloudinarySrcset } from '@substrate-system/image/cloudinary/srcset'
 import { fileURLToPath } from 'node:url'
 import { fileTypeFromBuffer } from 'file-type'
@@ -170,9 +170,7 @@ export default async function (config) {
     ) => {
         const id = getFileFromPath(filepath)
         const url = (cld.image(imageName(id))
-            .resize(scale()
-                .width(1200)
-                .height(630))
+            .resize(crop().width(1200).height(630))
             .toURL())
 
         return url
@@ -244,7 +242,6 @@ function jsCompiler (_content, _path) {
             define: {
                 DEV: '' + (process.env.ELEVENTY_ENV !== 'production'),
                 MODE: ('"' + process.env.ELEVENTY_ENV + '"'),
-                abc: JSON.stringify({ 123: 456 })
             },
             entryPoints: [_path],
             outdir: path.join(__dirname, 'public', ...pathContainingFile),
