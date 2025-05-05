@@ -130,12 +130,12 @@ export default async function (config) {
         const url = (cld.image(imageName.system('logo'))
             .quality('auto')
             .format('auto')
-            .resize(scale(50))
+            .resize(scale(69))
             .toURL())
 
         return `<div class="image logo"><img
             alt="${client.name} logo"
-            srcset="${url} 50w"
+            srcset="${url} 69w"
             sizes="50px"
             src="${url}"
         /></div>`
