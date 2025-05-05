@@ -6,8 +6,7 @@ import htmlmin from 'html-minifier-terser'
 import path from 'node:path'
 import markdownIt from 'markdown-it'
 import pluginSitemap from '@nichoth/eleventy-plugin-sitemap'
-import { readFile } from 'node:fs/promises'
-// import EleventyVitePlugin from '@11ty/eleventy-plugin-vite'
+import { readFile, copyFile } from 'node:fs/promises'
 import { DateTime } from 'luxon'
 import { Cloudinary } from '@cloudinary/url-gen'
 import { crop, scale } from '@cloudinary/url-gen/actions/resize'
@@ -250,6 +249,29 @@ function jsCompiler (_content, _path) {
             bundle: true,
             minify: !(process.env.ELEVENTY_ENV === 'development')
         })
+
+        // copy GSAP
+        const gsapPath = path.join(__dirname, 'node_modules', 'gsap', 'dist')
+        await copyFile(
+            path.resolve(gsapPath, 'gsap.min.js'),
+            path.resolve(__dirname, 'public', 'gsap.min.js')
+        )
+        await copyFile(
+            path.resolve(gsapPath, 'gsap.min.js.map'),
+            path.resolve(__dirname, 'public', 'gsap.min.js.map')
+        )
+        await copyFile(
+            path.resolve(gsapPath, 'ScrollTrigger.min.js'),
+            path.resolve(__dirname, 'public', 'gsap.scrolltrigger.min.js')
+        )
+        await copyFile(
+            path.resolve(gsapPath, 'ScrollTrigger.min.js.map'),
+            path.resolve(__dirname, 'public', 'gsap.scrolltrigger.min.js.map')
+        )
+        await copyFile(
+            path.resolve(gsapPath, 'SplitText.min.js'),
+            path.resolve(__dirname, 'public', 'gsap.splittext.min.js')
+        )
     }
 }
 

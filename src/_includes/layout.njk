@@ -20,6 +20,16 @@
         content="{% og_image cover %}"
     />
 
+    <script type="importmap">
+        {
+            "imports": {
+                "gsap": "/gsap.min.js",
+                "gsap/ScrollTrigger": "/gsap.scrolltrigger.min.js",
+                "gsap/SplitText": "/gsap.splittext.min.js"
+            }
+        }
+    </script>
+
     <link rel="canonical" href="{{ client.domain }}{{ page.url }}" />
     <link rel="stylesheet" href="/style.css">
     <!-- HEAD BLOCK -->

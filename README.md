@@ -111,8 +111,7 @@ any `@imports` in the stylesheet, because we are using [lightning CSS](https://g
 
 Any pages should go in the `src/pages/` folder. They will be compiled correctly
 to individual pages on the site, because we are using the `permalink` field
-in each file. This is defined as a [computed field](https://www.11ty.dev/docs/data-computed/)
-in 11ty, in the [src/pages/pages.json file](./src/pages/pages.json).
+in each file.
 
 
 
