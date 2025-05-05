@@ -47,6 +47,11 @@ document.addEventListener('DOMContentLoaded', () => {
         return
     }
 
+    if (!document.body.classList.contains('index')) {
+        // only on the home route
+        return
+    }
+
     const text = new SplitText('h1:not(.visually-hidden)', { type: 'chars' })
     const chars = text.chars
 
