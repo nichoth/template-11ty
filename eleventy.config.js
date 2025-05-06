@@ -126,15 +126,23 @@ export default async function (config) {
     })
 
     config.addShortcode('logo', () => {
-        const url = (cld.image(imageName.system('logo'))
+        const url = cld.image(imageName.system('logo'))
             .quality('auto')
             .format('auto')
-            .resize(scale(69))
-            .toURL())
+            .resize(scale(50))
+            .toURL()
+
+        const url2x = cld.image(imageName.system('logo'))
+            .quality('auto')
+            .format('auto')
+            .resize(scale(100))
+            .toURL()
 
         return `<div class="image logo"><img
             alt="${client.name} logo"
-            srcset="${url} 69w"
+            width=50
+            height=50
+            srcset="${url2x} 2x"
             sizes="50px"
             src="${url}"
         /></div>`

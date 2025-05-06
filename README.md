@@ -177,12 +177,18 @@ See [the docs](https://gsap.com/resources/get-started/).
 * [juanfernandes.uk/blog/automated-open-graph-images-with-11ty...](https://www.juanfernandes.uk/blog/automated-open-graph-images-with-11ty-and-cloudinary/)
 
 
+-------------------------------------------------------------------------
+
 
 ### responsive images
 
-Learn about responsive images.
-
 Two things to think about -- `sizes` attribute and `srcset` attribute.
+
+> On browsers supporting `srcset`, src is treated like a candidate image with a
+> pixel density descriptor `1x`, unless an image with this pixel density
+> descriptor is already defined in `srcset`, or unless `srcset` contains
+> `w` descriptors.
+
 
 #### [the sizes attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#sizes)
 
@@ -196,7 +202,7 @@ Two things to think about -- `sizes` attribute and `srcset` attribute.
 
 > the source size descriptor is used to specify the width to use for the image
 
-For example, `(max-width:600px) 100vw, 50vw` uses a source of 100vw
+For example, `(max-width: 600px) 100vw, 50vw` uses a source of 100vw
 width if the viewport is not higher than 600px, if the viewport is greater than
 `600px`, then it wants to use a size of 50vw.
 
@@ -206,6 +212,14 @@ width if the viewport is not higher than 600px, if the viewport is greater than
 > [!NOTE]
 > If the srcset attribute is absent, or contains no values with a width
 > descriptor, then the sizes attribute has no effect.
+
+
+#### [x-descriptors](https://www.debugbear.com/blog/responsive-images#x-descriptors)
+
+> X-descriptors allow you to serve responsive images for devices with various
+> device pixel ratios (DPR).
+
+We're using an `x-descriptor`, `2x`, for the `srcset` in the logo.
 
 
 #### [the `srcset` attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#srcset)
