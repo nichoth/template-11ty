@@ -244,6 +244,8 @@ function jsCompiler (_content, _path) {
             },
             entryPoints: [_path],
             outdir: path.join(__dirname, 'public', ...pathContainingFile),
+            treeShaking: true,
+            splitting: true,
             sourcemap: true,
             format: 'esm',
             bundle: true,
