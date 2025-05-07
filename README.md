@@ -253,3 +253,4 @@ Indicate the possible image sources.
 
 About `extends` vs `layout` property.
 
+* [GH issue about `extends` vs `layout`](https://github.com/11ty/eleventy/issues/2611)
