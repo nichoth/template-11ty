@@ -12,6 +12,7 @@
     margin-left: 0.5rem;
 
     & img {
+        object-fit: contain;
         transition: outline 0.3s;
         aspect-ratio: 1 / 1;
         width: var(--logo-size);

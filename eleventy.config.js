@@ -1,6 +1,7 @@
 // @ts-check
 import 'dotenv/config'
 import esbuild from 'esbuild'
+import crypto from 'node:crypto'
 import lightningCSS from '@11tyrocks/eleventy-plugin-lightningcss'
 import htmlmin from 'html-minifier-terser'
 import path from 'node:path'
@@ -239,26 +240,53 @@ function jsCompiler (_content, _path) {
     const pathParts = _path.split('src')
     const tail = pathParts.pop()
     const pathContainingFile = tail.split('/').filter(Boolean)
-    pathContainingFile.pop()
+    const filename = pathContainingFile.pop()
 
     console.log('**env**', process.env.ELEVENTY_ENV)
+    console.log('**path**', _path)
 
     return async () => {
+        // hash-based filename depends on the hash on the input
+        const content = await readFile(_path)
+        const hasher = crypto.createHash('sha256')
+        hasher.update(content)
+        const digest = hasher.digest('base64url')
+        const filenameHashed = `${filename}-${digest}.js`
+
         await esbuild.build({
+            entryPoints: [_path],
             target: 'es2022',
             define: {
                 DEV: '' + (process.env.ELEVENTY_ENV !== 'production'),
                 MODE: ('"' + process.env.ELEVENTY_ENV + '"'),
             },
-            entryPoints: [_path],
-            outdir: path.join(__dirname, 'public', ...pathContainingFile),
-            treeShaking: true,
-            splitting: true,
+            outfile: path.join(__dirname, 'public', ...pathContainingFile,
+                filenameHashed),
+            // outdir: path.join(__dirname, 'public', ...pathContainingFile),
+            // treeShaking: true,
+            // splitting: true,
             sourcemap: true,
             format: 'esm',
-            bundle: true,
+            // bundle: true,
             minify: !(process.env.ELEVENTY_ENV === 'development')
         })
+
+        // await esbuild.build({
+        //     target: 'es2022',
+        //     define: {
+        //         DEBUG: '' + process.env.DEBUG,
+        //         DEV: '' + (process.env.ELEVENTY_ENV !== 'production'),
+        //         MODE: ('"' + process.env.ELEVENTY_ENV + '"'),
+        //     },
+        //     entryPoints: [_path],
+        //     outdir: path.join(__dirname, 'public', ...pathContainingFile),
+        //     treeShaking: true,
+        //     splitting: true,
+        //     sourcemap: true,
+        //     format: 'esm',
+        //     bundle: true,
+        //     minify: !(process.env.ELEVENTY_ENV === 'development')
+        // })
 
         // copy GSAP
         const gsapPath = path.join(__dirname, 'node_modules', 'gsap', 'dist')

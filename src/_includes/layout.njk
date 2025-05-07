@@ -32,10 +32,15 @@
 
     <link rel="canonical" href="{{ client.domain }}{{ page.url }}" />
     <link rel="stylesheet" href="/style.css">
+
     <!-- HEAD BLOCK -->
+    {% block head %}
+    {% endblock %}
+
     {% for style in styles %}
         <link rel="stylesheet" href="{{style}}">
     {% endfor %}
+    <!-- /HEAD BLOCK -->
 
     <!-- title -->
     <title>{{ title or site.title }}</title>
@@ -52,6 +57,7 @@
     {% include "components/header.html" %}
 
     <main id="main">
+        {% block content %}{% endblock %}
         {{ content | safe }}
     </main>
 

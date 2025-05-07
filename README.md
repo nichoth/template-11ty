@@ -242,3 +242,14 @@ Indicate the possible image sources.
 > be present, or the srcset itself will be ignored.
 
 
+### docs
+
+#### [Paired Shortcodes](https://v0-7-1.11ty.dev/docs/shortcodes/#paired-shortcodes)
+
+> Paired Shortcodes have a start and end tag—and allow you to nest other
+> template content inside!
+
+#### [Eleventy and template extends](https://ramono.me/blog/eleventy-and-extends/)
+
+About `extends` vs `layout` property.
+

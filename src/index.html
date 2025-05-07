@@ -1,18 +1,23 @@
 ---
-layout: layout.njk
-title: index
+description: 'Formulate is a web design and development studio.'
 className: ['page','index']
 cover: /src/assets/images/cinnamon-roll.jpg
 picture: /src/assets/images/cinnamon-roll.jpg
 ---
 
-<div class="landing">
-    <div class="container">
-        <h1 aria-hidden="true">Look at my special kitchen</h1>
-        <h1 class="visually-hidden">Look at my special kitchen</h1>
+{% extends 'layout.njk' %}
+
+{% block head %}
+    {% preload '/assets/system/landing.jpg', 'A kitchen', 'system', 100vw %}
+{% endblock %}
+
+{% block content %}
+    <div class="landing">
+        <div class="container">
+            <h1 aria-hidden="true">Look at my special kitchen</h1>
+            <h1 class="visually-hidden">Look at my special kitchen</h1>
+        </div>
+
+        {% cloudinary_system_blurUp '/assets/system/landing.jpg', 'eager', 'A kitchen', '100vw' %}
     </div>
-
-    <!-- <div class="box"></div> -->
-
-    {% cloudinary_system_blurUp '/assets/system/landing.jpg', 'eager', 'A kitchen', '100vw' %}
-</div>
+{% endblock %}
