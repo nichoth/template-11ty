@@ -242,6 +242,15 @@ Indicate the possible image sources.
 > be present, or the srcset itself will be ignored.
 
 
+
+### caching
+
+* [Caching best practices & max-age gotchas](https://jakearchibald.com/2016/caching-best-practices/)
+* [Caching headers: A practical guide for frontend developers](https://blog.logrocket.com/caching-headers-a-practical-guide-for-frontend-developers/)
+* [MDN ETag docs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/ETag)
+
+
+
 ### docs
 
 #### [Paired Shortcodes](https://v0-7-1.11ty.dev/docs/shortcodes/#paired-shortcodes)
