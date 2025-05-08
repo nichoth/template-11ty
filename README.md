@@ -263,3 +263,27 @@ Indicate the possible image sources.
 About `extends` vs `layout` property.
 
 * [GH issue about `extends` vs `layout`](https://github.com/11ty/eleventy/issues/2611)
+
+### preload images
+
+This is how we got to 100% on all lighthouse scores.
+
+```html
+<head>
+  <link
+    rel="preload"
+    as="image"
+    href="wolf.jpg"
+    imagesrcset="wolf_400px.jpg 400w, wolf_800px.jpg 800w, wolf_1600px.jpg 1600w"
+    imagesizes="50vw"
+  >
+</head>
+```
+
+Use the shortcode to get a preload tag.
+
+```njk
+{% block head %}
+    {% preload '/assets/system/landing.jpg', 'A kitchen', 'system', 100vw %}
+{% endblock %}
+```

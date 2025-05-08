@@ -66,6 +66,38 @@ export default async function (config) {
 
     config.addShortcode('year', () => `${new Date().getFullYear()}`)
 
+    config.addShortcode('preload', (
+        /** @type {string} */filepath,
+        /** @type {string} */ alt,
+        /** @type {'system'|undefined} */type,
+        /** @type {string} */sizes = '100vw',
+        /** @type {string|null} */srcset = null,
+    ) => {
+        if (!alt) throw new Error(`Alt text missing for preload tag ${filepath}`)
+        const id = getFileFromPath(filepath)
+
+        const { defaultSrcset } = CloudinarySrcset(cld)
+        if (!srcset) {
+            srcset = (type === 'system' ?
+                defaultSrcset(imageName.system(id)) :
+                defaultSrcset(imageName(id)))
+        }
+
+        const image = cld.image(type === 'system' ?
+            imageName.system(id) :
+            imageName(id))
+
+        return `<link rel="proload" as="image" href="${image.toURL()}" imagesrcset="${srcset}" imagesizes="${sizes}" />`
+
+        // <link
+        //   rel="preload"
+        //   as="image"
+        //   href="wolf.jpg"
+        //   imagesrcset="wolf_400px.jpg 400w, wolf_800px.jpg 800w, wolf_1600px.jpg 1600w"
+        //   imagesizes="50vw"
+        // >
+    })
+
     /**
      * @param {string} srcset `srcset` is a string of numbers like 123,456,789
      */
