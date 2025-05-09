@@ -10,8 +10,8 @@ import pluginSitemap from '@nichoth/eleventy-plugin-sitemap'
 import { readFile, copyFile } from 'node:fs/promises'
 import { DateTime } from 'luxon'
 import { Cloudinary } from '@cloudinary/url-gen'
-import { crop, scale } from '@cloudinary/url-gen/actions/resize'
-import { CloudinarySrcset } from '@substrate-system/image/cloudinary/srcset'
+import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity'
+import { crop, fill, scale } from '@cloudinary/url-gen/actions/resize'
 import { fileURLToPath } from 'node:url'
 import { fileTypeFromBuffer } from 'file-type'
 import sharp from 'sharp'
@@ -68,15 +68,12 @@ export default async function (config) {
 
     config.addShortcode('preload', (
         /** @type {string} */filepath,
-        /** @type {string} */ alt,
         /** @type {'system'|undefined} */type,
         /** @type {string} */sizes = '100vw',
         /** @type {string|null} */srcset = null,
     ) => {
-        if (!alt) throw new Error(`Alt text missing for preload tag ${filepath}`)
         const id = getFileFromPath(filepath)
 
-        const { defaultSrcset } = CloudinarySrcset(cld)
         if (!srcset) {
             srcset = (type === 'system' ?
                 defaultSrcset(imageName.system(id)) :
@@ -87,7 +84,7 @@ export default async function (config) {
             imageName.system(id) :
             imageName(id))
 
-        return `<link rel="proload" as="image" href="${image.toURL()}" imagesrcset="${srcset}" imagesizes="${sizes}" />`
+        return `<link rel="preload" as="image" href="${image.toURL()}" imagesrcset="${srcset}" imagesizes="${sizes}" />`
 
         // <link
         //   rel="preload"
@@ -386,7 +383,6 @@ async function createImgTag (
     const image = cld.image(type === 'system' ?
         imageName.system(id) :
         imageName(id))
-    const { defaultSrcset } = CloudinarySrcset(cld)
     if (!srcset) {
         srcset = type === 'system' ?
             defaultSrcset(imageName.system(id)) :
@@ -444,7 +440,6 @@ createImgTag.withoutBlur = async function (
     const image = cld.image(type === 'system' ?
         imageName.system(id) :
         imageName(id))
-    const { defaultSrcset } = CloudinarySrcset(cld)
 
     if (!srcset) {
         srcset = type === 'system' ?
@@ -465,4 +460,37 @@ createImgTag.withoutBlur = async function (
         src="${image.toURL()}"
         sizes="${sizes || siteConfig.image.sizes}"
     />`
+}
+
+/**
+ * Get a default `srcset` attribute.
+ *
+ * @param {string} filename The cloudinary image ID.
+ * @returns {string}
+ */
+function defaultSrcset (filename) {
+    const URIs = ([(cld.image(filename)  // this is the original image
+        .format('auto')
+        .quality('auto')
+        .toURL() + ' 1025w'
+    )]).concat(getSrcset(filename, [1024, 768, 480]))
+
+    return URIs.join(', ')
+}
+
+/**
+ * Get an array of `srcset` values.
+ *
+ * @param {string} filename The Cloudinary image ID
+ * @param {number[]} widths
+ * @returns {string[]} Array of `srcset` values
+ */
+function getSrcset (filename, widths) {
+    return widths.map(n => {
+        return ((cld.image(filename)
+            .format('auto')
+            .quality('auto')
+            .resize(fill().width(n).gravity(autoGravity()))
+            .toURL()) + ` ${n}w`)
+    })
 }

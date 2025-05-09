@@ -238,6 +238,7 @@ width if the viewport is not higher than 600px, if the viewport is greater than
 We're using an `x-descriptor`, `2x`, for the `srcset` in the logo.
 
 
+
 #### [the `srcset` attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#srcset)
 
 Indicate the possible image sources.

@@ -21,7 +21,6 @@
         "@substrate-system/a11y": "^0.0.9",
         "@substrate-system/css-normalize": "^0.0.10",
         "@substrate-system/debug": "^0.7.22",
-        "@substrate-system/image": "^0.0.23",
         "cloudinary": "^2.6.0",
         "file-type": "^20.4.1",
         "gsap": "^3.13.0",
