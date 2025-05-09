@@ -11,7 +11,7 @@ import { readFile, copyFile } from 'node:fs/promises'
 import { DateTime } from 'luxon'
 import { Cloudinary } from '@cloudinary/url-gen'
 import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity'
-import { crop, fill, scale } from '@cloudinary/url-gen/actions/resize'
+import { fill, scale } from '@cloudinary/url-gen/actions/resize'
 import { fileURLToPath } from 'node:url'
 import { fileTypeFromBuffer } from 'file-type'
 import sharp from 'sharp'
@@ -207,7 +207,7 @@ export default async function (config) {
     ) => {
         const id = getFileFromPath(filepath)
         const url = (cld.image(imageName(id))
-            .resize(crop().width(1200).height(630))
+            .resize(fill().width(1200).height(630).gravity(autoGravity()))
             .toURL())
 
         return url
@@ -490,7 +490,7 @@ function getSrcset (filename, widths) {
         return ((cld.image(filename)
             .format('auto')
             .quality('auto')
-            .resize(fill().width(n).gravity(autoGravity()))
+            .resize(scale().width(n))
             .toURL()) + ` ${n}w`)
     })
 }
