@@ -19,6 +19,7 @@ A template for traditional websites, with multiple pages.
 
 - [Use](#use)
 - [Some Notes](#some-notes)
+  * [collections](#collections)
   * [conventions](#conventions)
   * [config](#config)
     + [`sizes`](#sizes)
@@ -62,6 +63,12 @@ A template for traditional websites, with multiple pages.
    "variables", not secrets.
 
 ## Some Notes
+
+### collections
+
+The 11ty [collections are defined with tags](https://11ty.rocks/posts/creating-and-using-11ty-collections/).
+For example, [in blog.json](./src/blog/blog.json), all posts in that directory
+get a tag of `blog`.
 
 ### conventions
 [The github action](./.github/workflows/cloudinary.yml) saves all images with a
