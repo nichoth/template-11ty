@@ -1,7 +1,7 @@
 // @ts-check
 import 'dotenv/config'
 import esbuild from 'esbuild'
-import crypto from 'node:crypto'
+// import crypto from 'node:crypto'
 import lightningCSS from '@11tyrocks/eleventy-plugin-lightningcss'
 import htmlmin from 'html-minifier-terser'
 import path from 'node:path'
@@ -276,12 +276,13 @@ function jsCompiler (_content, _path) {
 
     return async () => {
         // hash-based filename depends on the hash on the input
-        const content = await readFile(_path)
-        const hasher = crypto.createHash('sha256')
-        hasher.update(content)
-        const digest = hasher.digest('base64url')
-        const filenameHashed = `${filename}-${digest}.js`
+        // const content = await readFile(_path)
+        // const hasher = crypto.createHash('sha256')
+        // hasher.update(content)
+        // const digest = hasher.digest('base64url')
+        // const filenameHashed = `${filename}-${digest}.js`
 
+        // build, no hashing of file names
         await esbuild.build({
             entryPoints: [_path],
             target: 'es2022',
@@ -290,16 +291,30 @@ function jsCompiler (_content, _path) {
                 MODE: ('"' + process.env.ELEVENTY_ENV + '"'),
             },
             outfile: path.join(__dirname, 'public', ...pathContainingFile,
-                filenameHashed),
-            // outdir: path.join(__dirname, 'public', ...pathContainingFile),
-            // treeShaking: true,
-            // splitting: true,
+                filename.split('.').shift() + '.js'),
             sourcemap: true,
+            bundle: true,
             format: 'esm',
-            // bundle: true,
             minify: !(process.env.ELEVENTY_ENV === 'development')
         })
 
+        // // build, manually hash filename
+        // await esbuild.build({
+        //     entryPoints: [_path],
+        //     target: 'es2022',
+        //     define: {
+        //         DEV: '' + (process.env.ELEVENTY_ENV !== 'production'),
+        //         MODE: ('"' + process.env.ELEVENTY_ENV + '"'),
+        //     },
+        //     outfile: path.join(__dirname, 'public', ...pathContainingFile,
+        //         filenameHashed),
+        //     // outdir: path.join(__dirname, 'public', ...pathContainingFile),
+        //     sourcemap: true,
+        //     format: 'esm',
+        //     minify: !(process.env.ELEVENTY_ENV === 'development')
+        // })
+
+        // // build, automatically hash & split files
         // await esbuild.build({
         //     target: 'es2022',
         //     define: {
