@@ -64,6 +64,30 @@ A template for traditional websites, with multiple pages.
 
 ## Some Notes
 
+### Forms & email
+
+#### [Netlify forms setup](https://docs.netlify.com/forms/setup/)
+
+This is the article I followed to setup Netlify forms --
+[Using Netlify Forms and Netlify Functions to Build an Email Sign-Up Widget](https://css-tricks.com/using-netlify-forms-and-netlify-functions-to-build-an-email-sign-up-widget/)
+
+We want to use a Github action to listen for new posts, and send an email if we
+got a new post.
+
+In the Github action, will need to fetch the list of emails.
+
+See [google result](https://www.google.com/search?q=netlify+get+form+submissions+via+api&oq=netlify+get+form+submissions+via+api&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQIRigATIHCAIQIRigATIHCAMQIRigATIHCAQQIRigATIHCAUQIRigATIHCAYQIRifBTIHCAcQIRifBTIHCAgQIRifBdIBCTExMjgyajBqN6gCALACAA&sourceid=chrome&ie=UTF-8)
+
+Use the following format:
+
+```
+https://api.netlify.com/api/v1/sites/{site_id}/forms/{form_id}/submissions.
+```
+
+Replace `{site_id}` and `{form_id}` with your actual values. You can find
+them both in the netlify GUI.
+
+
 ### collections
 
 The 11ty [collections are defined with tags](https://11ty.rocks/posts/creating-and-using-11ty-collections/).
