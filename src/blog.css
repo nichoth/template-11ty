@@ -1,3 +1,46 @@
+:root {
+    --sl-input-border-width: 1px;
+}
+
 body.blog {
     /* style here */
+    & main {
+        margin: 1rem;
+    }
+
+    & .subscribe {
+        border-top: 1px solid;
+        margin-top: 20vh;
+
+        & h2, & p, & form {
+            margin: 0 auto;
+            max-width: 30rem;
+        }
+
+        & h2 {
+            margin-top: 2rem;
+            border-bottom: 1px solid;
+        }
+
+        & form {
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            &.success {
+                display: block;
+            }
+
+            & div {
+                margin-bottom: 1rem;
+            }
+
+            & sl-button {
+                &::part(base) {
+                    padding: 0.5rem 1rem;
+                }
+            }
+        }
+    }
 }

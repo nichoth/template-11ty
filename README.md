@@ -66,23 +66,24 @@ A template for traditional websites, with multiple pages.
 
 ### Forms & email
 
+#### buttondown
+Use [Buttondown](https://buttondown.com/) as newsletter machine.
+
+We call the buttondown API in the serverside function, `submission-created`.
+
+
+
 #### [Netlify forms setup](https://docs.netlify.com/forms/setup/)
 
 This is the article I followed to setup Netlify forms --
 [Using Netlify Forms and Netlify Functions to Build an Email Sign-Up Widget](https://css-tricks.com/using-netlify-forms-and-netlify-functions-to-build-an-email-sign-up-widget/)
 
 We want to use a Github action to listen for new posts, and send an email if we
-got a new post.
+get a new post.
 
 In the Github action, will need to fetch the list of emails.
 
-See [google result](https://www.google.com/search?q=netlify+get+form+submissions+via+api&oq=netlify+get+form+submissions+via+api&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQIRigATIHCAIQIRigATIHCAMQIRigATIHCAQQIRigATIHCAUQIRigATIHCAYQIRifBTIHCAcQIRifBTIHCAgQIRifBdIBCTExMjgyajBqN6gCALACAA&sourceid=chrome&ie=UTF-8)
-
-Use the following format:
-
-```
-https://api.netlify.com/api/v1/sites/{site_id}/forms/{form_id}/submissions.
-```
+Should call the buttondown API for this.
 
 Replace `{site_id}` and `{form_id}` with your actual values. You can find
 them both in the netlify GUI.
@@ -180,6 +181,21 @@ src/_data
 ```
 
 ## tangential notes
+
+### Netlify + Eleventy
+
+See [the article, *Running Netlify Dev and Eleventy Two or More Times At Once*](https://www.raymondcamden.com/2021/12/10/running-netlify-dev-and-eleventy-two-or-more-times)
+
+The command:
+
+```sh
+npx ntl dev -c "eleventy --serve --quiet"
+```
+
+> The `-c` command tells Netlify's CLI what command to use to run my static site
+> generator. This will run Eleventy and then fire up Netlify's local
+> development server as well.
+
 
 ### GSAP
 

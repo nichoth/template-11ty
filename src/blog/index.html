@@ -1,25 +1,62 @@
 ---
-title: 'index'
+title: 'Formulate blog'
 tags: ['index']
 cover: /src/assets/images/cinnamon-roll.jpg
 className: ['index', 'page']
+scripts: ['/blog.js']
 ---
 
-<h2>The blog</h2>
+{% extends 'layout.njk' %}
 
-<!-- example -->
-{% cloudinary '/assets/images/iguana.jpg', 'lazy', 'A cool iguana' %}
+{% block content %}
+    <h2>The blog</h2>
 
-{% cloudinary_blurUp '/assets/images/iguana.jpg', 'lazy', 'A cool iguana' %}
+    <!-- example -->
+    {% cloudinary '/assets/images/iguana.jpg', 'lazy', 'A cool iguana' %}
 
-<ul>
-    {% for post in collections.blog %}
-        {% if post.data.title != 'index' %}
-            <li>
-                <a href="/blog/{{ post.page.fileSlug }}">
-                    {{ post.data.title }}
-                </a>
-            </li>
-        {% endif %}
-    {% endfor %}
-</ul>
+    {% cloudinary_blurUp '/assets/images/iguana.jpg', 'lazy', 'A cool iguana' %}
+
+    <ul>
+        {% for post in collections.blog %}
+            {% if post.data.title != 'index' %}
+                <li>
+                    <a href="/blog/{{ post.page.fileSlug }}">
+                        {{ post.data.title }}
+                    </a>
+                </li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+
+    <div class="subscribe">
+        <h2>Subscribe</h2>
+        <p>
+            Subscribe, and get an email whenever we publish
+            a new blog post.
+        </p>
+
+        <form class="email-form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <div hidden aria-hidden="true">
+                <label>
+                    Don't fill this out if you're human: 
+                    <input name="bot-field" />
+                </label>
+            </div>
+
+            <label for="email">
+                <span>
+                    Your email address
+                </span>
+                <div>
+                    <input type="email" name="email" placeholder="abc@example.com"
+                        id="email"
+                        required
+                    />
+                </div>
+            </label>
+
+            <sl-button variant="primary" type="submit">Subscribe</sl-button>
+            <!-- <button type="submit">Subscribe</button> -->
+        </form>
+    </div>
+{% endblock %}
