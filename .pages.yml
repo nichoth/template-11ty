@@ -2,38 +2,6 @@ media:
   input: src/assets/images
   output: /src/assets/images
 content:
-  - name: pages
-    type: collection
-    filename: '{fields.slug}.md'
-    path: 'src/pages'
-    view:
-      fields: [ title, slug, description, cover, body ]
-    fields:
-      - name: title
-        label: Title
-        type: string
-      - name: body
-        label: Body
-        type: rich-text
-      - name: description
-        label: Description
-        type: text
-        description: A description used in the social preview
-      - name: slug
-        pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
-        maxlength: 600  # kind of arbitrary
-        label: Slug
-        type: string
-        placeholder: abc-123
-        description: The page's path in the URL, e.g. `example-path`
-      - name: cover
-        label: Preview image
-        type: image
-        description: Image used in the preview on social networks (e.g. Facebook, Bluesky...)
-      - name: cover-alt
-        label: alt text
-        type: string
-        description: The `alt` text for the social preview image
   - name: posts
     label: Posts
     type: collection
