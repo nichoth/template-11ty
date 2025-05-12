@@ -25,6 +25,10 @@ main {
     min-height: 150vh;
 }
 
+button {
+    cursor: pointer;
+}
+
 /*
     trying gsap
 */

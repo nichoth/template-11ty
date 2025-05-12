@@ -1,5 +1,5 @@
 ---
-title: 'Formulate blog'
+title: 'Example blog'
 tags: ['index']
 cover: /src/assets/images/cinnamon-roll.jpg
 className: ['index', 'page']
@@ -18,7 +18,7 @@ scripts: ['/blog.js']
 
     <ul>
         {% for post in collections.blog %}
-            {% if post.data.title != 'index' %}
+            {% if 'index' not in post.data.tags %}
                 <li>
                     <a href="/blog/{{ post.page.fileSlug }}">
                         {{ post.data.title }}
@@ -32,7 +32,7 @@ scripts: ['/blog.js']
         <h2>Subscribe</h2>
         <p>
             Subscribe, and get an email when we publish
-            a new blog post.
+            new blog posts.
         </p>
 
         <form class="email-form" name="newsletter" method="POST" netlify netlify-honeypot="bot-field">
