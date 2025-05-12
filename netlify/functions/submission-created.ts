@@ -1,6 +1,8 @@
 import ky from 'ky'
+import { Resend } from 'resend'
 import 'dotenv/config'
 import { DEV_HEADERS } from './util.js'
+import { ContactTemplate } from '../email-templates/contact.js'
 
 /**
  * This runs any time the form with `netlify` attribute is submitted.
@@ -62,6 +64,33 @@ export default async function (req:Request) {
     }
 
     if (formName === 'contact') {
-        // notify the client via Resend
+        // notify the client via Resend email
+        const DOMAIN = NODE_ENV === 'development' ? 'localhost:8888' : 'example.com'
+        let BASE_URL = 'https://template-11ty.netlify.app'
+        if (NODE_ENV === 'development') {
+            BASE_URL = 'http://localhost:8888'
+        } else if (NODE_ENV === 'staging') {
+            BASE_URL = 'https://staging--template-11ty.netlify.app'
+        }
+
+        // const resend = new Resend(process.env.RESEND_KEY)
+        // const { error } = await resend.emails.send({
+        //     from: `mail@${DOMAIN}`,
+        //     to: [email],
+        //     subject: 'Your single-use login code',
+        //     html: ContactTemplate({
+        //         from: '',
+        //         domain: '',
+        //     })
+        // })
+
+        if (error) {
+            console.log('**error**', error)
+            return { statusCode: 500, body: error.message }
+        } else {
+            return {
+                statusCode: 200
+            }
+        }
     }
 }

@@ -1,6 +1,6 @@
 export default {
     name: 'Example Client',
-    email: 'help@example.app',
+    email: 'mail@example.app',
     phoneForTel: '555-779-4407',
     phoneFormatted: '(555) 779-4407',
     address: {
