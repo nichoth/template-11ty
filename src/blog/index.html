@@ -35,7 +35,7 @@ scripts: ['/blog.js']
             a new blog post.
         </p>
 
-        <form class="email-form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <form class="email-form" name="newsletter" method="POST" netlify netlify-honeypot="bot-field">
             <div hidden aria-hidden="true">
                 <label>
                     Don't fill this out if you're human: 
@@ -55,7 +55,9 @@ scripts: ['/blog.js']
                 </div>
             </label>
 
-            <substrate-button>subscribe</substrate-button>
+            <substrate-button title="subscribe" type="submit">
+                subscribe
+            </substrate-button>
         </form>
     </div>
 {% endblock %}

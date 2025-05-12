@@ -31,8 +31,7 @@
         "json-stringify-safe": "^5.0.1",
         "ky": "^1.8.1",
         "lightningcss": "^1.29.3",
-        "markdown-it": "^14.1.0",
-        "sharp": "^0.34.1"
+        "markdown-it": "^14.1.0"
     },
     "devDependencies": {
         "@11ty/eleventy": "^3.0.0",
@@ -55,7 +54,8 @@
         "typescript": "^5.8.3"
     },
     "optionalDependencies": {
-        "lightningcss-linux-x64-gnu": "^1.30.0"
+        "lightningcss-linux-x64-gnu": "^1.30.0",
+        "sharp": "^0.34.1"
     },
     "author": "nichoth <nichoth@nichoth.com> (https://nichoth.com)"
 }
