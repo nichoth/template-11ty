@@ -68,6 +68,13 @@ A template for traditional websites, with multiple pages.
 
 ## Some Notes
 
+Do we keep all photos in one Cloudinary? Probably best not to.
+
+### the setup process
+
+1. The domain name -- URL + email addresses
+
+
 ### Forms & email
 
 #### buttondown

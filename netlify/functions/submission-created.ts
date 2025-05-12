@@ -11,6 +11,7 @@ export default async function (req:Request) {
     console.log('**node env**', NODE_ENV)
 
     const IS_DEV = NODE_ENV === 'development'
+    const HEADERS = IS_DEV ? DEV_HEADERS : undefined
 
     if (req.method === 'OPTIONS' && IS_DEV) {
         return new Response(null, {
@@ -19,36 +20,48 @@ export default async function (req:Request) {
         })
     }
 
-    let json:{ email:string }
+    let json:{ payload: { email:string, form_name:string } }
     let email:string
+    let formName:string
     try {
         json = await req.json();
-        ({ email } = json)
+        ({ email } = json.payload)
         if (!email) throw new Error('missing email')
+        formName = json.payload.form_name
     } catch (_err) {
         const err = _err as Error
+        console.log('bad json', err)
         return new Response(err.message, { status: 422 })
     }
 
     console.log(`Recieved a submission: ${email}`)
 
-    // add email to buttondown
-    try {
-        await ky.post('https://api.buttondown.email/v1/subscribers', {
-            headers: Object.assign({
-                Authorization: `Token ${EMAIL_TOKEN}`,
-                'Content-Type': 'application/json',
-            }),
-            json: { email_address: email }
-        })
+    if (formName === 'newsletter') {
+        // add email to buttondown
+        try {
+            await ky.post('https://api.buttondown.email/v1/subscribers', {
+                headers: Object.assign({
+                    Authorization: `Token ${EMAIL_TOKEN}`,
+                    'Content-Type': 'application/json',
+                }),
+                json: { email_address: email }
+            })
 
-        return new Response(null, {
-            status: 200,
-            headers: IS_DEV ? DEV_HEADERS : undefined
-        })
-    } catch (_err) {
-        const err = _err as Error
-        console.log('**unhandled error**', err)
-        return new Response(err.message, { status: 500 })
+            return new Response(null, {
+                status: 200,
+                headers: HEADERS
+            })
+        } catch (_err) {
+            const err = _err as Error
+            console.log('**unhandled error**', err)
+            return new Response(err.message, {
+                status: 500,
+                headers: HEADERS
+            })
+        }
+    }
+
+    if (formName === 'contact') {
+        // notify the client via Resend
     }
 }

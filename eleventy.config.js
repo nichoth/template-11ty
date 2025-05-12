@@ -17,7 +17,7 @@ import { fileTypeFromBuffer } from 'file-type'
 import sharp from 'sharp'
 import client from './src/_data/client.js'
 import { imageName } from './util.js'
-import { config as siteConfig } from './src/_data/config.js'
+import siteConfig from './src/_data/config.js'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 

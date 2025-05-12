@@ -25,6 +25,10 @@ main {
     min-height: 150vh;
 }
 
+h1 {
+    font-size: 1.4rem;
+}
+
 button {
     cursor: pointer;
 }
@@ -105,7 +109,7 @@ body {
             }
         }
 
-        &.index {
+        &.home {
             & .container {
                 overflow: hidden;
                 z-index: 500;
@@ -153,6 +157,8 @@ body {
     }
 
     & main {
+        margin: 1rem;
+
         & .image {
             border: 3px solid cyan;
             overflow: hidden;
