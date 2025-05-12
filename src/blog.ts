@@ -1,26 +1,29 @@
 import ky, { type HTTPError } from 'ky'
 import { fouc } from './fouc.js'
 import { signal, effect } from 'alien-signals'
-import '@shoelace-style/shoelace/dist/components/button/button.js'
+import { SubstrateButton } from '@substrate-system/button'
 import Debug from '@substrate-system/debug'
 const debug = Debug(DEV)
+
+SubstrateButton.define()
 
 fouc(() => {
     document.body.style.opacity = '1'
     debug('hello blog page')
 
+    // for the "subscribe" button
     const isResolving = signal(false)
-
     const form = document.querySelector('form')
-    const btn = form?.querySelector('sl-button')
 
     effect(() => {
+        const btn = form?.querySelector('substrate-button')
         const resolving = isResolving()
 
+        if (!btn) return
         if (resolving) {
-            btn?.setAttribute('loading', '')
+            btn.spinning = true
         } else {
-            btn?.removeAttribute('loading')
+            btn.spinning = false
         }
     })
 
@@ -31,9 +34,7 @@ fouc(() => {
         isResolving(true)
 
         try {
-            await ky.post('/', {
-                body: data
-            })
+            await ky.post('/', { body: data })
 
             form.innerHTML = `<p class="form-success">
                 Thanks for subscribing!
