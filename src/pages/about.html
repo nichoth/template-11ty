@@ -14,25 +14,3 @@ scripts: ["/about.js"]
 <p>
     About the things
 </p>
-
-<form
-    class="email-form"
-    name="newsletter"
-    method="POST"
-    netlify
-    netlify-honeypot="bot-field"
->
-    <div hidden aria-hidden="true">
-        <label>
-            Don't fill this out if you're human: 
-            <input name="bot-field" />
-        </label>
-    </div>
-
-    <label for="email">Your email address</label>
-
-    <div>
-        <input type="email" name="email" placeholder="Email"  id="email" required />
-        <button type="submit">Subscribe</button>
-    </div>
-</form>
