@@ -17,6 +17,10 @@ body.blog {
             max-width: 30rem;
         }
 
+        & p {
+            margin-bottom: 2rem;
+        }
+
         & h2 {
             margin-top: 2rem;
             border-bottom: 1px solid;
