@@ -1,3 +1,4 @@
+import ky from 'ky'
 import 'dotenv/config'
 import { DEV_HEADERS } from './util.js'
 
@@ -33,13 +34,12 @@ export default async function (req:Request) {
 
     // add email to buttondown
     try {
-        await fetch('https://api.buttondown.email/v1/subscribers', {
-            method: 'POST',
+        await ky.post('https://api.buttondown.email/v1/subscribers', {
             headers: Object.assign({
                 Authorization: `Token ${EMAIL_TOKEN}`,
                 'Content-Type': 'application/json',
             }),
-            body: JSON.stringify({ email })
+            json: { email_address: email }
         })
 
         return new Response(null, {
