@@ -25,6 +25,10 @@ main {
     min-height: 150vh;
 }
 
+.controls {
+    text-align: right;
+}
+
 h1 {
     font-size: 1.4rem;
 }

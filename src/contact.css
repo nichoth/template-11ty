@@ -1,0 +1,36 @@
+@import url("../node_modules/@substrate-system/button/dist/index.min.css");
+
+:root {
+    --focus: #005fcc;
+}
+
+.page.contact {
+    & form, & h1 {
+        max-width: 30rem;
+        margin: 0 auto;
+    }
+
+    & label {
+        display: block;
+    }
+
+    & h1 {
+        margin-bottom: 1rem;
+    }
+
+    & input {
+        border-radius: 0;
+        padding: 0.5rem;
+        margin-bottom: 1rem;
+        width: 100%;
+        border: none;
+        border-bottom: 2px solid;
+        transition: all 0.2s;
+        outline: 2px solid transparent;
+
+        &:focus {
+            outline: 2px solid #005fcc;
+            border-color: var(--focus);
+        }
+    }
+}

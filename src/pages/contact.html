@@ -6,6 +6,7 @@ slug: "contact"
 permalink: "contact/"
 cover: /src/assets/images/cinnamon-roll.jpg
 className: ["contact"]
+styles: ["/contact.css"]
 scripts: ["/contact.js"]
 
 ---
@@ -13,3 +14,56 @@ scripts: ["/contact.js"]
 <h1>
     Contact {{ client.name }}
 </h1>
+
+<!--
+    <label
+        class="Jr20Ov74P4k3VW22 caption"
+        for="name-yui_3_17_2_1_1553888888520_3744-fname-field"
+    >
+        <div class="EdVesee9jAEAfynd">
+        <div class="caption-text ryFh_rqF4tQDtSkj">First Name</div></div>
+    </label>
+-->
+
+<!--
+    <input
+        aria-invalid="false"
+        aria-required="true"
+        autocomplete="given-name"
+        class="ngonnDl0lqs7ZArA"
+        id="name-yui_3_17_2_1_1553888888520_3744-fname-field"
+        name="fname"
+        type="text"
+        value="abc def"
+    />
+-->
+
+<form class="contact-form" name="contact" method="POST" netlify
+    netlify-honeypot="bot-field"
+>
+    <div hidden aria-hidden="true">
+        <label>
+            Don't fill this out if you're human: 
+            <input name="bot-field" />
+        </label>
+    </div>
+
+    <label for="given-name">Name</label>
+    <input name="given-name" id="given-name" type="text" autocomplete="given-name" />
+
+    <label for="email">
+        <span>Email</span>
+        <div>
+            <input type="email" name="email" placeholder="abc@example.com"
+                id="email"
+                required
+            />
+        </div>
+    </label>
+
+    <div class="controls">
+        <substrate-button title="Send" type="submit">
+            Send
+        </substrate-button>
+    </div>
+</form>
