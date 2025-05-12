@@ -49,7 +49,10 @@ scripts: ["/contact.js"]
     </div>
 
     <label for="given-name">Name</label>
-    <input name="given-name" id="given-name" type="text" autocomplete="given-name" />
+    <input name="given-name" id="given-name" type="text"
+        placeholder="Alice"
+        autocomplete="given-name"
+    />
 
     <label for="email">
         <span>Email</span>
@@ -60,6 +63,9 @@ scripts: ["/contact.js"]
             />
         </div>
     </label>
+
+    <label for="comment">Message</label>
+    <textarea id="comment" placeholder="Hello. This is my message."></textarea>
 
     <div class="controls">
         <substrate-button title="Send" type="submit">
