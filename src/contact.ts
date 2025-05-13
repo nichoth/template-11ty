@@ -25,12 +25,15 @@ fouc(() => {
     })
 
     const email = document.getElementById('email')
+    const emailLabel = document.querySelector('label[for="email"]')
     effect(() => {
         if (showEmailErr()) {
             email?.classList.add('error')
+            emailLabel?.classList.add('error')
             email?.setAttribute('aria-invalid', 'true')
         } else {
             email?.classList.remove('error')
+            emailLabel?.classList.remove('error')
         }
     })
 
