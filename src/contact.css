@@ -10,12 +10,6 @@
         margin: 0 auto;
     }
 
-    & input {
-        &.error {
-            border-bottom-color: var(--error-color, red);
-        }
-    }
-
     & substrate-button {
         transition: all 0.2s;
 
@@ -62,6 +56,10 @@
         border-bottom: 2px solid;
         transition: all 0.2s;
         outline: 2px solid transparent;
+
+        &.error {
+            border-bottom-color: var(--error-color, red);
+        }
 
         &:focus {
             outline: 2px solid var(--focus, #005fcc);
