@@ -2,6 +2,7 @@
 
 :root {
     --focus: #005fcc;
+    --error-color: red;
 }
 
 .page.contact {
@@ -25,7 +26,12 @@
     }
 
     & label {
-        display: block;
+        display: flex;
+        justify-content: space-between;
+
+        & .error {
+            border-bottom: 1px solid var(--error-color, red);
+        }
     }
 
     & h1 {

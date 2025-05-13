@@ -1,5 +1,5 @@
 import { fouc } from './fouc'
-import { signal, effect, computed } from 'alien-signals'
+import { signal, effect, computed, startBatch, endBatch } from 'alien-signals'
 import { SubstrateButton } from '@substrate-system/button'
 import ky, { type HTTPError } from 'ky'
 import Debug from '@substrate-system/debug'
@@ -17,23 +17,44 @@ fouc(() => {
     const hasEmailFocused = signal(false)
     const hasEmailBlurred = signal(false)
     const emailOk = signal(false)
+    const emailHasValue = signal(false)
     const formIsOk = computed<boolean>(() => {
         return (allValues() && emailOk())
     })
     const showEmailErr = computed<boolean>(() => {
-        return (hasEmailFocused() && hasEmailBlurred() && !emailOk())
+        return (
+            hasEmailFocused() &&
+            hasEmailBlurred() &&
+            !emailOk()
+        )
     })
 
-    const email = document.getElementById('email')
+    const email = document.getElementById('email') as HTMLInputElement
     const emailLabel = document.querySelector('label[for="email"]')
     effect(() => {
         if (showEmailErr()) {
-            email?.classList.add('error')
-            emailLabel?.classList.add('error')
-            email?.setAttribute('aria-invalid', 'true')
+            let msg
+            if (!(emailHasValue())) {
+                msg = 'Email is required.'
+            } else {
+                email?.classList.add('error')
+                emailLabel?.classList.add('error')
+                email?.setAttribute('aria-invalid', 'true')
+                msg = 'Please use a valid email address.'
+            }
+            const el = emailLabel?.querySelector('.error')
+            if (el) {
+                el.innerHTML = msg
+            } else {
+                emailLabel?.insertAdjacentHTML(
+                    'beforeend',
+                    `<span class="error">${msg}</span>`
+                )
+            }
         } else {
             email?.classList.remove('error')
             emailLabel?.classList.remove('error')
+            emailLabel?.removeChild(emailLabel.lastChild!)
         }
     })
 
@@ -78,17 +99,23 @@ fouc(() => {
     window.allValues = allValues
 
     email?.addEventListener('focus', () => {
-        hasEmailFocused(true)
+        if (!hasEmailFocused()) hasEmailFocused(true)
     })
 
     email?.addEventListener('blur', () => {
-        hasEmailBlurred(true)
+        if (!hasEmailBlurred()) hasEmailBlurred(true)
     })
 
     // check email validity
     email?.addEventListener('input', (ev) => {
         const input = ev.currentTarget as HTMLInputElement
         const email = input?.value
+        if (!email) {
+            startBatch()
+            emailHasValue(false)
+            emailOk(false)
+            endBatch()
+        }
         const parts = email.split('.')
 
         const isValid = (
@@ -100,7 +127,14 @@ fouc(() => {
             parts.filter(Boolean).length > 1  // starts and ends with text
         )
 
-        if (isValid !== emailOk()) emailOk(isValid)
+        if (isValid !== emailOk()) {
+            startBatch()
+            emailHasValue(!!email)
+            emailOk(isValid)
+            endBatch()
+        }
+
+        emailHasValue(!!email)
     })
 
     // submit the form

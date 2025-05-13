@@ -21,6 +21,10 @@ header {
     }
 }
 
+.error {
+    z-index: 600;
+}
+
 footer {
     position: relative;
     z-index: 500;
