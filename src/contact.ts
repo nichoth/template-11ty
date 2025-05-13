@@ -28,6 +28,7 @@ fouc(() => {
     effect(() => {
         if (showEmailErr()) {
             email?.classList.add('error')
+            email?.setAttribute('aria-invalid', 'true')
         } else {
             email?.classList.remove('error')
         }
@@ -88,7 +89,7 @@ fouc(() => {
         const parts = email.split('.')
 
         const isValid = (
-            email.split('@').length > 1 &&
+            email.split('@').length === 2 &&
             parts.length > 1 &&
             parts.reduce((ok, part) => {  // no consecutive dots
                 return !!(ok && part)
