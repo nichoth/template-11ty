@@ -38,6 +38,12 @@
         margin-bottom: 1rem;
         padding: 0.4rem;
         border-radius: 0;
+        outline: 2px solid transparent;
+
+        &:focus {
+            outline: 2px solid var(--focus, #005fcc);
+            border-color: var(--focus);
+        }
     }
 
     & input {
@@ -51,7 +57,7 @@
         outline: 2px solid transparent;
 
         &:focus {
-            outline: 2px solid #005fcc;
+            outline: 2px solid var(--focus, #005fcc);
             border-color: var(--focus);
         }
     }
