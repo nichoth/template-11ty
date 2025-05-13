@@ -228,8 +228,6 @@ export default async function (config) {
     })
     config.addPlugin(lightningCSS)
 
-    // config.addPlugin(EleventyVitePlugin)
-
     if (process.env.ELEVENTY_ENV !== 'development') {
         // minify HTML
         config.addTransform('html-minify', (content, path) => {
@@ -317,6 +315,7 @@ function jsCompiler (_content, _path) {
         // // build, automatically hash & split files
         // await esbuild.build({
         //     target: 'es2022',
+        //     entryNames: '[dir]/[name].[hash]',
         //     define: {
         //         DEBUG: '' + process.env.DEBUG,
         //         DEV: '' + (process.env.ELEVENTY_ENV !== 'production'),

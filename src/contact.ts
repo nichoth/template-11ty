@@ -14,10 +14,25 @@ fouc(() => {
     // for the "send" button
     const isResolving = signal(false)
     const allValues = signal(false)  // is the form full?
+    const hasEmailFocused = signal(false)
+    const hasEmailBlurred = signal(false)
     const emailOk = signal(false)
     const formIsOk = computed<boolean>(() => {
         return (allValues() && emailOk())
     })
+    const showEmailErr = computed<boolean>(() => {
+        return (hasEmailFocused() && hasEmailBlurred() && !emailOk())
+    })
+
+    const email = document.getElementById('email')
+    effect(() => {
+        if (showEmailErr()) {
+            email?.classList.add('error')
+        } else {
+            email?.classList.remove('error')
+        }
+    })
+
     const form = document.querySelector('form')
 
     // disable/enable the submit button
@@ -58,18 +73,29 @@ fouc(() => {
     // @ts-expect-error dev
     window.allValues = allValues
 
+    email?.addEventListener('focus', () => {
+        hasEmailFocused(true)
+    })
+
+    email?.addEventListener('blur', () => {
+        hasEmailBlurred(true)
+    })
+
     // check email validity
-    document.getElementById('email')?.addEventListener('input', (ev) => {
+    email?.addEventListener('input', (ev) => {
         const input = ev.currentTarget as HTMLInputElement
         const email = input?.value
         const parts = email.split('.')
+
         const isValid = (
             email.split('@').length > 1 &&
             parts.length > 1 &&
             parts.reduce((ok, part) => {  // no consecutive dots
                 return !!(ok && part)
-            }, true)
+            }, true) &&
+            parts.filter(Boolean).length > 1  // starts and ends with text
         )
+
         if (isValid !== emailOk()) emailOk(isValid)
     })
 
@@ -84,8 +110,8 @@ fouc(() => {
             await ky.post('/', { body: data })
 
             form.innerHTML = `<p class="form-success">
-                Thanks for subscribing!
-                Check your inbox for a confirmation e-mail.
+                Thanks for contacting us!
+                We will get back to you as soon as possible.
             </p>`
 
             form.classList.add('success')
