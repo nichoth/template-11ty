@@ -25,6 +25,12 @@ main {
     min-height: 150vh;
 }
 
+substrate-button {
+    & button.substrate-button {
+        transition: all 0.2s;
+    }
+}
+
 .controls {
     text-align: right;
 }

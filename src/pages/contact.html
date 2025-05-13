@@ -58,14 +58,14 @@ scripts: ["/contact.js"]
         <span>Email</span>
         <div>
             <input type="email" name="email" placeholder="abc@example.com"
-                id="email"
-                required
-            />
+                id="email" required />
         </div>
     </label>
 
     <label for="comment">Message</label>
-    <textarea id="comment" placeholder="Hello. This is my message."></textarea>
+    <textarea id="comment" placeholder="Hello. This is my message."
+        required>
+    </textarea>
 
     <div class="controls">
         <substrate-button title="Send" type="submit">

@@ -1,5 +1,5 @@
 import { fouc } from './fouc'
-import { signal, effect } from 'alien-signals'
+import { signal, effect, computed } from 'alien-signals'
 import { SubstrateButton } from '@substrate-system/button'
 import ky, { type HTTPError } from 'ky'
 import Debug from '@substrate-system/debug'
@@ -13,7 +13,21 @@ fouc(() => {
 
     // for the "send" button
     const isResolving = signal(false)
+    const allValues = signal(false)  // is the form full?
+    const emailOk = signal(false)
+    const formIsOk = computed<boolean>(() => {
+        return (allValues() && emailOk())
+    })
     const form = document.querySelector('form')
+
+    // disable/enable the submit button
+    effect(() => {
+        const isValid = formIsOk()
+
+        const btn = form?.querySelector('substrate-button')
+        if (!btn) return
+        btn.disabled = !isValid
+    })
 
     effect(() => {
         // track the resolving state of the button
@@ -28,10 +42,42 @@ fouc(() => {
         }
     })
 
+    // listen for changes, check validity
+    form?.addEventListener('input', () => {
+        const els = form.elements
+        const email = els['email'].value.trim()
+        const comment = els['comment'].value.trim()
+        const name = els['given-name'].value.trim()
+        if ((email && comment && name)) {
+            allValues(true)
+        } else {
+            allValues(false)
+        }
+    })
+
+    // @ts-expect-error dev
+    window.allValues = allValues
+
+    // check email validity
+    document.getElementById('email')?.addEventListener('input', (ev) => {
+        const input = ev.currentTarget as HTMLInputElement
+        const email = input?.value
+        const parts = email.split('.')
+        const isValid = (
+            email.split('@').length > 1 &&
+            parts.length > 1 &&
+            parts.reduce((ok, part) => {  // no consecutive dots
+                return !!(ok && part)
+            }, true)
+        )
+        if (isValid !== emailOk()) emailOk(isValid)
+    })
+
+    // submit the form
     form?.addEventListener('submit', async ev => {
         ev.preventDefault()
         const data = new FormData(form)
-        data.append('form-name', 'newsletter')
+        data.append('form-name', 'contact')
         isResolving(true)
 
         try {
