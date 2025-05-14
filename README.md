@@ -57,6 +57,7 @@ A template for traditional websites, with multiple pages.
 ## setup
 
 1. [ ] Set environment variables -- `mv .env.example .env`, + edit `.env`
+       * Need both `NODE_ENV` and `ELEVENTY_ENV`
 1. [ ] Setup package.json -- `npm init`
 1. [ ] Create docs -- `mv README.example.md README.md`
 1. [ ] Setup `npm` -- `mv .npmrc.example .npmrc` + add anything to `.npmrc`,
@@ -73,6 +74,7 @@ A template for traditional websites, with multiple pages.
 1. [ ] Set the front-end variables in [_data/site.js](./src/_data/site.json)
 1. [ ] Add badges to the README file: Netlify status and Cloudinary upload status.
        See the formulate website repo.
+1. [ ] Set the doamin in [functions/util](./netlify/functions/util.ts)
 
 
 The Cloudinary assets (used in the github action) are set based on the repo's

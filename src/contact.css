@@ -11,6 +11,11 @@
         margin: 0 auto;
     }
 
+    & h1 {
+        margin: 1rem auto;
+        margin-bottom: 2rem;
+    }
+
     & substrate-button {
         transition: all 0.2s;
 
@@ -32,10 +37,6 @@
         & .error {
             border-bottom: 1px solid var(--error-color, red);
         }
-    }
-
-    & h1 {
-        margin-bottom: 1rem;
     }
 
     & textarea {

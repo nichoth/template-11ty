@@ -2,7 +2,7 @@ import 'dotenv/config'
 import ky from 'ky'
 import { Resend } from 'resend'
 import Client from '../../src/_data/client.js'
-import { DEV_HEADERS } from './util.js'
+import { CLIENT, DEV_HEADERS } from './util.js'
 import { ContactTemplate } from '../email-templates/contact.js'
 
 /**
@@ -23,7 +23,14 @@ export default async function (req:Request) {
         })
     }
 
-    let json:{ payload: { email:string, form_name:string } }
+    let json:{
+        payload: {
+            name?:string,
+            message?:string,
+            email:string,
+            form_name:string
+        }
+    }
     let email:string
     let formName:string
     try {
@@ -66,8 +73,9 @@ export default async function (req:Request) {
 
     if (formName === 'contact') {
         // notify the client via Resend email
+        console.log('**contact form**', JSON.stringify(json.payload, null, 2))
 
-        const DOMAIN = NODE_ENV === 'development' ? 'localhost:8888' : 'abc.com'
+        const DOMAIN = NODE_ENV === 'development' ? 'localhost:8888' : CLIENT.domain
         // let BASE_URL = 'https://template-11ty.netlify.app'
         // if (NODE_ENV === 'development') {
         //     BASE_URL = 'http://localhost:8888'

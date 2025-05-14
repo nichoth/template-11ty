@@ -1,3 +1,5 @@
 body.about {
-    /* style here */
+    & main {
+        margin: 1rem;
+    }
 }

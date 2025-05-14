@@ -3,3 +3,7 @@ export const DEV_HEADERS = {
     'Access-Control-Allow-Methods': 'POST',
     'Access-Control-Allow-Headers': '*',
 }
+
+export const CLIENT = {
+    domain: 'abc.com'
+}

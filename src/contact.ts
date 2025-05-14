@@ -109,7 +109,7 @@ fouc(() => {
     // check email validity
     email?.addEventListener('input', (ev) => {
         const input = ev.currentTarget as HTMLInputElement
-        const email = input?.value
+        const email = input?.value.trim()
         if (!email) {
             startBatch()
             emailHasValue(false)
@@ -121,10 +121,10 @@ fouc(() => {
         const isValid = (
             email.split('@').length === 2 &&
             parts.length > 1 &&
-            parts.reduce((ok, part) => {  // no consecutive dots
+            parts.reduce((ok, part) => {
+                // no consecutive dots, no start or end with dot
                 return !!(ok && part)
-            }, true) &&
-            parts.filter(Boolean).length > 1  // starts and ends with text
+            }, true)
         )
 
         if (isValid !== emailOk()) {
