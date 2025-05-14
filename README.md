@@ -50,29 +50,30 @@ A template for traditional websites, with multiple pages.
 
 </details>
 
-## Use
 
-1. Use the template button in Github
-1. Set environment variables -- `mv .env.example .env`, + edit `.env`
-1. Setup package.json -- `npm init`
-1. Create docs -- `mv README.example.md README.md`
-1. Setup `npm` -- `mv .npmrc.example .npmrc` + add anything to `.npmrc`,
-   if necessary
-1. Set the environment variables in Github -- see the file `.env.example`.
-   Be sure that `CLOUDINARY_CLOUD_NAME` and `CLOUDINARY_API_KEY` are Github
-   "variables", not secrets.
-1. Setup [form handling in Netlify](https://docs.netlify.com/forms/setup/). See
-   the [`submission-created`](./netlify/functions/submission-created.ts) file
-   for server-side form handling.
+------------------------------------------------------------
 
 
 ## setup
 
+1. [ ] Set environment variables -- `mv .env.example .env`, + edit `.env`
+1. [ ] Setup package.json -- `npm init`
+1. [ ] Create docs -- `mv README.example.md README.md`
+1. [ ] Setup `npm` -- `mv .npmrc.example .npmrc` + add anything to `.npmrc`,
+       if necessary
+1. [ ] Set the environment variables in Github -- see the file `.env.example`.
+       Be sure that `CLOUDINARY_CLOUD_NAME` and `CLOUDINARY_API_KEY` are Github
+       "variables", not secrets.
+1. [ ] Set env variables in Netlify
+1. [ ] Setup [form handling in Netlify](https://docs.netlify.com/forms/setup/).
+       See the [`submission-created`](./netlify/functions/submission-created.ts)
+       file for server-side form handling.
 1. [ ] Set client variables in [_data/client.js](./src/_data/client.js).
        This includes the client's email address.
-1. [ ] Set the variables in [_data/site.js](./src/_data/site.json)
-1. [ ] Need to create a new Buttondown account for the client, and put
-       the credentials in Netlify as env variables.
+1. [ ] Set the front-end variables in [_data/site.js](./src/_data/site.json)
+1. [ ] Add badges to the README file: Netlify status and Cloudinary upload status.
+       See the formulate website repo.
+
 
 The Cloudinary assets (used in the github action) are set based on the repo's
 name. As long as you don't have multiple repos with the same name, there won't
