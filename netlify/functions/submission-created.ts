@@ -2,7 +2,7 @@ import 'dotenv/config'
 import ky from 'ky'
 import { Resend } from 'resend'
 import Client from '../../src/_data/client.js'
-import { CLIENT, DEV_HEADERS } from './util.js'
+import { CLIENT, DEV_HEADERS } from '../util.js'
 import { ContactTemplate } from '../email-templates/contact.js'
 
 /**
