@@ -96,11 +96,15 @@ export default async function (req:Request) {
 
         if (error) {
             console.log('**error**', error)
-            return { statusCode: 500, body: error.message }
+            return new Response(error.message, {
+                status: 500,
+                headers: HEADERS
+            })
         } else {
-            return {
-                statusCode: 200
-            }
+            return new Response(null, {
+                status: 200,
+                headers: HEADERS
+            })
         }
     }
 }
