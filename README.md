@@ -79,6 +79,10 @@ The Cloudinary assets (used in the github action) are set based on the repo's
 name. As long as you don't have multiple repos with the same name, there won't
 be conflicts.
 
+
+------------------------------------------------
+
+
 ## Some Notes
 
 Do we keep all photos in one Cloudinary? Probably best not to.
