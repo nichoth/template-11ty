@@ -66,6 +66,18 @@ A template for traditional websites, with multiple pages.
    for server-side form handling.
 
 
+## setup
+
+1. [ ] Set client variables in [_data/client.js](./src/_data/client.js).
+       This includes the client's email address.
+1. [ ] Set the variables in [_data/site.js](./src/_data/site.json)
+1. [ ] Need to create a new Buttondown account for the client, and put
+       the credentials in Netlify as env variables.
+
+The Cloudinary assets (used in the github action) are set based on the repo's
+name. As long as you don't have multiple repos with the same name, there won't
+be conflicts.
+
 ## Some Notes
 
 Do we keep all photos in one Cloudinary? Probably best not to.

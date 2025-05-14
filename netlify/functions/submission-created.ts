@@ -1,6 +1,7 @@
+import 'dotenv/config'
 import ky from 'ky'
 import { Resend } from 'resend'
-import 'dotenv/config'
+import Client from '../../src/_data/client.js'
 import { DEV_HEADERS } from './util.js'
 import { ContactTemplate } from '../email-templates/contact.js'
 
@@ -65,24 +66,25 @@ export default async function (req:Request) {
 
     if (formName === 'contact') {
         // notify the client via Resend email
-        const DOMAIN = NODE_ENV === 'development' ? 'localhost:8888' : 'example.com'
-        let BASE_URL = 'https://template-11ty.netlify.app'
-        if (NODE_ENV === 'development') {
-            BASE_URL = 'http://localhost:8888'
-        } else if (NODE_ENV === 'staging') {
-            BASE_URL = 'https://staging--template-11ty.netlify.app'
-        }
 
-        // const resend = new Resend(process.env.RESEND_KEY)
-        // const { error } = await resend.emails.send({
-        //     from: `mail@${DOMAIN}`,
-        //     to: [email],
-        //     subject: 'Your single-use login code',
-        //     html: ContactTemplate({
-        //         from: '',
-        //         domain: '',
-        //     })
-        // })
+        const DOMAIN = NODE_ENV === 'development' ? 'localhost:8888' : 'abc.com'
+        // let BASE_URL = 'https://template-11ty.netlify.app'
+        // if (NODE_ENV === 'development') {
+        //     BASE_URL = 'http://localhost:8888'
+        // } else if (NODE_ENV === 'staging') {
+        //     BASE_URL = 'https://staging--template-11ty.netlify.app'
+        // }
+
+        const resend = new Resend(process.env.RESEND_KEY)
+        const { error } = await resend.emails.send({
+            from: `notifications@${DOMAIN}`,
+            to: [Client.email],
+            subject: 'Incoming email',
+            html: ContactTemplate({
+                from: email,
+                domain: DOMAIN
+            })
+        })
 
         if (error) {
             console.log('**error**', error)
