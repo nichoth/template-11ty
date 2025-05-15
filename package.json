@@ -48,6 +48,7 @@
         "eslint": "^8.57.1",
         "eslint-config-standard": "^17.1.0",
         "markdown-toc": "^1.2.0",
+        "mjml": "^4.15.3",
         "mustache": "^4.2.0",
         "netlify-cli": "^21.2.1",
         "stylelint": "^16.18.0",

@@ -1,9 +1,9 @@
 import 'dotenv/config'
 import ky from 'ky'
 import { Resend } from 'resend'
-import Client from '../../src/_data/client.js'
-import { CLIENT, DEV_HEADERS } from '../util.js'
-import { ContactTemplate } from '../email-templates/contact.js'
+import Client from '../../../src/_data/client.js'
+import { CLIENT, DEV_HEADERS } from '../../util.js'
+import { ContactTemplate } from '../../email-templates/contact.js'
 
 /**
  * This runs any time the form with `netlify` attribute is submitted.
@@ -89,7 +89,8 @@ export default async function (req:Request) {
             to: [Client.email],
             subject: 'Incoming email',
             html: ContactTemplate({
-                from: email,
+                email,
+                name: formName,
                 domain: DOMAIN
             })
         })
