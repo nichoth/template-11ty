@@ -63,6 +63,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     })
 })
 
+/**
+ * Only animate if it is allowed in media queries and they are on desktop.
+ */
 async function loadGsap ():Promise<undefined|{ gsap:GSAP, ScrollTrigger, SplitText }> {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (query.matches) {

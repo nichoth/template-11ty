@@ -96,6 +96,8 @@ Do we keep all photos in one Cloudinary? Probably best not to.
 
 ### Forms & email
 
+See [this nice article](https://css-tricks.com/using-netlify-forms-and-netlify-functions-to-build-an-email-sign-up-widget/).
+
 #### buttondown
 Use [Buttondown](https://buttondown.com/) as newsletter machine.
 

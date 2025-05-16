@@ -1,6 +1,8 @@
 import 'dotenv/config'
-import ky from 'ky'
+import ky, { type HTTPError } from 'ky'
 import { Resend } from 'resend'
+// import FormData from 'form-data'
+// import Mailgun from 'mailgun.js'
 import Client from '../../../src/_data/client.js'
 import { CLIENT, DEV_HEADERS } from '../../util.js'
 import { ContactTemplate } from '../../email-templates/contact.js'
@@ -28,7 +30,8 @@ export default async function (req:Request) {
             name?:string,
             message?:string,
             email:string,
-            form_name:string
+            form_name:string,
+            data:{ 'form-name' }
         }
     }
     let email:string
@@ -36,15 +39,14 @@ export default async function (req:Request) {
     try {
         json = await req.json();
         ({ email } = json.payload)
-        if (!email) throw new Error('missing email')
-        formName = json.payload.form_name
+        if (!email) return new Response('Missin email', { status: 422 })
+        formName = json.payload.data['form-name']
+        if (!formName) return new Response('Missing form name', { status: 422 })
     } catch (_err) {
         const err = _err as Error
         console.log('bad json', err)
         return new Response(err.message, { status: 422 })
     }
-
-    console.log(`Recieved a submission: ${email}`)
 
     if (formName === 'newsletter') {
         // add email to buttondown
@@ -52,6 +54,7 @@ export default async function (req:Request) {
             await ky.post('https://api.buttondown.email/v1/subscribers', {
                 headers: Object.assign({
                     Authorization: `Token ${EMAIL_TOKEN}`,
+                    'X-API-Version': '2025-01-02',
                     'Content-Type': 'application/json',
                 }),
                 json: { email_address: email }
@@ -71,9 +74,12 @@ export default async function (req:Request) {
         }
     }
 
+    /**
+     * Contact form
+     */
     if (formName === 'contact') {
-        // notify the client via Resend email
         console.log('**contact form**', JSON.stringify(json.payload, null, 2))
+        const { message } = json.payload
 
         const DOMAIN = NODE_ENV === 'development' ? 'localhost:8888' : CLIENT.domain
         // let BASE_URL = 'https://template-11ty.netlify.app'
@@ -91,6 +97,7 @@ export default async function (req:Request) {
             html: ContactTemplate({
                 email,
                 name: formName,
+                message: message!,
                 domain: DOMAIN
             })
         })
@@ -108,4 +115,59 @@ export default async function (req:Request) {
             })
         }
     }
+
+    /**
+     * Subscription form
+     */
+    if (formName === 'newsletter') {
+        // try {
+        //     const form = new FormData()
+        //     form.append('address', 'alice@example.com')
+        //     form.append('name', 'Alice')
+        //     form.append('vars[age]', '27')
+        //     form.append('subscribed', 'true')
+        //     form.append('upsert', 'true')
+        //     await sendMgMsg()
+        //     return new Response(null, { status: 204, headers: HEADERS })
+        // } catch (err) {
+        //     return new Response(err, { status: 500, headers: HEADERS })
+        // }
+
+        try {
+            const res = await ky.post('https://api.buttondown.email/v1/subscribers', {
+                headers: {
+                    Authorization: `Token ${EMAIL_TOKEN}`,
+                    'X-API-Version': '2025-01-02',
+                    'Content-Type': 'application/json',
+                },
+                json: { email }
+            })
+
+            console.log('**res from buttondown**', res.status)
+            return new Response(null, { status: 200 })
+        } catch (_err) {
+            const err = _err as HTTPError
+            const text = await err.response.text()
+            console.log('**error with buttondown**', text)
+            return new Response(text, { status: err.response.status })
+        }
+    }
 }
+
+// async function sendMgMsg () {
+//     const mailgun = new Mailgun(FormData)
+//     const mg = mailgun.client({
+//         username: 'api',
+//         key: process.env.MAILGUN_KEY!
+//     })
+
+//     const data = await mg.messages.create('sandbox69efd56f988f440f968fd8bf35daa474.mailgun.org', {
+//         from: 'Mailgun Sandbox <postmaster@sandbox69efd56f988f440f968fd8bf35daa474.mailgun.org>',
+//         to: ['Nick Thomas <nichoth@nichoth.com>'],
+//         subject: 'Hello Nick Thomas',
+//         text: 'Congratulations Nick Thomas, you just sent an email with' +
+//             ' Mailgun! You are truly awesome!',
+//     })
+
+//     return data
+// }

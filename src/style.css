@@ -194,3 +194,7 @@ h1, h2, p {
         }
     }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* styles here */
+}
