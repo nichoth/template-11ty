@@ -9,8 +9,8 @@ and an opt-in + unsubscribe workflow.
 
 Need to [set the correct API version via headers](https://docs.buttondown.com/api-versioning).
 
-I like buttondown because they handle a double opt-in confirmation process
-via email automatically.
+I like buttondown because they handle a double opt-in confirmation process,
+via email, automatically.
 
 
 ---------------------------------

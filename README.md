@@ -87,11 +87,15 @@ be conflicts.
 
 ## Some Notes
 
-Do we keep all photos in one Cloudinary? Probably best not to.
+Use a different account for each service for each client.
+
 
 ### the setup process
 
-1. The domain name -- URL + email addresses
+See the `docs/README.md` file in formulate repo.
+
+
+----------------------------------------------------------
 
 
 ### Forms & email

@@ -1,0 +1,53 @@
+name: Publish Blog Post to Buttondown
+
+on:
+  push:
+    branches: [main]
+    paths: [src/blog/**/*.md]  # Or any file type for your blog posts
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2  # Need history to compare commits
+    
+      - name: Find new blog posts
+        id: find_new_posts
+        run: |
+          # Use HEAD~1 (parent commit) instead of github.event.before
+          NEW_FILES=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- src/blog)
+          
+          if [[ -z "$NEW_FILES" ]]; then
+            echo "No new posts found. Skipping..."
+            echo "skip=true" >> $GITHUB_OUTPUT
+          else
+            echo "New posts detected: $NEW_FILES"
+            echo "skip=false" >> $GITHUB_OUTPUT
+            echo "post_paths=$NEW_FILES" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Setup Node.js
+        if: steps.find_new_posts.outputs.skip == 'false'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      
+      - name: Install dependencies
+        if: steps.find_new_posts.outputs.skip == 'false'
+        run: npm ci
+
+      - name: Process and publish posts
+        if: steps.find_new_posts.outputs.skip == 'false'
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: |
+          POST_PATHS="${{ steps.find_new_posts.outputs.post_paths }}"
+          IFS=$'\n' read -r -a POST_PATH_ARRAY <<< "$POST_PATHS"
+          for POST_PATH in "${POST_PATH_ARRAY[@]}"; do
+            echo "Publishing post: $POST_PATH"
+            node script/publisher.js "$POST_PATH"
+          done
