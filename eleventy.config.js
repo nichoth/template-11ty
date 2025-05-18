@@ -259,9 +259,7 @@ export default async function (config) {
 }
 
 function jsCompiler (_content, _path) {
-    // filter
-    // if (_path !== './src/scripts/index.js') return
-    // const newPath = _path.split('src')
+    if (_path.split('/').length > 3) return  // filter out sub directories
 
     // put every file in the public path corresponding to the src path
     const pathParts = _path.split('src')

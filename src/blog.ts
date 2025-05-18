@@ -1,7 +1,8 @@
 import ky, { type HTTPError } from 'ky'
 import { fouc } from './fouc.js'
-import { signal, effect } from 'alien-signals'
 import { SubstrateButton } from '@substrate-system/button'
+import { signal, effect } from 'alien-signals'
+import { events } from './util/email.js'
 import Debug from '@substrate-system/debug'
 const debug = Debug(DEV)
 
@@ -11,19 +12,48 @@ fouc(() => {
     document.body.style.opacity = '1'
     debug('hello blog page')
 
-    // for the "subscribe" button
     const isResolving = signal(false)
+
     const form = document.querySelector('form')
+    const btn = form?.querySelector('substrate-button')
 
     effect(() => {
-        const btn = form?.querySelector('substrate-button')
         const resolving = isResolving()
 
-        if (!btn) return
         if (resolving) {
-            btn.spinning = true
+            btn!.spinning = true
         } else {
-            btn.spinning = false
+            btn!.spinning = false
+        }
+    })
+
+    const email = document.getElementById('email') as HTMLInputElement
+    const emailLabel = document.querySelector('label[for="email"]') as HTMLLabelElement
+    const nameEl = document.getElementById('name') as HTMLInputElement
+
+    const emailOk = events(email, emailLabel)
+
+    effect(() => {
+        debug('effect', emailOk())
+        if (!emailOk()) {
+            btn!.disabled = true
+        } else {
+            if (nameEl.value) {
+                btn!.disabled = false
+            }
+        }
+    })
+
+    // name is required
+    nameEl.addEventListener('input', (ev) => {
+        const target = ev.currentTarget as HTMLInputElement
+        debug('input here', target.value)
+        if (!target.value) {
+            btn!.disabled = true
+        } else {
+            if (emailOk()) {
+                btn!.disabled = false
+            }
         }
     })
 
@@ -42,6 +72,7 @@ fouc(() => {
             </p>`
 
             form.classList.add('success')
+            debug('success submitting the form')
         } catch (_err) {
             const err = _err as HTTPError
             form.innerHTML = `<div class="form-error">

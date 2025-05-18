@@ -3,6 +3,7 @@ import { signal, effect, computed, startBatch, endBatch } from 'alien-signals'
 import { SubstrateButton } from '@substrate-system/button'
 import ky, { type HTTPError } from 'ky'
 import Debug from '@substrate-system/debug'
+import { isValid } from './util/email.js'
 const debug = Debug(DEV)
 
 SubstrateButton.define()
@@ -36,12 +37,15 @@ fouc(() => {
             let msg
             if (!(emailHasValue())) {
                 msg = 'Email is required.'
+                email?.classList.add('error')
+                email?.setAttribute('aria-invalid', 'true')
             } else {
                 email?.classList.add('error')
                 emailLabel?.classList.add('error')
                 email?.setAttribute('aria-invalid', 'true')
                 msg = 'Please use a valid email address.'
             }
+
             const el = emailLabel?.querySelector('.error')
             if (el) {
                 el.innerHTML = msg
@@ -86,17 +90,14 @@ fouc(() => {
     form?.addEventListener('input', () => {
         const els = form.elements
         const email = els['email'].value.trim()
-        const comment = els['comment'].value.trim()
+        const message = els['message'].value.trim()
         const name = els['given-name'].value.trim()
-        if ((email && comment && name)) {
+        if ((email && message && name)) {
             allValues(true)
         } else {
             allValues(false)
         }
     })
-
-    // @ts-expect-error dev
-    window.allValues = allValues
 
     email?.addEventListener('focus', () => {
         if (!hasEmailFocused()) hasEmailFocused(true)
@@ -116,25 +117,17 @@ fouc(() => {
             emailOk(false)
             endBatch()
         }
-        const parts = email.split('.')
 
-        const isValid = (
-            email.split('@').length === 2 &&
-            parts.length > 1 &&
-            parts.reduce((ok, part) => {
-                // no consecutive dots, no start or end with dot
-                return !!(ok && part)
-            }, true)
-        )
+        const valid = isValid(email)
 
-        if (isValid !== emailOk()) {
+        if (valid !== emailOk()) {
             startBatch()
             emailHasValue(!!email)
-            emailOk(isValid)
+            emailOk(valid)
             endBatch()
         }
 
-        emailHasValue(!!email)
+        if (!emailHasValue()) emailHasValue(true)
     })
 
     // submit the form
@@ -164,4 +157,3 @@ fouc(() => {
         }
     })
 })
-

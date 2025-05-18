@@ -13,8 +13,7 @@ async function publishPost () {
         const fileContent = await fs.readFile(filePath, 'utf8')
         const { attributes, body } = matter(fileContent)
         const filename = path.basename(filePath, path.extname(filePath))
-        const postTitle = (attributes.title ||
-            path.basename(filePath, path.extname(filePath)))
+        const postTitle = (attributes.title || filename)
 
         const requestBody = {
             body,
