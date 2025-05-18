@@ -1,10 +1,5 @@
 @import url("../node_modules/@substrate-system/button/dist/index.min.css");
 
-:root {
-    --focus: #005fcc;
-    --error-color: red;
-}
-
 .page.contact {
     & form, & h1 {
         max-width: 30rem;
@@ -14,64 +9,5 @@
     & h1 {
         margin: 1rem auto;
         margin-bottom: 2rem;
-    }
-
-    & substrate-button {
-        transition: all 0.2s;
-
-        & button {
-            border-radius: 0;
-            outline: 2px solid transparent;
-
-            &:focus-visible {
-                outline: 2px solid var(--focus);
-                border-color: transparent;
-            }
-        }
-    }
-
-    & label {
-        display: flex;
-        justify-content: space-between;
-
-        & .error {
-            border-bottom: 1px solid var(--error-color, red);
-        }
-    }
-
-    & textarea {
-        transition: all 0.2s;
-        width: 100%;
-        min-height: 20vh;
-        margin-bottom: 1rem;
-        padding: 0.4rem;
-        border-radius: 0;
-        outline: 2px solid transparent;
-
-        &:focus {
-            outline: 2px solid var(--focus, #005fcc);
-            border-color: var(--focus);
-        }
-    }
-
-    & input {
-        border-radius: 0;
-        padding: 0.5rem;
-        padding-bottom: 0.3em;
-        margin-bottom: 1rem;
-        width: 100%;
-        border: none;
-        border-bottom: 2px solid;
-        transition: all 0.2s;
-        outline: 2px solid transparent;
-
-        &.error {
-            border-bottom-color: var(--error-color, red);
-        }
-
-        &:focus {
-            outline: 2px solid var(--focus, #005fcc);
-            border-color: var(--focus);
-        }
     }
 }
