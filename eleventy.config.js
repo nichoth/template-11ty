@@ -56,6 +56,10 @@ export default async function (config) {
 
     config.addGlobalData('abc', 123)
 
+    config.addFilter('indexFilter', (collection) => {
+        return collection.filter(item => !item.data.tags.includes('index'))
+    })
+
     config.addFilter('postDate', (dateObj) => {
         return DateTime.fromJSDate(dateObj).toLocaleString(DateTime.DATE_MED)
     })

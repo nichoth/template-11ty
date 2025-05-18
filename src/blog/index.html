@@ -17,7 +17,7 @@ scripts: ['/blog.js']
     {% cloudinary_blurUp '/assets/images/iguana.jpg', 'lazy', 'A cool iguana' %}
 
     <ul>
-        {% for post in collections.blog %}
+        {% for post in collections.blog | indexFilter %}
             {% if post.data.title != 'index' %}
                 <li>
                     <a href="/blog/{{ post.page.fileSlug }}">
