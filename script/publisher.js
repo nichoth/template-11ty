@@ -2,6 +2,7 @@
 import fs from 'fs/promises'
 import path from 'path'
 import matter from 'front-matter'
+import { CLIENT } from '../netlify/util.js'
 
 async function publishPost () {
     const filePath = process.argv[2]
@@ -11,13 +12,15 @@ async function publishPost () {
         // Read the file and parse frontmatter
         const fileContent = await fs.readFile(filePath, 'utf8')
         const { attributes, body } = matter(fileContent)
+        const filename = path.basename(filePath, path.extname(filePath))
         const postTitle = (attributes.title ||
             path.basename(filePath, path.extname(filePath)))
 
         const requestBody = {
             body,
             status: 'about_to_send',  // `status` tells buttondown to send it
-            subject: `${postTitle} - Formulate`
+            subject: `${postTitle} - Formulate`,
+            canonical_url: `https://${CLIENT.domain}/blog/${filename}`,
         }
 
         const response = await fetch('https://api.buttondown.email/v1/emails', {

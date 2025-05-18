@@ -75,7 +75,9 @@ A template for traditional websites, with multiple pages.
 1. [ ] Add badges to the README file: Netlify status and Cloudinary upload status.
        See the formulate website repo.
 1. [ ] Set the doamin in [functions/util](./netlify/functions/util.ts)
-
+1. [ ] setup buttondown
+       * Put API key in github
+       * Put API key in Netlify
 
 The Cloudinary assets (used in the github action) are set based on the repo's
 name. As long as you don't have multiple repos with the same name, there won't

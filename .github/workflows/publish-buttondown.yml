@@ -18,7 +18,7 @@ jobs:
       - name: Find new blog posts
         id: find_new_posts
         run: |
-          # Use HEAD~1 (parent commit) instead of github.event.before
+          # Use HEAD~1 (parent commit)
           NEW_FILES=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- src/blog)
           
           if [[ -z "$NEW_FILES" ]]; then
