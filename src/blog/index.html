@@ -1,5 +1,5 @@
 ---
-title: 'Example blog'
+title: 'Formulate blog'
 tags: ['index']
 cover: /src/assets/images/cinnamon-roll.jpg
 className: ['index', 'page']
@@ -9,7 +9,7 @@ scripts: ['/blog.js']
 {% extends 'layout.njk' %}
 
 {% block content %}
-    <h1>The blog</h1>
+    <h2>The blog</h2>
 
     <!-- example -->
     {% cloudinary '/assets/images/iguana.jpg', 'lazy', 'A cool iguana' %}
@@ -18,7 +18,7 @@ scripts: ['/blog.js']
 
     <ul>
         {% for post in collections.blog %}
-            {% if 'index' not in post.data.tags %}
+            {% if post.data.title != 'index' %}
                 <li>
                     <a href="/blog/{{ post.page.fileSlug }}">
                         {{ post.data.title }}
@@ -30,12 +30,8 @@ scripts: ['/blog.js']
 
     <div class="subscribe">
         <h2>Subscribe</h2>
-        <p>
-            Subscribe, and get an email when we publish
-            new blog posts.
-        </p>
 
-        <form class="email-form" name="newsletter" method="POST" netlify netlify-honeypot="bot-field">
+        <form class="email-form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field">
             <div hidden aria-hidden="true">
                 <label>
                     Don't fill this out if you're human: 
@@ -43,20 +39,27 @@ scripts: ['/blog.js']
                 </label>
             </div>
 
-            <label for="email">
-                <span>
-                    Your email address
-                </span>
-                <div>
-                    <input type="email" name="email" placeholder="abc@example.com"
-                        id="email" required />
-                </div>
-            </label>
+            <p>
+                Subscribe, and get an email whenever we publish
+                a new blog post.
+            </p>
+
+            <div class="inputs">
+                <label for="email">
+                    <span>Email</span>
+                </label>
+                <input id="email" type="email" name="email"
+                    placeholder="abc@example.com"
+                    id="email" required />
+
+                <label for="name">
+                    <span>Name</span>
+                </label>
+                <input id="name" name="name" placeholder="Alice" required />
+            </div>
 
             <div class="controls">
-                <substrate-button disabled id="subscribe" title="Subscribe"
-                    type="submit"
-                >
+                <substrate-button disabled id="subscribe" title="Subscribe" type="submit">
                     Subscribe
                 </substrate-button>
             </div>
