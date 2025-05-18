@@ -19,7 +19,7 @@ async function publishPost () {
         const requestBody = {
             body,
             status: 'about_to_send',  // `status` tells buttondown to send it
-            subject: `${postTitle} - Formulate`,
+            subject: `${postTitle} - ${CLIENT.name}`,
             canonical_url: `https://${CLIENT.domain}/blog/${filename}`,
         }
 
