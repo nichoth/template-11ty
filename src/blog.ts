@@ -78,7 +78,7 @@ fouc(() => {
             form.innerHTML = `<div class="form-error">
                 Error: ${await err.response.text()}
             </div>`
-            debug('fail')
+            debug('subscription fail', err)
         } finally {
             isResolving(false)
         }

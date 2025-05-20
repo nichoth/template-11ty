@@ -1,8 +1,10 @@
 ---
+layout: null
 title: 'Formulate blog'
 tags: ['index']
 cover: /src/assets/images/cinnamon-roll.jpg
-className: ['index', 'page']
+className: ['blog', 'index', 'page']
+styles: ['/blog.css']
 scripts: ['/blog.js']
 ---
 
@@ -28,41 +30,6 @@ scripts: ['/blog.js']
         {% endfor %}
     </ul>
 
-    <div class="subscribe">
-        <h2>Subscribe</h2>
+    {% include "components/subscribe.html" %}
 
-        <form class="email-form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-            <div hidden aria-hidden="true">
-                <label>
-                    Don't fill this out if you're human: 
-                    <input name="bot-field" />
-                </label>
-            </div>
-
-            <p>
-                Subscribe, and get an email whenever we publish
-                a new blog post.
-            </p>
-
-            <div class="inputs">
-                <label for="email">
-                    <span>Email</span>
-                </label>
-                <input id="email" type="email" name="email"
-                    placeholder="abc@example.com"
-                    id="email" required />
-
-                <label for="name">
-                    <span>Name</span>
-                </label>
-                <input id="name" name="name" placeholder="Alice" required />
-            </div>
-
-            <div class="controls">
-                <substrate-button disabled id="subscribe" title="Subscribe" type="submit">
-                    Subscribe
-                </substrate-button>
-            </div>
-        </form>
-    </div>
 {% endblock %}

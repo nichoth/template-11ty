@@ -5,9 +5,30 @@
 }
 
 body.blog {
-    /* style here */
     & main {
         margin: 1rem;
+    }
+
+    & h1 {
+        margin-top: 2rem;
+        font-size: 1.4rem;
+    }
+
+    & h2 {
+        margin-top: 2rem;
+        font-size: 1.2rem;
+    }
+
+    &.post {
+        & main {
+            max-width: 40rem;
+            margin: 0 auto;
+            margin-bottom: 8rem;
+
+            & p {
+                line-height: 1.8em;
+            }
+        }
     }
 
     & .subscribe {

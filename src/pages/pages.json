@@ -1,5 +1,5 @@
 {
     "layout": "layout.njk",
-    "tags": ["page", "sitemap"],
+    "tags": ["page"],
     "className": ["page"]
 }

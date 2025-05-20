@@ -51,9 +51,8 @@ const markdownItConfig = {
 export default async function (config) {
     // Configure Eleventy to process Nunjucks first, then Markdown
     config.setLibrary('md', markdownIt(markdownItConfig))
-
+    config.setDataDeepMerge(false)
     config.addTemplateFormats(['ts', 'md', 'njk', 'html'])
-
     config.addGlobalData('abc', 123)
 
     config.addFilter('indexFilter', (collection) => {

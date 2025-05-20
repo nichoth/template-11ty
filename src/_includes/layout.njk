@@ -42,6 +42,12 @@
     {% endfor %}
     <!-- /HEAD BLOCK -->
 
+    <noscript>
+        <style>
+            opacity: 1;  /* We set this in JS b/c FOUC */
+        </style>
+    </noscript>
+
     <!-- title -->
     <title>{{ title or site.title }}</title>
 </head>
