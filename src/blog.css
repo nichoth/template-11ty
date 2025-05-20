@@ -20,6 +20,11 @@ body.blog {
     }
 
     &.post {
+        & h1 {
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid;
+        }
+
         & main {
             max-width: 40rem;
             margin: 0 auto;
