@@ -268,3 +268,27 @@ h1, p {
         }
     }
 }
+
+@keyframes fade-in {
+    from {
+        /* scale: 0.96; */
+        opacity: 0;
+    }
+
+    to {
+        /* scale: 1; */
+        opacity: 1;
+    }
+}
+
+@media(prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+        main {
+            & h2, & p {
+                animation: fade-in ease;
+                /* finish at 60vh from the top; start at 0 from the bottom */
+                animation-timeline: view(60vh 0);
+            }
+        }
+    }
+}
