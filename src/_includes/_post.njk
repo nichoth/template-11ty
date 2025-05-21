@@ -1,8 +1,13 @@
 ---
 className: ['blog', 'post']
+scripts: ['/blog.js']
 ---
 {% extends "layout.njk" %}
 
-<main id="main" class="blog post">
+{% block content %}
+
     {{ content | safe }}
-</main>
+
+    {% include "components/subscribe.html" %}
+
+{% endblock %}

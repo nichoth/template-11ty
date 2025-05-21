@@ -1,6 +1,6 @@
 {
     "layout": "_post.njk",
     "tags": ["blog", "sitemap"],
-    "scripts": ["/index.js"],
+    "scripts": ["/blog.js"],
     "styles": ["/blog.css"]
 }
