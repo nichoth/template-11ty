@@ -10,7 +10,7 @@ footer {
 
     & a.logo {
         display: flex;
-        width: 30%;
+        width: 50%;
         align-items: center;
         gap: 1rem;
     }
@@ -36,6 +36,7 @@ footer {
 
     & .contact {
         margin-right: 1rem;
+        margin-top: 2rem;
     }
 
     & .credit {
