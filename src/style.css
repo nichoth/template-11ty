@@ -131,6 +131,16 @@ body {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     opacity: 0;  /* set this in JS, to prevent flash of text */
 
+    & main {
+        & .image {
+            border: 3px solid cyan;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            width: 400px;
+            max-width: 100%;
+        }
+    }
+
     & header {
         height: 5rem;
         border-bottom: 2px solid;
@@ -235,15 +245,6 @@ body {
             }
         }
     }
-
-    & main {
-        & .image {
-            border: 3px solid cyan;
-            overflow: hidden;
-            margin-bottom: 1rem;
-            width: 400px;
-        }
-    }
 }
 
 h2 {
@@ -281,14 +282,12 @@ h1, p {
     }
 }
 
-@media(prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: scroll()) {
-        main {
-            & h2, & p {
-                animation: fade-in ease;
-                /* finish at 60vh from the top; start at 0 from the bottom */
-                animation-timeline: view(60vh 0);
-            }
+@supports (animation-timeline: scroll()) {
+    main {
+        & h2, & p {
+            animation: fade-in ease;
+            /* finish at 60vh from the top; start at 0 from the bottom */
+            animation-timeline: view(60vh 0);
         }
     }
 }
