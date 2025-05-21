@@ -9,6 +9,7 @@ footer {
     margin-top: 10vh;
 
     & a.logo {
+        margin-top: 2rem;
         display: flex;
         width: 50%;
         align-items: center;

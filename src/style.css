@@ -288,8 +288,8 @@ h1, p {
     main {
         & h2, & p {
             animation: fade-in ease;
-            /* finish at 60vh from the top; start at 0 from the bottom */
-            animation-timeline: view(60vh 0);
+            /* finish at 50vh from the top; start at 0 from the bottom */
+            animation-timeline: view(50vh 0);
         }
     }
 }
