@@ -27,7 +27,6 @@ body.blog {
 
         & main {
             max-width: 40rem;
-            margin: 0 auto;
             margin-bottom: 8rem;
 
             & p {
