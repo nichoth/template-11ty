@@ -1,4 +1,3 @@
-// @ts-check
 import 'dotenv/config'
 import esbuild from 'esbuild'
 // import crypto from 'node:crypto'
@@ -281,8 +280,7 @@ function jsCompiler (_content, _path) {
         // const digest = hasher.digest('base64url')
         // const filenameHashed = `${filename}-${digest}.js`
 
-        // build, no hashing of file names
-        await esbuild.build({
+        const config = {
             entryPoints: [_path],
             target: 'es2022',
             define: {
@@ -295,7 +293,10 @@ function jsCompiler (_content, _path) {
             bundle: true,
             format: 'esm',
             minify: !(process.env.ELEVENTY_ENV === 'development')
-        })
+        }
+
+        // build, no hashing of file names
+        await esbuild.build(config)
 
         // // build, manually hash filename
         // await esbuild.build({

@@ -3,6 +3,15 @@ const debug = Debug()
 
 debug('hello typescript')
 
+// Define interfaces for global GSAP variables when using IIFE scripts
+declare global {
+    interface Window {
+        gsap?:any;
+        ScrollTrigger?:any;
+        SplitText?:any;
+    }
+}
+
 /**
  * @see {@link https://gsap.com/resources/get-started/ | GSAP docs}
  *
@@ -11,6 +20,33 @@ debug('hello typescript')
  * > Properties like `filter` and `boxShadow` are CPU-intensive for browsers
  * > to render.
  */
+
+/**
+ * Load a script via script tag
+ */
+function scriptTag (src:string):Promise<void> {
+    return new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = src
+        script.onload = () => resolve()
+        script.onerror = () => reject(new Error(`Failed to load script: ${src}`))
+        document.head.appendChild(script)
+    })
+}
+
+/**
+ * Check if dynamic imports are supported
+ */
+function supportsImport ():boolean {
+    try {
+        // eslint-disable-next-line
+        new Function('return import("")')
+        return true
+    } catch (err) {
+        debug('Dynamic imports not supported', err)
+        return false
+    }
+}
 
 /**
  * Scroll trigger
@@ -83,8 +119,41 @@ async function loadGsap ():Promise<undefined|{ gsap:GSAP, ScrollTrigger, SplitTe
         return
     }
 
-    const { ScrollTrigger } = await import('gsap/ScrollTrigger')
-    const { SplitText } = await import('gsap/SplitText')
-    const { gsap } = await import('gsap')
-    return { gsap, ScrollTrigger, SplitText }
+    if (supportsImport()) {
+        // Modern browsers: use dynamic imports
+        try {
+            const { ScrollTrigger } = await import('gsap/ScrollTrigger')
+            const { SplitText } = await import('gsap/SplitText')
+            const { gsap } = await import('gsap')
+            return { gsap, ScrollTrigger, SplitText }
+        } catch (error) {
+            debug('Error with dynamic imports:', error)
+        }
+    } else {
+        // Fallback for browsers without dynamic import support
+        try {
+            debug('Using script tag fallback')
+            await Promise.all([
+                scriptTag('/gsap.min.js'),
+                scriptTag('/gsap.scrolltrigger.min.js'),
+                scriptTag('/gsap.splittext.min.js')
+            ])
+
+            // Small delay to ensure scripts are initialized
+            await new Promise(resolve => setTimeout(resolve, 50))
+
+            // Access the global variables exposed by IIFE scripts
+            if (window.gsap && window.ScrollTrigger && window.SplitText) {
+                return {
+                    gsap: window.gsap,
+                    ScrollTrigger: window.ScrollTrigger,
+                    SplitText: window.SplitText
+                }
+            } else {
+                debug('GSAP globals not found after loading scripts')
+            }
+        } catch (error) {
+            debug('Error loading GSAP scripts:', error)
+        }
+    }
 }
