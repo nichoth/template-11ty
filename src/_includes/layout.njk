@@ -66,6 +66,7 @@
 
     <main id="main">
         {% block content %}{% endblock %}
+        {{ content | safe }}
     </main>
 
     {% include "components/footer.html" %}

@@ -4,5 +4,5 @@ const debug = Debug(DEV)
 
 fouc(() => {
     document.body.style.opacity = '1'
-    debug('hello blog page')
+    debug('hello about page')
 })
