@@ -1,8 +1,7 @@
 import { test } from '@substrate-system/tapzero'
+import { loadGsap } from '../src/index.js'
 
-test('UMD version of modules', async t => {
-    // these are defined in ./index.html
-    t.ok(gsap, 'gsap should exist')
-    t.ok(SplitText, 'SplitText should exist')
-    t.ok(ScrollTrigger, 'ScrollTrigger should exist')
+test('Dynamic import of GSAP', async t => {
+    const obj = await loadGsap({ test: true })
+    t.ok(obj?.gsap, 'should return the modules')
 })

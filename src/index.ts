@@ -30,68 +30,79 @@ declare global {
  * https://youtu.be/X7IBa7vZjmo
  */
 
-// start dynamic import of gsap before waiting for 'DOMContentLoaded'
-const obj = await loadGsap()
 let gsap
 let SplitText
-if (obj) {
-    const { ScrollTrigger, SplitText: _splitText, gsap: _gsap } = obj
-    gsap = _gsap
-    SplitText = _splitText
-    gsap.registerPlugin(SplitText, ScrollTrigger)
-}
+
+// start dynamic import of gsap before waiting for 'DOMContentLoaded'
+loadGsap().then(obj => {
+    if (obj) {
+        const { ScrollTrigger, SplitText: _splitText, gsap: _gsap } = obj
+        gsap = _gsap
+        SplitText = _splitText
+        gsap.registerPlugin(SplitText, ScrollTrigger)
+        init()
+    } else {
+        throw new Error("Couldn't load GSAP")
+    }
+})
 
 /**
  * Toggle actions
  *   - https://codepen.io/GreenSock/pen/LYVKWGo
  */
 
-fouc(async () => {
-    debug('screen width', screen.width)
-    document.body.style.opacity = '1'  // prevent FOUC
+function init () {
+    fouc(async () => {
+        debug('screen width', screen.width)
+        document.body.style.opacity = '1'  // prevent FOUC
 
-    // animation
-    if (!gsap) return
-    const text = new SplitText('h1:not(.visually-hidden)', { type: 'chars' })
-    const chars = text.chars
+        // animation
+        if (!gsap) return
+        const text = new SplitText('h1:not(.visually-hidden)', { type: 'chars' })
+        const chars = text.chars
 
-    const g = gsap.from(chars, {
-        yPercent: 130,
-        stagger: 0.05,
-        ease: 'back.out',
-        duration: 1,
-        scrollTrigger: {
-            trigger: 'h1',
-            scrub: true,
-            start: 'top 60%',
-            end: 'top 40%',
-            markers: DEV,  // set DEV in esbuild config
-            toggleActions: 'play pause pause pause',
-            onLeave: () => {
-                g.scrollTrigger?.disable(false)
+        const g = gsap.from(chars, {
+            yPercent: 130,
+            stagger: 0.05,
+            ease: 'back.out',
+            duration: 1,
+            scrollTrigger: {
+                trigger: 'h1',
+                scrub: true,
+                start: 'top 60%',
+                end: 'top 40%',
+                markers: DEV,  // set DEV in esbuild config
+                toggleActions: 'play pause pause pause',
+                onLeave: () => {
+                    g.scrollTrigger?.disable(false)
+                }
             }
-        }
+        })
     })
-})
+}
 
 /**
  * Only animate if it is allowed in media queries and they are on desktop.
  */
-async function loadGsap ():Promise<undefined|{ gsap:GSAP, ScrollTrigger, SplitText }> {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (query.matches) {
-        debug('reduced motion', query)
-        return
-    }
+export async function loadGsap ({ test }:{
+    test?:boolean
+} = {}):Promise<undefined|{ gsap:GSAP, ScrollTrigger, SplitText }> {
+    if (!test) {
+        const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+        if (query.matches) {
+            debug('reduced motion', query)
+            return
+        }
 
-    if (screen.width < 680) {
-        debug('small screen')
-        return
-    }
+        if (screen.width < 680) {
+            debug('small screen')
+            return
+        }
 
-    if (!document.body.classList.contains('index')) {
-        // only on the home route
-        return
+        if (!document.body.classList.contains('index')) {
+            // only on the home route
+            return
+        }
     }
 
     if (esm()) {
@@ -109,7 +120,7 @@ async function loadGsap ():Promise<undefined|{ gsap:GSAP, ScrollTrigger, SplitTe
     } else {
         // Fallback for browsers without dynamic import support
         try {
-            debug('Using script tag fallback')
+            debug('...Using script tag fallback...')
 
             await umd(
                 '/gsap.min.js',
