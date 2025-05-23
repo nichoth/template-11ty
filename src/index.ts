@@ -133,6 +133,7 @@ async function loadGsap ():Promise<undefined|{ gsap:GSAP, ScrollTrigger, SplitTe
         // Fallback for browsers without dynamic import support
         try {
             debug('Using script tag fallback')
+
             await Promise.all([
                 scriptTag('/gsap.min.js'),
                 scriptTag('/gsap.scrolltrigger.min.js'),

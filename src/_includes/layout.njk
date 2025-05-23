@@ -20,6 +20,12 @@
         content="{% og_image cover %}"
     />
 
+    <style>
+        body {
+            opacity: 0;  /* FOUC */
+        }
+    </style>
+
     <script type="importmap">
         {
             "imports": {
@@ -45,7 +51,7 @@
     <noscript>
         <style>
             body {
-                opacity: 1;  /* We set this in JS b/c FOUC */
+                opacity: 1;  /* FOUC */
             }
         </style>
     </noscript>
