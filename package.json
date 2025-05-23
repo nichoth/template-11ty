@@ -9,7 +9,8 @@
         "//start": "mkdir -p public && rm -rf ./public/* && npx @11ty/eleventy --serve",
         "start": "export $(cat .env | grep -e '^[^#]*$') | xargs && npx netlify dev -c \"eleventy --serve\"",
         "toc": "markdown-toc --maxdepth 4 -i README.md",
-        "test": "npm run build-tests && npm run test-tape-run",
+        "copy:test": "cp ./node_modules/gsap/dist/gsap.min.js ./node_modules/gsap/dist/ScrollTrigger.min.js ./node_modules/gsap/dist/SplitText.min.js ./test",
+        "test": "npm run copy:test && npm run build-tests && npm run test-tape-run",
         "test-tape-run": "cat test/index.html | npx tape-run --input=html --static=test | tap-spec",
         "preversion": "npm run lint",
         "version": "auto-changelog --template keepachangelog --breaking-pattern 'BREAKING CHANGE' && git add CHANGELOG.md",
@@ -23,6 +24,7 @@
         "@substrate-system/button": "^0.0.16",
         "@substrate-system/css-normalize": "^0.0.13",
         "@substrate-system/debug": "^0.9.0",
+        "@substrate-system/esm": "^0.0.5",
         "alien-signals": "^2.0.5",
         "cloudinary": "^2.6.0",
         "file-type": "^20.4.1",
@@ -55,6 +57,7 @@
         "stylelint": "^16.18.0",
         "stylelint-config-standard": "^38.0.0",
         "tap-spec": "^5.0.0",
+        "tape-run": "^11.0.0",
         "typescript": "^5.8.3"
     },
     "optionalDependencies": {

@@ -1,3 +1,5 @@
+import { esm, umd } from '@substrate-system/esm'
+import { fouc } from './fouc.js'
 import Debug from '@substrate-system/debug'
 const debug = Debug()
 
@@ -22,33 +24,6 @@ declare global {
  */
 
 /**
- * Load a script via script tag
- */
-function scriptTag (src:string):Promise<void> {
-    return new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = src
-        script.onload = () => resolve()
-        script.onerror = () => reject(new Error(`Failed to load script: ${src}`))
-        document.head.appendChild(script)
-    })
-}
-
-/**
- * Check if dynamic imports are supported
- */
-function supportsImport ():boolean {
-    try {
-        // eslint-disable-next-line
-        new Function('return import("")')
-        return true
-    } catch (err) {
-        debug('Dynamic imports not supported', err)
-        return false
-    }
-}
-
-/**
  * Scroll trigger
  * https://gsap.com/docs/v3/Plugins/ScrollTrigger/
  *
@@ -71,7 +46,7 @@ if (obj) {
  *   - https://codepen.io/GreenSock/pen/LYVKWGo
  */
 
-document.addEventListener('DOMContentLoaded', async () => {
+fouc(async () => {
     debug('screen width', screen.width)
     document.body.style.opacity = '1'  // prevent FOUC
 
@@ -119,9 +94,11 @@ async function loadGsap ():Promise<undefined|{ gsap:GSAP, ScrollTrigger, SplitTe
         return
     }
 
-    if (supportsImport()) {
+    if (esm()) {
+        debug('**supports JS modules**')
         // Modern browsers: use dynamic imports
         try {
+            // this depends on the `importmap` element in layout.njk
             const { ScrollTrigger } = await import('gsap/ScrollTrigger')
             const { SplitText } = await import('gsap/SplitText')
             const { gsap } = await import('gsap')
@@ -134,14 +111,11 @@ async function loadGsap ():Promise<undefined|{ gsap:GSAP, ScrollTrigger, SplitTe
         try {
             debug('Using script tag fallback')
 
-            await Promise.all([
-                scriptTag('/gsap.min.js'),
-                scriptTag('/gsap.scrolltrigger.min.js'),
-                scriptTag('/gsap.splittext.min.js')
-            ])
-
-            // Small delay to ensure scripts are initialized
-            await new Promise(resolve => setTimeout(resolve, 50))
+            await umd(
+                '/gsap.min.js',
+                '/gsap.scrolltrigger.min.js',
+                '/gsap.splittext.min.js'
+            )
 
             // Access the global variables exposed by IIFE scripts
             if (window.gsap && window.ScrollTrigger && window.SplitText) {
