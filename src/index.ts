@@ -35,6 +35,7 @@ let SplitText
 
 // start dynamic import of gsap before waiting for 'DOMContentLoaded'
 loadGsap().then(obj => {
+    debug('got the object...', obj)
     if (obj) {
         const { ScrollTrigger, SplitText: _splitText, gsap: _gsap } = obj
         gsap = _gsap
@@ -106,16 +107,17 @@ export async function loadGsap ({ test }:{
     }
 
     if (esm()) {
-        debug('**supports JS modules**')
+        debug('supports JS modules')
         // Modern browsers: use dynamic imports
         try {
             // this depends on the `importmap` element in layout.njk
-            const { ScrollTrigger } = await import('gsap/ScrollTrigger')
-            const { SplitText } = await import('gsap/SplitText')
-            const { gsap } = await import('gsap')
+            const { gsap } = (await import('gsap')).default
+            const { ScrollTrigger } = (await import('gsap/ScrollTrigger')).default
+            const { SplitText } = (await import('gsap/SplitText')).default
             return { gsap, ScrollTrigger, SplitText }
         } catch (error) {
             debug('Error with dynamic imports:', error)
+            console.error(error)
         }
     } else {
         // Fallback for browsers without dynamic import support

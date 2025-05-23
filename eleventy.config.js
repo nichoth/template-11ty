@@ -1,3 +1,4 @@
+// @ts-check
 import 'dotenv/config'
 import esbuild from 'esbuild'
 // import crypto from 'node:crypto'
@@ -6,7 +7,8 @@ import htmlmin from 'html-minifier-terser'
 import path from 'node:path'
 import markdownIt from 'markdown-it'
 import pluginSitemap from '@nichoth/eleventy-plugin-sitemap'
-import { readFile, copyFile } from 'node:fs/promises'
+// import { readFile, copyFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { DateTime } from 'luxon'
 import { Cloudinary } from '@cloudinary/url-gen'
 import { autoGravity } from '@cloudinary/url-gen/qualifiers/gravity'
@@ -287,16 +289,32 @@ function jsCompiler (_content, _path) {
                 DEV: '' + (process.env.ELEVENTY_ENV !== 'production'),
                 MODE: ('"' + process.env.ELEVENTY_ENV + '"'),
             },
+            // see https://esbuild.github.io/api/#external
+            external: ['gsap/ScrollTrigger', 'gsap/SplitText', 'gsap'],
             outfile: path.join(__dirname, 'public', ...pathContainingFile,
                 filename.split('.').shift() + '.js'),
             sourcemap: true,
             bundle: true,
-            format: 'esm',
+            format: /** @type {'esm'} */ ('esm'),
             minify: !(process.env.ELEVENTY_ENV === 'development')
         }
 
         // build, no hashing of file names
         await esbuild.build(config)
+
+        // try building gsap ourselves
+        // b/c the gsap built modules throw:
+        //   TypeError: Cannot set property window of #<Window> which has only a getter
+        await esbuild.build({
+            entryPoints: [
+                path.join(__dirname, 'node_modules', 'gsap', 'dist', 'gsap.js'),
+                path.join(__dirname, 'node_modules', 'gsap', 'dist', 'ScrollTrigger.js'),
+                path.join(__dirname, 'node_modules', 'gsap', 'dist', 'SplitText.js'),
+            ],
+            target: 'es2022',
+            outdir: path.join(__dirname, 'public'),
+            format: 'esm'
+        })
 
         // // build, manually hash filename
         // await esbuild.build({
@@ -333,28 +351,37 @@ function jsCompiler (_content, _path) {
         //     minify: !(process.env.ELEVENTY_ENV === 'development')
         // })
 
+        // const gsapPath = path.join(__dirname, 'node_modules', 'gsap', 'dist')
         // copy GSAP
-        const gsapPath = path.join(__dirname, 'node_modules', 'gsap', 'dist')
-        await copyFile(
-            path.resolve(gsapPath, 'gsap.min.js'),
-            path.resolve(__dirname, 'public', 'gsap.min.js')
-        )
-        await copyFile(
-            path.resolve(gsapPath, 'gsap.min.js.map'),
-            path.resolve(__dirname, 'public', 'gsap.min.js.map')
-        )
-        await copyFile(
-            path.resolve(gsapPath, 'ScrollTrigger.min.js'),
-            path.resolve(__dirname, 'public', 'gsap.scrolltrigger.min.js')
-        )
-        await copyFile(
-            path.resolve(gsapPath, 'ScrollTrigger.min.js.map'),
-            path.resolve(__dirname, 'public', 'gsap.scrolltrigger.min.js.map')
-        )
-        await copyFile(
-            path.resolve(gsapPath, 'SplitText.min.js'),
-            path.resolve(__dirname, 'public', 'gsap.splittext.min.js')
-        )
+        // const gsapPath = path.join(__dirname, 'node_modules', 'gsap', 'dist')
+        // await copyFile(
+        //     path.resolve(gsapPath, 'gsap.min.js'),
+        //     path.resolve(__dirname, 'public', 'gsap.min.js')
+        // )
+        // await copyFile(
+        //     path.resolve(gsapPath, 'gsap.min.js.map'),
+        //     path.resolve(__dirname, 'public', 'gsap.min.js.map')
+        // )
+        // await copyFile(
+        //     path.resolve(gsapPath, 'ScrollTrigger.min.js'),
+        //     path.resolve(__dirname, 'public', 'gsap.scrolltrigger.min.js')
+        // )
+        // await copyFile(
+        //     path.resolve(gsapPath, 'SplitText.min.js'),
+        //     path.resolve(__dirname, 'public', 'gsap.splittext.min.js')
+        // )
+        // await copyFile(
+        //     path.resolve(gsapPath, 'gsap.js'),
+        //     path.resolve(__dirname, 'public', 'gsap.js')
+        // )
+        // await copyFile(
+        //     path.resolve(gsapPath, 'ScrollTrigger.js'),
+        //     path.resolve(__dirname, 'public', 'gsap.scrolltrigger.js')
+        // )
+        // await copyFile(
+        //     path.resolve(gsapPath, 'SplitText.js'),
+        //     path.resolve(__dirname, 'public', 'gsap.splittext.js')
+        // )
     }
 }
 
