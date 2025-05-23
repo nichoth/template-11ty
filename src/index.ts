@@ -107,12 +107,17 @@ export async function loadGsap ({ test }:{
     }
 
     if (esm()) {
-        debug('supports JS modules')
         // Modern browsers: use dynamic imports
+        debug('supports JS modules')
+
         try {
-            // this depends on the `importmap` element in layout.njk
+            // this depends on the `importmap` in layout.njk
+
+            // @ts-expect-error ???
             const { gsap } = (await import('gsap')).default
+            // @ts-expect-error ???
             const { ScrollTrigger } = (await import('gsap/ScrollTrigger')).default
+            // @ts-expect-error ???
             const { SplitText } = (await import('gsap/SplitText')).default
             return { gsap, ScrollTrigger, SplitText }
         } catch (error) {
@@ -124,10 +129,14 @@ export async function loadGsap ({ test }:{
         try {
             debug('...Using script tag fallback...')
 
+            const minifier = (process.env.ELEVENTY_ENV !== 'development' ?
+                '' :
+                '.min')
+
             await umd(
-                '/gsap.min.js',
-                '/gsap.scrolltrigger.min.js',
-                '/gsap.splittext.min.js'
+                `/gsap${minifier}.js`,
+                `/ScrollTrigger${minifier}.js`,
+                `/SplitText${minifier}.js`
             )
 
             // Access the global variables exposed by IIFE scripts

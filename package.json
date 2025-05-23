@@ -10,7 +10,7 @@
         "start": "export $(cat .env | grep -e '^[^#]*$') | xargs && npx netlify dev -c \"eleventy --serve\"",
         "toc": "markdown-toc --maxdepth 4 -i README.md",
         "copy:test": "cp ./node_modules/gsap/dist/gsap.min.js ./node_modules/gsap/dist/ScrollTrigger.min.js ./node_modules/gsap/dist/SplitText.min.js ./test",
-        "test": "esbuild --bundle --tree-shaking=true ./test/index.ts | tape-run",
+        "test": "npm run copy:test && esbuild --bundle --tree-shaking=true ./test/index.ts | tape-run",
         "test:umd": "npm run copy:test && npm run build-tests && npm run test-tape-run",
         "test-tape-run": "cat test/index.html | npx tape-run --input=html --static=test | tap-spec",
         "preversion": "npm run lint",

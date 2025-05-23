@@ -247,6 +247,21 @@ export default async function (config) {
         })
     }
 
+    // try building gsap ourselves
+    // b/c the pre-built gsap modules throw:
+    //   TypeError: Cannot set property window of #<Window> which has only a getter
+    await esbuild.build({
+        entryPoints: [
+            path.join(__dirname, 'node_modules', 'gsap', 'dist', 'gsap.js'),
+            path.join(__dirname, 'node_modules', 'gsap', 'dist', 'ScrollTrigger.js'),
+            path.join(__dirname, 'node_modules', 'gsap', 'dist', 'SplitText.js'),
+        ],
+        target: 'es2022',
+        minify: process.env.ELEVENTY_ENV !== 'development',
+        outdir: path.join(__dirname, 'public'),
+        format: 'esm'
+    })
+
     return {
         dir: {
             input: 'src',
@@ -301,20 +316,6 @@ function jsCompiler (_content, _path) {
 
         // build, no hashing of file names
         await esbuild.build(config)
-
-        // try building gsap ourselves
-        // b/c the gsap built modules throw:
-        //   TypeError: Cannot set property window of #<Window> which has only a getter
-        await esbuild.build({
-            entryPoints: [
-                path.join(__dirname, 'node_modules', 'gsap', 'dist', 'gsap.js'),
-                path.join(__dirname, 'node_modules', 'gsap', 'dist', 'ScrollTrigger.js'),
-                path.join(__dirname, 'node_modules', 'gsap', 'dist', 'SplitText.js'),
-            ],
-            target: 'es2022',
-            outdir: path.join(__dirname, 'public'),
-            format: 'esm'
-        })
 
         // // build, manually hash filename
         // await esbuild.build({
