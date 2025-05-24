@@ -129,15 +129,11 @@ export async function loadGsap ({ test }:{
         try {
             debug('...Using script tag fallback...')
 
-            const minifier = (process.env.ELEVENTY_ENV !== 'development' ?
-                '' :
-                '.min')
+            // const minifier = (process.env.ELEVENTY_ENV !== 'development' ?
+            //     '' :
+            //     '.min')
 
-            await umd(
-                `/gsap${minifier}.js`,
-                `/ScrollTrigger${minifier}.js`,
-                `/SplitText${minifier}.js`
-            )
+            await umd('/gsap.js', '/ScrollTrigger.js', '/SplitText.js')
 
             // Access the global variables exposed by IIFE scripts
             if (window.gsap && window.ScrollTrigger && window.SplitText) {

@@ -247,7 +247,7 @@ export default async function (config) {
         })
     }
 
-    // try building gsap ourselves
+    // Need to build GSAP ourselves,
     // b/c the pre-built gsap modules throw:
     //   TypeError: Cannot set property window of #<Window> which has only a getter
     await esbuild.build({
@@ -256,6 +256,7 @@ export default async function (config) {
             path.join(__dirname, 'node_modules', 'gsap', 'dist', 'ScrollTrigger.js'),
             path.join(__dirname, 'node_modules', 'gsap', 'dist', 'SplitText.js'),
         ],
+        bundle: true,
         target: 'es2022',
         minify: process.env.ELEVENTY_ENV !== 'development',
         outdir: path.join(__dirname, 'public'),
