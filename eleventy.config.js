@@ -1,13 +1,11 @@
 // @ts-check
 import 'dotenv/config'
 import esbuild from 'esbuild'
-// import crypto from 'node:crypto'
 import lightningCSS from '@11tyrocks/eleventy-plugin-lightningcss'
 import htmlmin from 'html-minifier-terser'
 import path from 'node:path'
 import markdownIt from 'markdown-it'
 import pluginSitemap from '@nichoth/eleventy-plugin-sitemap'
-// import { readFile, copyFile } from 'node:fs/promises'
 import { readFile } from 'node:fs/promises'
 import { DateTime } from 'luxon'
 import { Cloudinary } from '@cloudinary/url-gen'
@@ -56,7 +54,6 @@ export default async function (config) {
     config.setLibrary('md', markdownIt(markdownItConfig))
     config.setDataDeepMerge(false)
     config.addTemplateFormats(['ts', 'md', 'njk', 'html'])
-    config.addGlobalData('abc', 123)
 
     config.addFilter('indexFilter', (collection) => {
         return collection.filter(item => !item.data.tags.includes('index'))
@@ -90,7 +87,13 @@ export default async function (config) {
             imageName.system(id) :
             imageName(id))
 
-        return `<link rel="preload" as="image" href="${image.toURL()}" imagesrcset="${srcset}" imagesizes="${sizes}" />`
+        return `<link
+            rel="preload"
+            as="image"
+            href="${image.toURL()}"
+            imagesrcset="${srcset}"
+            imagesizes="${sizes}"
+        />`
 
         // <link
         //   rel="preload"
@@ -249,9 +252,9 @@ export default async function (config) {
         })
     }
 
-    // Need to build GSAP ourselves,
-    // b/c the pre-built gsap modules throw:
-    //   TypeError: Cannot set property window of #<Window> which has only a getter
+    // Need to build GSAP ourselves, b/c the pre-built gsap modules throw:
+    //   TypeError: Cannot set property window of #<Window> which has only
+    //   a getter
     await esbuild.build({
         entryPoints: [
             path.join(__dirname, 'node_modules', 'gsap', 'dist', 'gsap.js'),
@@ -354,38 +357,6 @@ function jsCompiler (_content, _path) {
         //     bundle: true,
         //     minify: !(process.env.ELEVENTY_ENV === 'development')
         // })
-
-        // const gsapPath = path.join(__dirname, 'node_modules', 'gsap', 'dist')
-        // copy GSAP
-        // const gsapPath = path.join(__dirname, 'node_modules', 'gsap', 'dist')
-        // await copyFile(
-        //     path.resolve(gsapPath, 'gsap.min.js'),
-        //     path.resolve(__dirname, 'public', 'gsap.min.js')
-        // )
-        // await copyFile(
-        //     path.resolve(gsapPath, 'gsap.min.js.map'),
-        //     path.resolve(__dirname, 'public', 'gsap.min.js.map')
-        // )
-        // await copyFile(
-        //     path.resolve(gsapPath, 'ScrollTrigger.min.js'),
-        //     path.resolve(__dirname, 'public', 'gsap.scrolltrigger.min.js')
-        // )
-        // await copyFile(
-        //     path.resolve(gsapPath, 'SplitText.min.js'),
-        //     path.resolve(__dirname, 'public', 'gsap.splittext.min.js')
-        // )
-        // await copyFile(
-        //     path.resolve(gsapPath, 'gsap.js'),
-        //     path.resolve(__dirname, 'public', 'gsap.js')
-        // )
-        // await copyFile(
-        //     path.resolve(gsapPath, 'ScrollTrigger.js'),
-        //     path.resolve(__dirname, 'public', 'gsap.scrolltrigger.js')
-        // )
-        // await copyFile(
-        //     path.resolve(gsapPath, 'SplitText.js'),
-        //     path.resolve(__dirname, 'public', 'gsap.splittext.js')
-        // )
     }
 }
 
