@@ -30,18 +30,15 @@ declare global {
  * https://youtu.be/X7IBa7vZjmo
  */
 
-let gsap
-let SplitText
+// let gsap
+// let SplitText
 
 // start dynamic import of gsap before waiting for 'DOMContentLoaded'
 loadGsap().then(obj => {
-    debug('got the object...', obj)
     if (obj) {
-        const { ScrollTrigger, SplitText: _splitText, gsap: _gsap } = obj
-        gsap = _gsap
-        SplitText = _splitText
+        const { ScrollTrigger, SplitText, gsap } = obj
         gsap.registerPlugin(SplitText, ScrollTrigger)
-        init()
+        init(gsap, SplitText)
     } else {
         throw new Error("Couldn't load GSAP")
     }
@@ -52,7 +49,7 @@ loadGsap().then(obj => {
  *   - https://codepen.io/GreenSock/pen/LYVKWGo
  */
 
-function init () {
+function init (gsap, SplitText) {
     fouc(async () => {
         debug('screen width', screen.width)
         document.body.style.opacity = '1'  // prevent FOUC
@@ -106,6 +103,10 @@ export async function loadGsap ({ test }:{
         }
     }
 
+    /**
+     * @TODO
+     *   - build all dependencies into a single file, both ESM and iife formats
+     */
     if (esm()) {
         // Modern browsers: use dynamic imports
         debug('supports JS modules')

@@ -48,7 +48,9 @@ const markdownItConfig = {
     linkify: true
 }
 
-/** @param {import("@11ty/eleventy").UserConfig} config */
+/**
+ * @param {import('@11ty/eleventy/UserConfig').default} config
+ */
 export default async function (config) {
     // Configure Eleventy to process Nunjucks first, then Markdown
     config.setLibrary('md', markdownIt(markdownItConfig))
