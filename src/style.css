@@ -128,10 +128,7 @@ body {
     opacity: 0;  /* set this in JS, to prevent flash of text */
 
     & main {
-        margin: 0 auto;
-        margin-left: 1rem;
-        margin-right: 1rem;
-        margin-bottom: 8rem;
+        margin: 1rem auto 8rem;
         min-height: 50vh;
 
         & .image {

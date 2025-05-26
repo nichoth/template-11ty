@@ -1,4 +1,3 @@
-import { esm, umd } from '@substrate-system/esm'
 import { fouc } from './fouc.js'
 import Debug from '@substrate-system/debug'
 const debug = Debug()
@@ -103,47 +102,18 @@ export async function loadGsap ({ test }:{
         }
     }
 
-    /**
-     * @TODO
-     *   - build all dependencies into a single file, both ESM and iife formats
-     */
-    if (esm()) {
-        // Modern browsers: use dynamic imports
-        debug('supports JS modules')
+    try {
+        // this depends on the `importmap` in layout.njk
 
-        try {
-            // this depends on the `importmap` in layout.njk
-
-            // @ts-expect-error ???
-            const { gsap } = (await import('gsap')).default
-            // @ts-expect-error ???
-            const { ScrollTrigger } = (await import('gsap/ScrollTrigger')).default
-            // @ts-expect-error ???
-            const { SplitText } = (await import('gsap/SplitText')).default
-            return { gsap, ScrollTrigger, SplitText }
-        } catch (error) {
-            debug('Error with dynamic imports:', error)
-            console.error(error)
-        }
-    } else {
-        // Fallback for browsers without dynamic import support
-        try {
-            debug('...Using script tag fallback...')
-
-            await umd('/gsap.js', '/ScrollTrigger.js', '/SplitText.js')
-
-            // Access the global variables exposed by IIFE scripts
-            if (window.gsap && window.ScrollTrigger && window.SplitText) {
-                return {
-                    gsap: window.gsap,
-                    ScrollTrigger: window.ScrollTrigger,
-                    SplitText: window.SplitText
-                }
-            } else {
-                debug('GSAP globals not found after loading scripts')
-            }
-        } catch (error) {
-            debug('Error loading GSAP scripts:', error)
-        }
+        // @ts-expect-error ???
+        const { gsap } = (await import('gsap')).default
+        // @ts-expect-error ???
+        const { ScrollTrigger } = (await import('gsap/ScrollTrigger')).default
+        // @ts-expect-error ???
+        const { SplitText } = (await import('gsap/SplitText')).default
+        return { gsap, ScrollTrigger, SplitText }
+    } catch (error) {
+        debug('Error with dynamic imports:', error)
+        console.error(error)
     }
 }

@@ -30,7 +30,6 @@ fouc(() => {
     const email = document.getElementById('email') as HTMLInputElement
     const emailLabel = document.querySelector('label[for="email"]') as HTMLLabelElement
     const nameEl = document.getElementById('name') as HTMLInputElement
-
     const emailOk = events(email, emailLabel)
 
     effect(() => {
