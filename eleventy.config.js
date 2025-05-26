@@ -59,6 +59,10 @@ export default async function (config) {
         return collection.filter(item => !item.data.tags.includes('index'))
     })
 
+    config.addCollection('posts', collectionApi => {
+        return collectionApi.getFilteredByGlob('./src/blog/*.md')
+    })
+
     config.addFilter('postDate', (dateObj) => {
         return DateTime.fromJSDate(dateObj).toLocaleString(DateTime.DATE_MED)
     })
