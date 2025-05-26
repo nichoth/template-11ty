@@ -59,8 +59,10 @@ export default async function (config) {
         return collection.filter(item => !item.data.tags.includes('index'))
     })
 
-    config.addCollection('posts', collectionApi => {
-        return collectionApi.getFilteredByGlob('./src/blog/*.md')
+    config.addCollection('posts', (collectionApi) => {
+        return collectionApi
+            .getFilteredByGlob('./src/blog/*.md')
+            .filter(item => item.data.published)
     })
 
     config.addFilter('postDate', (dateObj) => {
@@ -71,7 +73,7 @@ export default async function (config) {
         return JSON.stringify(data, null, 4)
     })
 
-    config.addShortcode('year', () => `${new Date().getFullYear()}`)
+    config.addShortcode('year', () => '' + new Date().getFullYear())
 
     config.addShortcode('preload', (
         /** @type {string} */filepath,
