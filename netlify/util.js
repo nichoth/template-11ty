@@ -7,5 +7,6 @@ export const DEV_HEADERS = {
 
 export const CLIENT = {
     domain: 'abc.com',
+    email: 'abc@123.com',
     name: 'Example Client'
 }

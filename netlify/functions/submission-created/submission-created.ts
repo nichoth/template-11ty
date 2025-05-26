@@ -3,7 +3,6 @@ import ky, { type HTTPError } from 'ky'
 import { Resend } from 'resend'
 // import FormData from 'form-data'
 // import Mailgun from 'mailgun.js'
-import Client from '../../../src/_data/client.js'
 import { CLIENT, DEV_HEADERS } from '../../util.js'
 import { ContactTemplate } from '../../email-templates/contact.js'
 
@@ -12,7 +11,7 @@ import { ContactTemplate } from '../../email-templates/contact.js'
  *   - handle newsletter subscriptions
  */
 export default async function (req:Request) {
-    const { EMAIL_TOKEN, NODE_ENV } = process.env
+    const { BUTTONDOWN_API_KEY, NODE_ENV } = process.env
     console.log('**node env**', NODE_ENV)
 
     const IS_DEV = NODE_ENV === 'development'
@@ -27,18 +26,20 @@ export default async function (req:Request) {
 
     let json:{
         payload: {
-            name?:string,
-            message?:string,
-            email:string,
-            form_name:string,
-            data:{ 'form-name' }
+            form_name:string;
+            data:{
+                'form-name':string;
+                'given-name'?:string;
+                message?:string
+                email:string;
+            }
         }
     }
     let email:string
     let formName:string
     try {
         json = await req.json();
-        ({ email } = json.payload)
+        ({ email } = json.payload.data)
         if (!email) return new Response('Missin email', { status: 422 })
         formName = json.payload.data['form-name']
         if (!formName) return new Response('Missing form name', { status: 422 })
@@ -53,7 +54,7 @@ export default async function (req:Request) {
         try {
             await ky.post('https://api.buttondown.email/v1/subscribers', {
                 headers: Object.assign({
-                    Authorization: `Token ${EMAIL_TOKEN}`,
+                    Authorization: `Token ${BUTTONDOWN_API_KEY}`,
                     'X-API-Version': '2025-01-02',
                     'Content-Type': 'application/json',
                 }),
@@ -78,10 +79,9 @@ export default async function (req:Request) {
      * Contact form
      */
     if (formName === 'contact') {
-        console.log('**contact form**', JSON.stringify(json.payload, null, 2))
-        const { message } = json.payload
+        const { message } = json.payload.data
 
-        const DOMAIN = NODE_ENV === 'development' ? 'localhost:8888' : CLIENT.domain
+        const DOMAIN = CLIENT.domain
         // let BASE_URL = 'https://template-11ty.netlify.app'
         // if (NODE_ENV === 'development') {
         //     BASE_URL = 'http://localhost:8888'
@@ -89,10 +89,12 @@ export default async function (req:Request) {
         //     BASE_URL = 'https://staging--template-11ty.netlify.app'
         // }
 
+        console.log('the from field.......', `notifications@${DOMAIN}`)
+
         const resend = new Resend(process.env.RESEND_KEY)
         const { error } = await resend.emails.send({
             from: `notifications@${DOMAIN}`,
-            to: [Client.email],
+            to: [CLIENT.email],
             subject: 'Incoming email',
             html: ContactTemplate({
                 email,
@@ -136,7 +138,7 @@ export default async function (req:Request) {
         try {
             const res = await ky.post('https://api.buttondown.email/v1/subscribers', {
                 headers: {
-                    Authorization: `Token ${EMAIL_TOKEN}`,
+                    Authorization: `Token ${BUTTONDOWN_API_KEY}`,
                     'X-API-Version': '2025-01-02',
                     'Content-Type': 'application/json',
                 },

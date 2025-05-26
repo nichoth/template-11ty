@@ -255,6 +255,7 @@ export default async function (config) {
     // Need to build GSAP ourselves, b/c the pre-built gsap modules throw:
     //   TypeError: Cannot set property window of #<Window> which has only
     //   a getter
+    // This corresponds to the `importmap` in HTML
     await esbuild.build({
         entryPoints: [
             path.join(__dirname, 'node_modules', 'gsap', 'dist', 'gsap.js'),
@@ -322,22 +323,6 @@ function jsCompiler (_content, _path) {
 
         // build, no hashing of file names
         await esbuild.build(config)
-
-        // // build, manually hash filename
-        // await esbuild.build({
-        //     entryPoints: [_path],
-        //     target: 'es2022',
-        //     define: {
-        //         DEV: '' + (process.env.ELEVENTY_ENV !== 'production'),
-        //         MODE: ('"' + process.env.ELEVENTY_ENV + '"'),
-        //     },
-        //     outfile: path.join(__dirname, 'public', ...pathContainingFile,
-        //         filenameHashed),
-        //     // outdir: path.join(__dirname, 'public', ...pathContainingFile),
-        //     sourcemap: true,
-        //     format: 'esm',
-        //     minify: !(process.env.ELEVENTY_ENV === 'development')
-        // })
 
         // // build, automatically hash & split files
         // await esbuild.build({

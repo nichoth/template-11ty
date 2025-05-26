@@ -148,7 +148,7 @@ fouc(() => {
             form.classList.add('success')
         } catch (_err) {
             const err = _err as HTTPError
-            form.innerHTML = `<div class="form-error">
+            form.innerHTML = `<div class="error form-error">
                 Error: ${await err.response.text()}
             </div>`
             debug('fail')
