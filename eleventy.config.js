@@ -75,6 +75,9 @@ export default async function (config) {
 
     config.addShortcode('year', () => '' + new Date().getFullYear())
 
+    /**
+     * @See {@link https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload MDN docs}
+     */
     config.addShortcode('preload', (
         /** @type {string} */filepath,
         /** @type {'system'|undefined} */type,
