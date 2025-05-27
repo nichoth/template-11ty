@@ -21,9 +21,9 @@ export function ContactTemplate (data:{
 
             <!-- the message -->
             <h2>The Message</h2>
-            <p>
+            <blockquote>
                 ${message}
-            </p>
+            </blockquote>
 
             <table class="body-action" align="center" width="100%" cellpadding="0" cellspacing="0">
                 <tr>
