@@ -149,21 +149,3 @@ export default async function (req:Request) {
         }
     }
 }
-
-// async function sendMgMsg () {
-//     const mailgun = new Mailgun(FormData)
-//     const mg = mailgun.client({
-//         username: 'api',
-//         key: process.env.MAILGUN_KEY!
-//     })
-
-//     const data = await mg.messages.create('sandbox69efd56f988f440f968fd8bf35daa474.mailgun.org', {
-//         from: 'Mailgun Sandbox <postmaster@sandbox69efd56f988f440f968fd8bf35daa474.mailgun.org>',
-//         to: ['Nick Thomas <nichoth@nichoth.com>'],
-//         subject: 'Hello Nick Thomas',
-//         text: 'Congratulations Nick Thomas, you just sent an email with' +
-//             ' Mailgun! You are truly awesome!',
-//     })
-
-//     return data
-// }
