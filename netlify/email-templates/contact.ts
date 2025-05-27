@@ -19,7 +19,7 @@ export function ContactTemplate (data:{
 
         <body>
             <p>
-                On ${date}, ${name} <${from}> wrote:
+                On ${date}, ${name} &lt;${from}&gt; wrote:
             </p>
 
             <!-- the message -->
