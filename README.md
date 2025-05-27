@@ -17,8 +17,12 @@ A template for traditional websites, with multiple pages.
 
 <!-- toc -->
 
-- [Use](#use)
+- [setup](#setup)
 - [Some Notes](#some-notes)
+  * [the setup process](#the-setup-process)
+  * [Forms & email](#forms--email)
+    + [buttondown](#buttondown)
+    + [Netlify forms setup](#netlify-forms-setup)
   * [collections](#collections)
   * [conventions](#conventions)
   * [config](#config)
@@ -31,6 +35,7 @@ A template for traditional websites, with multiple pages.
   * [site pages](#site-pages)
   * [data](#data)
 - [tangential notes](#tangential-notes)
+  * [Netlify + Eleventy](#netlify--eleventy)
   * [GSAP](#gsap)
     + [scroll trigger](#scroll-trigger)
   * [social preview images](#social-preview-images)
@@ -102,6 +107,9 @@ See the `docs/README.md` file in formulate repo.
 
 ### Forms & email
 
+See [litmus.com](https://litmus.com/blog/a-guide-to-bulletproof-buttons-in-email-design)
+article about designing buttons in emails.
+
 See [this nice article](https://css-tricks.com/using-netlify-forms-and-netlify-functions-to-build-an-email-sign-up-widget/).
 
 #### buttondown
@@ -116,8 +124,8 @@ We call the buttondown API in the serverside function, `submission-created`.
 This is the article I followed to setup Netlify forms --
 [Using Netlify Forms and Netlify Functions to Build an Email Sign-Up Widget](https://css-tricks.com/using-netlify-forms-and-netlify-functions-to-build-an-email-sign-up-widget/)
 
-We want to use a Github action to listen for new posts, and send an email if we
-get a new post.
+We want to use a Github action to listen for new posts, and send an email to
+the newlsetter subscribers if we get a new post.
 
 In the Github action, will need to fetch the list of emails.
 

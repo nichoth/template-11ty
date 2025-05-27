@@ -1,8 +1,6 @@
 import 'dotenv/config'
 import ky, { type HTTPError } from 'ky'
 import { Resend } from 'resend'
-// import FormData from 'form-data'
-// import Mailgun from 'mailgun.js'
 import { CLIENT, DEV_HEADERS } from '../../util.js'
 import { ContactTemplate } from '../../email-templates/contact.js'
 
@@ -77,27 +75,21 @@ export default async function (req:Request) {
 
     /**
      * Contact form
+     *   - send an email to the site's owner
      */
     if (formName === 'contact') {
         const { message } = json.payload.data
 
         const DOMAIN = CLIENT.domain
-        // let BASE_URL = 'https://template-11ty.netlify.app'
-        // if (NODE_ENV === 'development') {
-        //     BASE_URL = 'http://localhost:8888'
-        // } else if (NODE_ENV === 'staging') {
-        //     BASE_URL = 'https://staging--template-11ty.netlify.app'
-        // }
-
-        console.log('the from field.......', `notifications@${DOMAIN}`)
+        console.log('the from field.......', `mail@${DOMAIN}`)
 
         const resend = new Resend(process.env.RESEND_KEY)
         const { error } = await resend.emails.send({
-            from: `notifications@${DOMAIN}`,
+            from: `mail@${DOMAIN}`,
             to: [CLIENT.email],
             subject: 'Incoming email',
             html: ContactTemplate({
-                email,
+                from,
                 name: formName,
                 message: message!,
                 domain: DOMAIN
