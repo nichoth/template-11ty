@@ -18,7 +18,7 @@ export default async function (req:Request) {
     if (req.method === 'OPTIONS' && IS_DEV) {
         return new Response(null, {
             status: 200,
-            headers: DEV_HEADERS
+            headers: HEADERS
         })
     }
 
@@ -88,6 +88,7 @@ export default async function (req:Request) {
             from: `noreply@${DOMAIN}`,
             to: [CLIENT.email],
             subject: `New message - ${DOMAIN}`,
+            replyTo: from,
             html: ContactTemplate({
                 from,
                 name: data['given-name']!,
