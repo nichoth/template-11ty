@@ -20,7 +20,6 @@ export function ContactTemplate (data:{
             </p>
 
             <!-- the message -->
-            <h2>The Message</h2>
             <blockquote>
                 ${message}
             </blockquote>
