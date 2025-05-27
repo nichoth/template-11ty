@@ -1,15 +1,14 @@
 export function ContactTemplate (data:{
-    from:string;  // email address
-    name:string
-    message:string
-    domain:string;  // example.com
+    from:string;  // email address of the user/customer
+    name:string;  // user-submitted data
+    message:string;  // from the user
+    date:string;  // date the form was submitted
 }) {
-    const { from, domain, message, name } = data
+    const { from, message, name, date } = data
 
     console.log('**msg**', message)
 
-    const notificationFormat = message.trim()
-        .replaceAll('\n', '<br />')
+    const notificationFormat = message.trim().replaceAll('\n', '<br />')
 
     return `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
     <html dir="ltr" lang="en">
@@ -19,18 +18,14 @@ export function ContactTemplate (data:{
         </head>
 
         <body>
-            <h1>You've got mail.</h1>
             <p>
-                ${name} (${from}) submitted the contact form on ${domain}.
+                On ${date}, ${name} <${from}> wrote:
             </p>
 
             <!-- the message -->
             <blockquote>
                 ${notificationFormat}
             </blockquote>
-
-            <!-- CTA -->
-            <p>Just reply to this message to send a response.</p>
         </body>
     </html>
     `

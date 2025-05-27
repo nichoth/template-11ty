@@ -1,6 +1,7 @@
 import 'dotenv/config'
 import ky, { type HTTPError } from 'ky'
 import { Resend } from 'resend'
+import { DateTime } from 'luxon'
 import { CLIENT, DEV_HEADERS } from '../../util.js'
 import { ContactTemplate } from '../../email-templates/contact.js'
 
@@ -90,10 +91,10 @@ export default async function (req:Request) {
             subject: `New message - ${DOMAIN}`,
             replyTo: from,
             html: ContactTemplate({
+                date: DateTime.now().toFormat("MMMM d,yyyy, 'at' h:mm a"),
                 from,
                 name: data['given-name']!,
                 message: message!,
-                domain: DOMAIN
             })
         })
 
