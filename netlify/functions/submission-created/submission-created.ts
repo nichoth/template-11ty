@@ -85,7 +85,7 @@ export default async function (req:Request) {
 
         const resend = new Resend(process.env.RESEND_KEY)
         const { error } = await resend.emails.send({
-            from: `mail@${DOMAIN}`,
+            from: `noreply@${DOMAIN}`,
             to: [CLIENT.email],
             subject: 'Incoming email',
             html: ContactTemplate({
