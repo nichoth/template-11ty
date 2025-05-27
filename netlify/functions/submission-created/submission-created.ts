@@ -78,10 +78,9 @@ export default async function (req:Request) {
      *   - send an email to the site's owner
      */
     if (formName === 'contact') {
-        const { message } = json.payload.data
+        const { message, email: from } = json.payload.data
 
         const DOMAIN = CLIENT.domain
-        console.log('the from field.......', `mail@${DOMAIN}`)
 
         const resend = new Resend(process.env.RESEND_KEY)
         const { error } = await resend.emails.send({
