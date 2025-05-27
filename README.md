@@ -112,6 +112,11 @@ article about designing buttons in emails.
 
 See [this nice article](https://css-tricks.com/using-netlify-forms-and-netlify-functions-to-build-an-email-sign-up-widget/).
 
+#### Add a subject, etc
+
+See [CSS Tricks article](https://css-tricks.com/snippets/html/mailto-links/).
+
+
 #### buttondown
 Use [Buttondown](https://buttondown.com/) as newsletter machine.
 

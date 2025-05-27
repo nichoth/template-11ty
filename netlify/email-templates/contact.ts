@@ -31,9 +31,10 @@ export function ContactTemplate (data:{
                         <table width="100%" border="0" cellspacing="0" cellpadding="0">
                             <tr>
                                 <td align="center">
-                                    <p>
-                                        ${message}
-                                    </p>
+                                    <a rel="noopener" target="_blank" href="mailto:${from}?subject=RE:Contact%20form&body=${'>' + encodeURIComponent(message)}" style="background-color: #1F7F4C; font-size: 18px; font-family: Helvetica, Arial, sans-serif; font-weight: bold; text-decoration: none; padding: 14px 20px; color: #ffffff; border-radius: 5px; display: inline-block; mso-padding-alt: 0;">
+                                        <!--[if mso]><i style="mso-font-width:100%;mso-text-raise:30pt" hidden>&emsp;</i><span style="mso-text-raise:50%;"><![endif]--><span style="mso-text-raise: 15pt;">I am a button &rarr;</span>
+                                        <!--[if mso]></span><i style="mso-font-width:100%;" hidden>&emsp;&#8203;</i><![endif]-->
+                                    </a>
                                 </td>
                             </tr>
                         </table>
