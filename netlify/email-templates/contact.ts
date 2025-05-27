@@ -16,26 +16,14 @@ export function ContactTemplate (data:{
         <body>
             <h1>You've got mail.</h1>
             <p>
-                ${name}, ${from}, submitted the contact form on ${domain}.
+                ${name} (${from}) submitted the contact form on ${domain}.
             </p>
 
             <!-- the message -->
-            <table class="body-action" align="center" width="100%" cellpadding="0" cellspacing="0">
-            <tr>
-                <td align="center">
-                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
-                        <tr>
-                            <td align="center">
-                                <h2>The message</h2>
-                                <p>
-                                    ${message}
-                                </p>
-                            </td>
-                        </tr>
-                    </table>
-                </td>
-            </tr>
-            </table>
+            <h2>The Message</h2>
+            <p>
+                ${message}
+            </p>
         </body>
     </html>
     `
