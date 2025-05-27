@@ -78,7 +78,8 @@ export default async function (req:Request) {
      *   - send an email to the site's owner
      */
     if (formName === 'contact') {
-        const { message, email: from } = json.payload.data
+        const { data } = json.payload
+        const { message, email: from } = data
 
         const DOMAIN = CLIENT.domain
 
@@ -89,7 +90,7 @@ export default async function (req:Request) {
             subject: 'Incoming email',
             html: ContactTemplate({
                 from,
-                name: formName,
+                name: data['given-name']!,
                 message: message!,
                 domain: DOMAIN
             })

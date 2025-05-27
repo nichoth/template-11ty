@@ -16,7 +16,7 @@ export function ContactTemplate (data:{
         <body>
             <h1>You've got mail.</h1>
             <p>
-                ${name}, ${from}, submitted the contact from on ${domain}.
+                ${name}, ${from}, submitted the contact form on ${domain}.
             </p>
 
             <!-- the message -->
