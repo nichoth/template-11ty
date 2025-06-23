@@ -5,6 +5,9 @@ import lightningCSS from '@11tyrocks/eleventy-plugin-lightningcss'
 import htmlmin from 'html-minifier-terser'
 import path from 'node:path'
 import markdownIt from 'markdown-it'
+// const { EleventyRenderPlugin } = require("@11ty/eleventy");
+import { EleventyRenderPlugin } from '@11ty/eleventy'
+import pluginWebc from '@11ty/eleventy-plugin-webc'
 import pluginSitemap from '@nichoth/eleventy-plugin-sitemap'
 import { readFile } from 'node:fs/promises'
 import { DateTime } from 'luxon'
@@ -238,6 +241,25 @@ export default async function (config) {
 
     config.setInputDirectory('src')
     config.setOutputDirectory('public')
+
+    /**
+     * Web components.
+     * See {@link https://11ty.rocks/posts/understanding-webc-features-and-concepts/}
+     *
+     *   // Nunjucks
+     *   {% renderTemplate "webc" %}
+     *   <my-custom-component></my-custom-component>
+     *   {% endrenderTemplate %}
+     */
+    config.addPlugin(EleventyRenderPlugin)
+    config.addPlugin(pluginWebc, {
+        // Glob to find no-import global components
+        // This path is relative to the project-root
+        components: [
+            // 'src/_includes/_webcomponents/*',
+            'npm:@11ty/is-land/*.webc'
+        ]
+    })
 
     config.addPlugin(pluginSitemap, {
         sitemap: {

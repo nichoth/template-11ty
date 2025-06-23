@@ -2,6 +2,72 @@
 
 Some notes
 
+## web compoents
+
+### web components + nunjucks
+
+Can do it with
+
+```js
+// .eleventy.js
+config.addJavaScriptFunction('myComponent', myComponent);
+
+function myComponent (name) {
+    return `<div>hello ${name}</div>`
+}
+```
+
+then in templates:
+```njk
+{# index.njk #}
+{% renderTemplate "njk" %}
+  {{ myComponent("World") | safe }}
+{% endrenderTemplate %}
+```
+
+**or shortcode**:
+```js
+// .eleventy.js
+module.exports = function(eleventyConfig) {
+  eleventyConfig.addShortcode("myElement", function() {
+    return `<div>Hello from MyElement!</div>`;
+  });
+};
+```
+
+This means you need to define all your components statically in the config
+file.
+
+**Can also use**:
+```njk
+{{ myComponent("World") | safe }}
+```
+
+**pass an object**:
+```njk
+{{ myComponent({ name: "nichoth", age: 42 }) | safe }}
+```
+
+**You can also pass variables**:
+
+```njk
+{% set person = { name: "Nichoth", age: 42 } %}
+{{ myComponent(person) | safe }}
+```
+
+### could also
+
+Could also just create a .webc file and use your element inside:
+
+```html
+<my-element></my-element>
+```
+
+
+---------------------------------------------------------
+
+
+
 ## bash
 
 Get the `type` field from package.json:
