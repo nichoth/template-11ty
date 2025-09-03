@@ -42,7 +42,7 @@
         "@11ty/eleventy": "^3.1.0",
         "@11tyrocks/eleventy-plugin-lightningcss": "^1.4.0",
         "@netlify/functions": "^3.1.9",
-        "@netlify/plugin-lighthouse": "^6.0.1",
+        "@netlify/plugin-lighthouse": "^6.0.3",
         "@substrate-system/tapzero": "^0.10.15",
         "@types/node": "^22.15.21",
         "@typescript-eslint/eslint-plugin": "^8.36.0",
