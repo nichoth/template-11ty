@@ -17,7 +17,7 @@
         "postversion": "git push --follow-tags"
     },
     "dependencies": {
-        "@11ty/eleventy-plugin-vite": "^6.0.0",
+        "@11ty/eleventy-plugin-vite": "^7.0.0",
         "@cloudinary/url-gen": "^1.21.0",
         "@nichoth/eleventy-plugin-sitemap": "^2.2.0",
         "@substrate-system/a11y": "^0.0.13",
