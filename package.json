@@ -63,7 +63,7 @@
         "vitest": "^3.2.4"
     },
     "optionalDependencies": {
-        "@esbuild/linux-x64": "^0.25.4",
+        "@esbuild/linux-x64": "^0.25.9",
         "lightningcss-linux-x64-gnu": "^1.30.0"
     },
     "author": "nichoth <nichoth@nichoth.com> (https://nichoth.com)"
