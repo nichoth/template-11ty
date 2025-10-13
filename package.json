@@ -23,7 +23,7 @@
         "@substrate-system/a11y": "^0.0.13",
         "@substrate-system/button": "^0.0.24",
         "@substrate-system/css-normalize": "^0.0.13",
-        "@substrate-system/debug": "^0.9.4",
+        "@substrate-system/debug": "^0.9.24",
         "@substrate-system/esm": "^0.0.5",
         "alien-signals": "^2.0.7",
         "cloudinary": "^2.6.0",
