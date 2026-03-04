@@ -1,11 +1,11 @@
 name: Cloudinary Upload, the `system` files
 
 on:
-    push:
-      branches:
-        - 'main'
-      paths:
-        - 'src/assets/system/*'
+  push:
+    branches:
+      - 'main'
+    paths:
+      - 'src/assets/system/*'
 
 jobs:
   deploy:
