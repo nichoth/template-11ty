@@ -9,8 +9,8 @@ A template for traditional websites, with multiple pages.
 * [lightningCSS](https://github.com/5t3ph/eleventy-plugin-lightningcss)
 * [esbuild](https://esbuild.github.io/) + typescript
 * [stylelint](https://stylelint.io/)
-* [use cloudinary](https://github.com/nichoth/cloudinary-upload-action) for
-  images
+* [Cloudinary Github action](https://github.com/nichoth/cloudinary-upload-action)
+  for images
 
 
 <details><summary><h2>Contents</h2></summary>
@@ -21,7 +21,6 @@ A template for traditional websites, with multiple pages.
 - [Some Notes](#some-notes)
   * [the setup process](#the-setup-process)
   * [Forms & email](#forms--email)
-    + [buttondown](#buttondown)
     + [Netlify forms setup](#netlify-forms-setup)
   * [collections](#collections)
   * [conventions](#conventions)
@@ -80,9 +79,6 @@ A template for traditional websites, with multiple pages.
 1. [ ] Add badges to the README file: Netlify status and Cloudinary upload status.
        See the formulate website repo.
 1. [ ] Set the doamin in [functions/util](./netlify/functions/util.ts)
-1. [ ] setup buttondown
-       * Put API key in github
-       * Put API key in Netlify
 
 The Cloudinary assets (used in the github action) are set based on the repo's
 name. As long as you don't have multiple repos with the same name, there won't
@@ -117,13 +113,6 @@ See [this nice article](https://css-tricks.com/using-netlify-forms-and-netlify-f
 See [CSS Tricks article](https://css-tricks.com/snippets/html/mailto-links/).
 
 
-#### buttondown
-Use [Buttondown](https://buttondown.com/) as newsletter machine.
-
-We call the buttondown API in the serverside function, `submission-created`.
-
-
-
 #### [Netlify forms setup](https://docs.netlify.com/forms/setup/)
 
 This is the article I followed to setup Netlify forms --
@@ -140,13 +129,15 @@ Replace `{site_id}` and `{form_id}` with your actual values. You can find
 them both in the netlify GUI.
 
 
-### collections
+### Collections
 
-The 11ty [collections are defined with tags](https://11ty.rocks/posts/creating-and-using-11ty-collections/).
+The 11ty
+[collections are defined with tags](https://11ty.rocks/posts/creating-and-using-11ty-collections/).
 For example, [in blog.json](./src/blog/blog.json), all posts in that directory
 get a tag of `blog`.
 
-### conventions
+### Conventions
+
 [The github action](./.github/workflows/cloudinary.yml) saves all images with a
 prefix of the repository name, for example `company.image.jpg`. Any non-client
 images should be saved with a prefix of `system`, eg `system.image-name.jpg`.
@@ -155,6 +146,7 @@ images should be saved with a prefix of `system`, eg `system.image-name.jpg`.
 Some config data is in [src/_data/config.js](./src/_data/config.js). 
 
 #### `sizes`
+
 Use the config file to set the `sizes` media query used in `img` tags.
 By default it is
 
@@ -176,32 +168,36 @@ https://res.cloudinary.com/.../image-name 768w,
 https://res.cloudinary.com/.../image-name 480w
 ```
 
-Modify the function `.addShortCode('cloudinary` function in [eleventy.config.js](./eleventy.config.js)
-to change this.
+Modify the function `.addShortCode('cloudinary` function in
+[eleventy.config.js](./eleventy.config.js) to change this.
 
 ### CSS
 
 #### breakpoints
 
-The lightningCSS plugin [includes support for custom media queries](https://github.com/5t3ph/eleventy-plugin-lightningcss?tab=readme-ov-file#features) by default.
+The lightningCSS plugin
+[includes support for custom media queries](https://github.com/5t3ph/eleventy-plugin-lightningcss?tab=readme-ov-file#features)
+by default.
 
-Define your breakpoints in [src/style.css](https://github.com/nichoth/template-11ty/blob/main/src/style.css#L11).
+Define your breakpoints in
+[src/style.css](https://github.com/nichoth/template-11ty/blob/main/src/style.css#L24).
+See [line 257](./src/style.css#L257) for an example.
 
-See [lightning CSS docs](https://lightningcss.dev/transpilation.html#custom-media-queries).
+See
+[lightning CSS docs](https://lightningcss.dev/transpilation.html#custom-media-queries).
 
 
 ### CSS imports
 
 Use the `@import` word in CSS. The CSS build process will automatically bundle
-any `@imports` in the stylesheet, because we are using [lightning CSS](https://github.com/5t3ph/eleventy-plugin-lightningcss?tab=readme-ov-file#features).
+any `@imports` in the stylesheet, because we are using
+[lightning CSS](https://github.com/5t3ph/eleventy-plugin-lightningcss?tab=readme-ov-file#features).
 
 #### example
 
 ```css
-/* a11y */
-@import url("../node_modules/@substrate-system/a11y/dist/index.min.css");
-/* normalize */
-@import url("../node_modules/@substrate-system/css-normalize/dist/index.min.css");
+@import url("@substrate-system/a11y");  /* a11y */
+@import url("@substrate-system/css-normalize");  /* normalize */
 ```
 
 
@@ -231,11 +227,12 @@ src/_data
 └── site.json
 ```
 
-## tangential notes
+## Tangential Notes
 
 ### Netlify + Eleventy
 
-See [the article, *Running Netlify Dev and Eleventy Two or More Times At Once*](https://www.raymondcamden.com/2021/12/10/running-netlify-dev-and-eleventy-two-or-more-times)
+See
+[the article, *Running Netlify Dev and Eleventy Two or More Times At Once*](https://www.raymondcamden.com/2021/12/10/running-netlify-dev-and-eleventy-two-or-more-times)
 
 The command:
 
@@ -262,14 +259,15 @@ See [the docs](https://gsap.com/resources/get-started/).
 * [Animate Based on Scroll Velocity (Skew)](https://codepen.io/GreenSock/pen/eYpGLYL)
 
 
-### social preview images
+## social preview images
 
 * recommended resolution is `1200 x 630`
 * aspect ratio is `1.91:1`
 
-#### example
+### example
 
 >
+> [!NOTE]
 > You'll notice that I have merged the OpenGraph tags:
 > `name="twitter:image" property="og:image"`
 >
@@ -285,7 +283,7 @@ See [the docs](https://gsap.com/resources/get-started/).
 ```
 
 
-#### See these posts
+### See these posts
 
 * [braydoncoyer.dev](https://www.braydoncoyer.dev/blog/how-to-dynamically-create-open-graph-images-with-cloudinary-and-next-js).
 * [juanfernandes.uk/blog/automated-open-graph-images-with-11ty...](https://www.juanfernandes.uk/blog/automated-open-graph-images-with-11ty-and-cloudinary/)
@@ -294,7 +292,7 @@ See [the docs](https://gsap.com/resources/get-started/).
 -------------------------------------------------------------------------
 
 
-### responsive images
+## Responsive Images
 
 Two things to think about -- `sizes` attribute and `srcset` attribute.
 
@@ -303,8 +301,25 @@ Two things to think about -- `sizes` attribute and `srcset` attribute.
 > descriptor is already defined in `srcset`, or unless `srcset` contains
 > `w` descriptors.
 
+```html
+<!--
+  if viewport is less than 600px, then the image should be 100vw wide,
+  if > 600px, then it will be 50vw
+  The browser will pick from the available sources in `srcset` to
+  find the one that best matches the image size given the screen size
+-->
+<img
+    alt="test picture"
+    srcset="/aaa-1024.jpg 1024w, /aaa-768.jpg 768w, /aaa-480.jpg 480w"
+    sizes="(width <= 600px) 100vw, 50vw"
+    src="/aaa.jpg"
+    decoding="auto"
+    loading="lazy"
+    fetchpriority="low"
+/>
+```
 
-#### [the sizes attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#sizes)
+### [the sizes attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#sizes)
 
 > One or more strings separated by commas, indicating a set of source sizes.
 > Each source size consists of:

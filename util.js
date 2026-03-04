@@ -14,6 +14,8 @@ export function imageName (name) {
 
 /**
  * Get the path for a template image, not client image.
+ * These are images used by the template, not end-user images.
+ * They are in `./src/assets/system/*`.
  *
  * @param {string} name The name of the file, without extension.
  * @returns {string} The path for system files.
