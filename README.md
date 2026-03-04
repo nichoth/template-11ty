@@ -69,7 +69,7 @@ A template for traditional websites, with multiple pages.
        if necessary
 1. [ ] Set the environment variables in Github -- see the file `.env.example`.
        Be sure that `CLOUDINARY_CLOUD_NAME` and `CLOUDINARY_API_KEY` are Github
-       "variables", not secrets.
+       "variables", not secrets. `CLOUDINARY_API_SECRET` is the secret value.
 1. [ ] Set env variables in Netlify
 1. [ ] Setup [form handling in Netlify](https://docs.netlify.com/forms/setup/).
        See the [`submission-created`](./netlify/functions/submission-created.ts)

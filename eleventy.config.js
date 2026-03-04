@@ -1,4 +1,4 @@
-// @ts-check
+// // @ts-check
 import 'dotenv/config'
 import esbuild from 'esbuild'
 import lightningCSS from '@11tyrocks/eleventy-plugin-lightningcss'
