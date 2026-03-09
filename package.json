@@ -40,7 +40,7 @@
     },
     "devDependencies": {
         "@11ty/eleventy": "^3.1.2",
-        "@11tyrocks/eleventy-plugin-lightningcss": "^1.4.0",
+        "@11tyrocks/eleventy-plugin-lightningcss": "^1.5.0",
         "@netlify/functions": "^4.2.5",
         "@netlify/plugin-lighthouse": "^6.0.3",
         "@substrate-system/tapzero": "^0.10.15",
